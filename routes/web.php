@@ -1,0 +1,46 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Shop\HomeController;
+
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::resource('categories', \App\Http\Controllers\Admin\CategoryController::class);
+    Route::resource('products', \App\Http\Controllers\Admin\ProductController::class);
+    Route::delete('product-images/{image}', [\App\Http\Controllers\Admin\ProductController::class, 'deleteImage'])->name('product-images.destroy');
+
+});
+
+// Customer-facing (public) routes
+Route::get('/shop', [HomeController::class, 'index'])->name('shop.home');
+Route::get('/shop/products', [\App\Http\Controllers\Shop\ProductController::class, 'index'])->name('shop.products');
+Route::get('/shop/products/{product}', [\App\Http\Controllers\Shop\ProductController::class, 'show'])->name('shop.product.show');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/shop/cart', [\App\Http\Controllers\Shop\CartController::class, 'index'])->name('shop.cart');
+    Route::post('/shop/cart/add', [\App\Http\Controllers\Shop\CartController::class, 'add'])->name('shop.cart.add');
+    Route::patch('/shop/cart/{cartItem}', [\App\Http\Controllers\Shop\CartController::class, 'update'])->name('shop.cart.update');
+    Route::delete('/shop/cart/{cartItem}', [\App\Http\Controllers\Shop\CartController::class, 'remove'])->name('shop.cart.remove');
+    Route::get('/shop/checkout', [\App\Http\Controllers\Shop\OrderController::class, 'checkout'])->name('shop.checkout');
+    Route::post('/shop/checkout', [\App\Http\Controllers\Shop\OrderController::class, 'placeOrder'])->name('shop.checkout.place');
+    Route::get('/shop/orders', [\App\Http\Controllers\Shop\OrderController::class, 'myOrders'])->name('shop.orders');
+    Route::get('/shop/orders/{order}', [\App\Http\Controllers\Shop\OrderController::class, 'show'])->name('shop.orders.show');
+    });
+require __DIR__.'/auth.php';
