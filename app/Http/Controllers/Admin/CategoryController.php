@@ -22,24 +22,22 @@ class CategoryController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048',
         ]);
 
-        $imagePath = null;
+        $data = [
+            'name' => $validated['name'],
+            'slug' => Str::slug($validated['name']) . '-' . uniqid(),
+            'is_active' => $request->has('is_active'),
+        ];
+
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('categories', 'public');
+            $data['image'] = $request->file('image')->store('categories', 'public');
         }
 
-        Category::create([
-            'name' => $request->name,
-            'slug' => Str::slug($request->name),
-            'description' => $request->description,
-            'image' => $imagePath,
-            'is_active' => $request->has('is_active'),
-        ]);
+        Category::create($data);
 
         return redirect()->route('admin.categories.index')->with('success', 'Category created successfully.');
     }
@@ -51,30 +49,33 @@ class CategoryController extends Controller
 
     public function update(Request $request, Category $category)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048',
         ]);
 
-        $imagePath = $category->image;
+        $data = [
+            'name' => $validated['name'],
+            'is_active' => $request->has('is_active'),
+        ];
+
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('categories', 'public');
+            if ($category->image) {
+                \Storage::disk('public')->delete($category->image);
+            }
+            $data['image'] = $request->file('image')->store('categories', 'public');
         }
 
-        $category->update([
-            'name' => $request->name,
-            'slug' => Str::slug($request->name),
-            'description' => $request->description,
-            'image' => $imagePath,
-            'is_active' => $request->has('is_active'),
-        ]);
+        $category->update($data);
 
         return redirect()->route('admin.categories.index')->with('success', 'Category updated successfully.');
     }
 
     public function destroy(Category $category)
     {
+        if ($category->image) {
+            \Storage::disk('public')->delete($category->image);
+        }
         $category->delete();
         return redirect()->route('admin.categories.index')->with('success', 'Category deleted successfully.');
     }

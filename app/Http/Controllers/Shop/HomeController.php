@@ -15,7 +15,7 @@ class HomeController extends Controller
             ->where('is_active', true)
             ->where('is_featured', true)
             ->latest()
-            ->take(8)
+            ->take(4)
             ->get();
 
         return view('shop.home', compact('categories', 'featuredProducts'));

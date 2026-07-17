@@ -6,17 +6,83 @@
             <h1 class="font-royal text-4xl font-bold text-gray-800">Explore Jewellery</h1>
         </div>
 
-        <div class="flex flex-wrap justify-center gap-3 mb-12">
-            <a href="{{ route('shop.products') }}"
-               class="px-5 py-2 rounded-full text-sm border {{ !request('category') ? 'btn-gold border-transparent' : 'border-gray-300 text-gray-600 hover:border-brand hover:text-brand' }}">
-                All
-            </a>
-            @foreach ($categories as $category)
-                <a href="{{ route('shop.products', ['category' => $category->id]) }}"
-                   class="px-5 py-2 rounded-full text-sm border {{ request('category') == $category->id ? 'btn-gold border-transparent' : 'border-gray-300 text-gray-600 hover:border-brand hover:text-brand' }}">
-                    {{ $category->name }}
+        <div x-data="{ filterOpen: false }" class="relative mb-12">
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="{{ route('shop.products') }}"
+                   class="px-5 py-2 rounded-full text-sm border {{ !request('category') ? 'btn-gold border-transparent' : 'border-gray-300 text-gray-600 hover:border-brand hover:text-brand' }}">
+                    All
                 </a>
-            @endforeach
+                @foreach ($categories as $category)
+                    <a href="{{ route('shop.products', ['category' => $category->id]) }}"
+                       class="px-5 py-2 rounded-full text-sm border {{ request('category') == $category->id ? 'btn-gold border-transparent' : 'border-gray-300 text-gray-600 hover:border-brand hover:text-brand' }}">
+                        {{ $category->name }}
+                    </a>
+                @endforeach
+
+                {{-- FILTER ICON BUTTON --}}
+                <button @click="filterOpen = !filterOpen"
+                        class="w-10 h-10 rounded-full btn-gold shadow-sm flex items-center justify-center hover:scale-105 transition ml-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h18M6 12h12M10 20h4"/>
+                    </svg>
+                </button>
+            </div>
+
+            {{-- INLINE DROPDOWN PANEL — appears right below the buttons row --}}
+            <div x-show="filterOpen"
+                 @click.outside="filterOpen = false"
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0 -translate-y-2"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 -translate-y-2"
+                 class="absolute top-full mt-4 left-0 right-0 z-40 bg-white rounded-xl shadow-xl border border-gray-100 p-6"
+                 style="display: none;">
+
+                <form method="GET" action="{{ route('shop.products') }}" onsubmit="return cleanEmptyFilterFields(this)" class="flex flex-wrap items-end justify-center gap-5">
+
+                    @if(request('category'))
+                        <input type="hidden" name="category" value="{{ request('category') }}">
+                    @endif
+
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-1 tracking-wide uppercase">Metal Type</label>
+                        <select name="metal_type" class="text-sm border-gray-300 rounded-lg">
+                            <option value="">All Metals</option>
+                            @foreach ($metalTypes as $type)
+                                <option value="{{ $type }}" {{ request('metal_type') == $type ? 'selected' : '' }}>{{ $type }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-1 tracking-wide uppercase">Sort By</label>
+                        <select name="sort" class="text-sm border-gray-300 rounded-lg">
+                            <option value="newest" {{ request('sort') == 'newest' || !request('sort') ? 'selected' : '' }}>Newest</option>
+                            <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>Price: Low to High</option>
+                            <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>Price: High to Low</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-1 tracking-wide uppercase">Min Price</label>
+                        <input type="number" name="min_price" value="{{ request('min_price') }}" placeholder="₹ Min" class="text-sm border-gray-300 rounded-lg w-24">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-1 tracking-wide uppercase">Max Price</label>
+                        <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="₹ Max" class="text-sm border-gray-300 rounded-lg w-24">
+                    </div>
+
+                    <button type="submit" class="btn-gold px-6 py-2 rounded-lg text-sm">Apply</button>
+
+                    @if(request('metal_type') || request('min_price') || request('max_price') || request('purity') || (request('sort') && request('sort') != 'newest'))
+                        <a href="{{ route('shop.products', request('category') ? ['category' => request('category')] : []) }}" class="text-sm text-gray-400 hover:text-brand underline">Clear</a>
+                    @endif
+                </form>
+            </div>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -43,5 +109,16 @@
 
         <div class="mt-12">{{ $products->links() }}</div>
     </section>
+
+    <script>
+        function cleanEmptyFilterFields(form) {
+            form.querySelectorAll('select, input').forEach(function (field) {
+                if (!field.value) {
+                    field.removeAttribute('name');
+                }
+            });
+            return true;
+        }
+    </script>
 
 </x-layouts.shop>
