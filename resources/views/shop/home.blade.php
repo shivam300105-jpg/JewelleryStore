@@ -167,39 +167,98 @@
     </section>
     @endif
 
-    {{-- WORLD / OCCASION TILES --}}
-    <section class="max-w-7xl mx-auto px-6 py-20">
-        <div class="text-center mb-12">
-            <p class="text-gold text-xs tracking-[0.25em] uppercase mb-2">A Companion For Every Occasion</p>
-            <h2 class="font-royal text-3xl font-bold text-gray-800">Jewellery World</h2>
+{{-- WORLD / OCCASION TILES --}}
+<section class="max-w-7xl mx-auto px-6 py-20">
+
+    <div class="text-center mb-10">
+        <p class="text-gold text-xs tracking-[0.3em] uppercase mb-2">
+            A Companion For Every Occasion
+        </p>
+
+        <h2 class="font-royal text-5xl font-bold text-[#13284b]">
+            Jewellery World
+        </h2>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2">
+
+        {{-- LEFT COLUMN --}}
+        <div class="flex flex-col gap-2">
+
+            {{-- Wedding (smaller) --}}
+            <a href="{{ route('shop.products') }}"
+               class="relative h-[360px] overflow-hidden rounded-3xl group">
+
+                <img
+                    src="https://images.pexels.com/photos/30780337/pexels-photo-30780337.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-[#65112d]/75 via-[#65112d]/10 to-transparent"></div>
+
+                <h3 class="absolute bottom-8 left-8 text-white text-4xl font-royal font-bold">
+                    Wedding
+                </h3>
+
+            </a>
+
+            {{-- Gold (bigger) --}}
+            <a href="{{ route('shop.products') }}"
+               class="relative h-[400px] overflow-hidden rounded-3xl group">
+
+                <img
+                    src="https://images.pexels.com/photos/13048652/pexels-photo-13048652.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-[#65112d]/75 via-[#65112d]/10 to-transparent"></div>
+
+                <h3 class="absolute bottom-8 left-8 text-white text-4xl font-royal font-bold">
+                    Gold
+                </h3>
+
+            </a>
+
         </div>
-        <div class="grid grid-cols-2 gap-6">
-            <a href="{{ route('shop.products', ['category' => optional($categories->firstWhere('name', 'Mangalsutra'))->id]) }}" class="relative aspect-[4/3] rounded-xl overflow-hidden group">
-                <img src="https://images.pexels.com/photos/30780337/pexels-photo-30780337.jpeg?w=800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
-                    <h3 class="font-royal text-2xl font-bold text-white">Wedding</h3>
-                </div>
+
+        {{-- RIGHT COLUMN --}}
+        <div class="flex flex-col gap-2">
+
+            {{-- Diamond (bigger — light-weight, minimalist piece) --}}
+            <a href="{{ route('shop.products') }}"
+               class="relative h-[400px] overflow-hidden rounded-3xl group">
+
+                <img
+                    src="https://images.pexels.com/photos/19646999/pexels-photo-19646999.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-[#65112d]/75 via-[#65112d]/10 to-transparent"></div>
+
+                <h3 class="absolute bottom-8 left-8 text-white text-4xl font-royal font-bold">
+                    Diamond
+                </h3>
+
             </a>
-            <a href="{{ route('shop.search', ['q' => 'diamond']) }}" class="relative aspect-[4/3] rounded-xl overflow-hidden group">
-                <img src="https://images.pexels.com/photos/12634086/pexels-photo-12634086.jpeg?w=800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
-                    <h3 class="font-royal text-2xl font-bold text-white">Diamond</h3>
-                </div>
+
+            {{-- Dailywear (smaller — thin light chain, everyday wear look) --}}
+            <a href="{{ route('shop.products') }}"
+               class="relative h-[360px] overflow-hidden rounded-3xl group">
+
+                <img
+                    src="https://images.pexels.com/photos/28900494/pexels-photo-28900494.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-[#65112d]/75 via-[#65112d]/10 to-transparent"></div>
+
+                <h3 class="absolute bottom-8 left-8 text-white text-4xl font-royal font-bold">
+                    Dailywear
+                </h3>
+
             </a>
-            <a href="{{ route('shop.products', ['metal_type' => 'Gold']) }}" class="relative aspect-[4/3] rounded-xl overflow-hidden group">
-                <img src="https://images.pexels.com/photos/19891768/pexels-photo-19891768.jpeg?w=800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
-                    <h3 class="font-royal text-2xl font-bold text-white">Gold</h3>
-                </div>
-            </a>
-            <a href="{{ route('shop.products', ['sort' => 'price_low']) }}" class="relative aspect-[4/3] rounded-xl overflow-hidden group">
-                <img src="https://images.pexels.com/photos/13048652/pexels-photo-13048652.jpeg?w=800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
-                    <h3 class="font-royal text-2xl font-bold text-white">Dailywear</h3>
-                </div>
-            </a>
+
         </div>
-    </section>
+
+    </div>
+
+</section>
 
     {{-- ASSURANCE BADGES --}}
     <section class="bg-dark-luxe py-16">
@@ -252,26 +311,83 @@
             </div>
         </div>
     </section>
-
-    {{-- STYLING CAROUSEL --}}
+{{-- STYLING CAROUSEL (Compact Card Stack) --}}
+    @if ($stylingProducts->count())
     <section class="max-w-7xl mx-auto px-6 py-20">
         <div class="text-center mb-12">
             <p class="text-gold text-xs tracking-[0.25em] uppercase mb-2">Trendsetting Picks</p>
             <h2 class="font-royal text-3xl font-bold text-gray-800">Styling 101 With Diamonds</h2>
         </div>
-        <div class="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide">
-            @foreach ([
-                ['img' => 'https://images.pexels.com/photos/31741017/pexels-photo-31741017.jpeg?w=500', 'link' => route('shop.products', ['purity' => '18K'])],
-                ['img' => 'https://images.pexels.com/photos/35059564/pexels-photo-35059564.jpeg?w=500', 'link' => route('shop.products', ['metal_type' => 'Gold'])],
-                ['img' => 'https://images.pexels.com/photos/29037987/pexels-photo-29037987.jpeg?w=500', 'link' => route('shop.search', ['q' => 'bridal'])],
-                ['img' => 'https://images.pexels.com/photos/12320902/pexels-photo-12320902.jpeg?w=500', 'link' => route('shop.search', ['q' => 'diamond'])],
-            ] as $item)
-                <a href="{{ $item['link'] }}" class="flex-shrink-0 w-56 h-72 rounded-xl overflow-hidden snap-start relative group">
-                    <img src="{{ $item['img'] }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                </a>
-            @endforeach
+
+        <div x-data="{
+                active: 0,
+                items: [
+                    @foreach ($stylingProducts as $p)
+                    {
+                        name: @js($p->name),
+                        price: @js(number_format($p->discount_price ?? $p->price, 0)),
+                        image: @js($p->primaryImage ? asset('storage/' . $p->primaryImage->image_path) : ''),
+                        url: @js(route('shop.product.show', $p)),
+                    },
+                    @endforeach
+                ],
+                next() { this.active = (this.active + 1) % this.items.length; },
+                prev() { this.active = (this.active - 1 + this.items.length) % this.items.length; },
+                offsetOf(index) {
+                    let diff = index - this.active;
+                    let len = this.items.length;
+                    if (diff > len / 2) diff -= len;
+                    if (diff < -len / 2) diff += len;
+                    return diff;
+                }
+             }"
+             x-init="setInterval(() => next(), 4000)"
+             class="relative max-w-[760px] mx-auto h-[420px] flex items-center justify-center">
+
+            <template x-for="(item, index) in items" :key="index">
+                <div class="absolute transition-all duration-500 ease-out rounded-xl overflow-hidden"
+                    style="width: 210px; height: 330px;"
+                    :style="{
+                        transform: `translateX(${offsetOf(index) * 110}px) scale(${1 - Math.abs(offsetOf(index)) * 0.15})`,
+                        opacity: Math.abs(offsetOf(index)) > 3 ? 0 : 1,
+                        zIndex: 20 - Math.abs(offsetOf(index)),
+                        boxShadow: offsetOf(index) === 0 ? '0 15px 30px rgba(0,0,0,0.25)' : '0 6px 14px rgba(0,0,0,0.12)',
+                        pointerEvents: offsetOf(index) === 0 ? 'auto' : 'none'
+                     }">
+                    <img :src="item.image" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+
+                    <a :href="item.url"
+                       x-show="offsetOf(index) === 0"
+                       x-transition
+                       class="absolute bottom-2 left-2 right-2 bg-white rounded-lg p-2 flex items-center gap-2 shadow-lg">
+                        <div class="w-7 h-7 rounded-md overflow-hidden flex-shrink-0 border border-gray-100">
+                            <img :src="item.image" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[10px] font-medium text-gray-800 truncate" x-text="item.name"></p>
+                            <p class="text-[10px] text-brand font-semibold" x-text="'₹' + item.price"></p>
+                        </div>
+                        <span class="w-6 h-6 rounded-full bg-brand text-white flex items-center justify-center text-xs flex-shrink-0">→</span>
+                    </a>
+                </div>
+            </template>
+
+            <button @click="prev()" class="absolute left-0 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white shadow-md flex items-center justify-center hover:scale-110 transition">
+                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button @click="next()" class="absolute right-0 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white shadow-md flex items-center justify-center hover:scale-110 transition">
+                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <div class="flex justify-center gap-2 mt-6">
+            <template x-for="(item, index) in items" :key="index">
+                <button @click="active = index" :class="active === index ? 'bg-brand w-6' : 'bg-gray-300 w-2'" class="h-2 rounded-full transition-all"></button>
+            </template>
         </div>
     </section>
+    @endif
 
     {{-- TESTIMONIALS --}}
     <section class="bg-white py-20 border-t border-gray-100">

@@ -18,6 +18,11 @@ class HomeController extends Controller
             ->take(4)
             ->get();
 
-        return view('shop.home', compact('categories', 'featuredProducts'));
+            $stylingProducts = Product::with('primaryImage')
+                ->where('is_active', true)
+                ->latest()
+                ->take(5)
+                ->get();
+        return view('shop.home', compact('categories', 'featuredProducts', 'stylingProducts'));
     }
 }

@@ -29,19 +29,22 @@
                 </button>
             </div>
 
-            {{-- INLINE DROPDOWN PANEL — appears right below the buttons row --}}
+            {{-- INLINE DROPDOWN PANEL --}}
             <div x-show="filterOpen"
-                 @click.outside="filterOpen = false"
-                 x-transition:enter="transition ease-out duration-200"
-                 x-transition:enter-start="opacity-0 -translate-y-2"
-                 x-transition:enter-end="opacity-100 translate-y-0"
-                 x-transition:leave="transition ease-in duration-150"
-                 x-transition:leave-start="opacity-100 translate-y-0"
-                 x-transition:leave-end="opacity-0 -translate-y-2"
-                 class="absolute top-full mt-4 left-0 right-0 z-40 bg-white rounded-xl shadow-xl border border-gray-100 p-6"
-                 style="display: none;">
+     @click.outside="filterOpen = false"
+     x-transition:enter="transition ease-out duration-200"
+     x-transition:enter-start="opacity-0 -translate-y-2"
+     x-transition:enter-end="opacity-100 translate-y-0"
+     x-transition:leave="transition ease-in duration-150"
+     x-transition:leave-start="opacity-100 translate-y-0"
+     x-transition:leave-end="opacity-0 -translate-y-2"
+     class="mt-5"
+     style="display:none;">
 
-                <form method="GET" action="{{ route('shop.products') }}" onsubmit="return cleanEmptyFilterFields(this)" class="flex flex-wrap items-end justify-center gap-5">
+    <form method="GET"
+          action="{{ route('shop.products') }}"
+          onsubmit="return cleanEmptyFilterFields(this)"
+          class="flex flex-wrap items-end justify-center gap-5">
 
                     @if(request('category'))
                         <input type="hidden" name="category" value="{{ request('category') }}">
@@ -87,21 +90,37 @@
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
             @forelse ($products as $product)
-                <a href="{{ route('shop.product.show', $product) }}"
-                   class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition block border border-gray-100">
-                    <div class="aspect-square bg-gray-50 overflow-hidden">
-                        @if ($product->primaryImage)
-                            <img src="{{ asset('storage/' . $product->primaryImage->image_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        @else
-                            <div class="w-full h-full flex items-center justify-center text-gray-300 text-sm">No Image</div>
-                        @endif
-                    </div>
-                    <div class="p-4">
-                        <h3 class="text-sm font-medium text-gray-800 truncate">{{ $product->name }}</h3>
-                        <p class="text-xs text-gray-500 mb-2">{{ $product->metal_type }} &middot; {{ $product->purity }}</p>
-                        <p class="text-brand font-semibold">₹{{ number_format($product->discount_price ?? $product->price, 2) }}</p>
-                    </div>
-                </a>
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition block border border-gray-100 relative">
+
+                    @auth
+                        @php
+                            $inWishlist = \App\Models\Wishlist::where('user_id', auth()->id())->where('product_id', $product->id)->exists();
+                        @endphp
+                        <form action="{{ route('shop.wishlist.toggle', $product) }}" method="POST" class="absolute top-3 right-3 z-10">
+                            @csrf
+                            <button type="submit" class="w-8 h-8 rounded-full bg-white/90 shadow flex items-center justify-center hover:scale-110 transition {{ $inWishlist ? 'text-brand' : 'text-gray-400' }}">
+                                <svg class="w-4 h-4" fill="{{ $inWishlist ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </button>
+                        </form>
+                    @endauth
+
+                    <a href="{{ route('shop.product.show', $product) }}">
+                        <div class="aspect-square bg-gray-50 overflow-hidden">
+                            @if ($product->primaryImage)
+                                <img src="{{ asset('storage/' . $product->primaryImage->image_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            @else
+                                <div class="w-full h-full flex items-center justify-center text-gray-300 text-sm">No Image</div>
+                            @endif
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-sm font-medium text-gray-800 truncate">{{ $product->name }}</h3>
+                            <p class="text-xs text-gray-500 mb-2">{{ $product->metal_type }} &middot; {{ $product->purity }}</p>
+                            <p class="text-brand font-semibold">₹{{ number_format($product->discount_price ?? $product->price, 2) }}</p>
+                        </div>
+                    </a>
+                </div>
             @empty
                 <p class="col-span-4 text-center text-gray-400">Is category mein abhi koi product nahi hai.</p>
             @endforelse

@@ -17,6 +17,12 @@ class ProductController extends Controller
             $query->where('category_id', $request->category);
         }
 
+        if ($request->filled('category_name')) {
+            $category = \App\Models\Category::where('name', $request->category_name)->first();
+            if ($category) {
+                $query->where('category_id', $category->id);
+            }
+        }
         if ($request->filled('metal_type')) {
             $query->where('metal_type', $request->metal_type);
         }

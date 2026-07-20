@@ -3,12 +3,26 @@
     <section class="max-w-6xl mx-auto px-6 py-16">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div>
-                <div class="aspect-square bg-gray-50 rounded-xl overflow-hidden border border-gray-100">
+                <div class="relative aspect-square bg-gray-50 rounded-xl overflow-hidden border border-gray-100">
                     @if ($product->images->count())
                         <img src="{{ asset('storage/' . $product->images->first()->image_path) }}" class="w-full h-full object-cover">
                     @else
                         <div class="w-full h-full flex items-center justify-center text-gray-300">No Image</div>
                     @endif
+
+                    @auth
+                        @php
+                            $inWishlist = \App\Models\Wishlist::where('user_id', auth()->id())->where('product_id', $product->id)->exists();
+                        @endphp
+                        <form action="{{ route('shop.wishlist.toggle', $product) }}" method="POST" class="absolute top-4 right-4">
+                            @csrf
+                            <button type="submit" class="w-11 h-11 rounded-full bg-white/95 shadow-md flex items-center justify-center hover:scale-110 transition {{ $inWishlist ? 'text-brand' : 'text-gray-400' }}">
+                            <svg class="w-5 h-5" fill="{{ $inWishlist ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            </button>
+                        </form>
+                    @endauth
                 </div>
                 @if ($product->images->count() > 1)
                     <div class="flex gap-3 mt-4">
