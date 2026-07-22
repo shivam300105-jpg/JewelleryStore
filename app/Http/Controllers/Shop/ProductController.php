@@ -18,7 +18,7 @@ class ProductController extends Controller
         }
 
         if ($request->filled('category_name')) {
-            $category = \App\Models\Category::where('name', $request->category_name)->first();
+            $category = \App\Models\Category::whereRaw('LOWER(name) = ?', [strtolower($request->category_name)])->first();
             if ($category) {
                 $query->where('category_id', $category->id);
             }
@@ -66,26 +66,36 @@ class ProductController extends Controller
     }
 
     public function search(Request $request)
-    {
-        $request->validate(['q' => 'required|string|min:1']);
-        $keyword = $request->q;
+{
+    $request->validate(['q' => 'required|string|min:1']);
+    $keyword = $request->q;
 
-        $products = Product::with('primaryImage', 'category')
-            ->where('is_active', true)
-            ->where(function ($q) use ($keyword) {
-                $q->where('name', 'like', "%{$keyword}%")
-                  ->orWhere('metal_type', 'like', "%{$keyword}%")
-                  ->orWhere('description', 'like', "%{$keyword}%");
-            })
-            ->latest()
-            ->paginate(12);
+    $words = preg_split('/\s+/', trim($keyword));
 
-        return view('shop.search-results', compact('products', 'keyword'));
-    }
+    $products = Product::with('primaryImage', 'category')
+        ->where('is_active', true)
+        ->where(function ($query) use ($words) {
+            foreach ($words as $word) {
+                $query->where(function ($q) use ($word) {
+                    $q->where('name', 'like', "%{$word}%")
+                      ->orWhere('metal_type', 'like', "%{$word}%")
+                      ->orWhere('description', 'like', "%{$word}%")
+                      ->orWhereHas('category', function ($catQuery) use ($word) {
+                          $catQuery->where('name', 'like', "%{$word}%");
+                      });
+                });
+            }
+        })
+        ->latest()
+        ->paginate(12);
 
+    return view('shop.search-results', compact('products', 'keyword'));
+}
     public function show(Product $product)
     {
-        $product->load('images', 'category');
+        $product->load(['images' => function ($query) {
+            $query->orderBy('order');
+        }, 'category']);
         $relatedProducts = Product::where('category_id', $product->category_id)
             ->where('id', '!=', $product->id)
             ->where('is_active', true)

@@ -25,6 +25,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('categories', \App\Http\Controllers\Admin\CategoryController::class);
     Route::resource('products', \App\Http\Controllers\Admin\ProductController::class);
     Route::delete('product-images/{image}', [\App\Http\Controllers\Admin\ProductController::class, 'deleteImage'])->name('product-images.destroy');
+    Route::post('product-images/reorder', [\App\Http\Controllers\Admin\ProductController::class, 'reorderImages'])->name('product-images.reorder');
     Route::get('orders', [\App\Http\Controllers\Admin\OrderController::class, 'index'])->name('orders.index');
     Route::get('orders/{order}', [\App\Http\Controllers\Admin\OrderController::class, 'show'])->name('orders.show');
     Route::patch('orders/{order}/status', [\App\Http\Controllers\Admin\OrderController::class, 'updateStatus'])->name('orders.updateStatus');
@@ -47,5 +48,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/shop/orders/{order}', [\App\Http\Controllers\Shop\OrderController::class, 'show'])->name('shop.orders.show');
     Route::get('/shop/wishlist', [\App\Http\Controllers\Shop\WishlistController::class, 'index'])->name('shop.wishlist');
     Route::post('/shop/wishlist/{product}/toggle', [\App\Http\Controllers\Shop\WishlistController::class, 'toggle'])->name('shop.wishlist.toggle');
+});
+Route::get('/debug-categories', function () {
+    return \App\Models\Category::pluck('image', 'name');
 });
 require __DIR__.'/auth.php';

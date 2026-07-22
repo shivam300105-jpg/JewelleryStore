@@ -105,7 +105,7 @@
                             </button>
                         </form>
                     @endauth
-
+        
                     <a href="{{ route('shop.product.show', $product) }}">
                         <div class="aspect-square bg-gray-50 overflow-hidden">
                             @if ($product->primaryImage)
@@ -122,7 +122,16 @@
                     </a>
                 </div>
             @empty
-                <p class="col-span-4 text-center text-gray-400">Is category mein abhi koi product nahi hai.</p>
+                <p class="col-span-4 text-center py-12">
+                    <span class="block text-2xl font-semibold text-gray-800">
+                        No Products Available
+                    </span>
+
+                    <span class="block mt-3 text-gray-500 text-base">
+                        We couldn't find any products in this collection at the moment.
+                        Please explore our other collections or check back later.
+                    </span>
+                </p>
             @endforelse
         </div>
 

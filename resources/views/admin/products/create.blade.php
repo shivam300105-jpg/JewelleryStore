@@ -17,6 +17,27 @@
                     </div>
                 @endif
 
+                <datalist id="purity-options">
+                    <option value="24K"><option value="22K"><option value="20K">
+                    <option value="18K"><option value="14K"><option value="9K">
+                    <option value="950 Platinum"><option value="92.5% Silver">
+                </datalist>
+                <datalist id="diamond-clarity-options">
+                    <option value="FL"><option value="IF"><option value="VVS1"><option value="VVS2">
+                    <option value="VS1"><option value="VS2"><option value="SI1"><option value="SI2"><option value="I1">
+                </datalist>
+                <datalist id="diamond-colour-options">
+                    <option value="D"><option value="E"><option value="F"><option value="G">
+                    <option value="H"><option value="I"><option value="J">
+                </datalist>
+                <datalist id="diamond-shape-options">
+                    <option value="Round"><option value="Princess"><option value="Oval"><option value="Pear">
+                    <option value="Emerald"><option value="Marquise"><option value="Cushion"><option value="Heart">
+                </datalist>
+                <datalist id="diamond-setting-options">
+                    <option value="Prong"><option value="Bezel"><option value="Pave"><option value="Channel"><option value="Halo">
+                </datalist>
+
                 <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                     @csrf
 
@@ -53,18 +74,153 @@
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Purity</label>
-                            <input type="text" name="purity" value="{{ old('purity') }}" placeholder="22K / 18K / 92.5%" class="w-full rounded-md border-gray-300 shadow-sm">
+                            <input type="text" name="purity" value="{{ old('purity') }}" placeholder="22K / 18K / 92.5%" list="purity-options" class="w-full rounded-md border-gray-300 shadow-sm">
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Weight (grams)</label>
-                            <input type="number" step="0.01" name="weight_grams" value="{{ old('weight_grams') }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                    {{-- METAL DETAILS --}}
+                    <div class="border-t pt-6">
+                        <h3 class="text-sm font-semibold text-gray-800 mb-4">Metal Details</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Metal Colour</label>
+                                <input type="text" name="metal_colour" value="{{ old('metal_colour') }}" placeholder="Yellow / Rose / White" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Weight (grams)</label>
+                                <input type="number" step="0.01" name="weight_grams" value="{{ old('weight_grams') }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Size (Optional)</label>
+                                <input type="text" name="size" value="{{ old('size') }}" placeholder="Ring size, chain length, etc." class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
                         </div>
+                    </div>
+
+                    {{-- DIAMOND DETAILS --}}
+                    <div class="border-t pt-6">
+                        <h3 class="text-sm font-semibold text-gray-800 mb-1">Diamond Details</h3>
+                        <p class="text-xs text-gray-500 mb-4">Optional — sirf diamond/stone-studded products ke liye fill karo. Khaali chhodne pe ye section frontend pe nahi dikhega.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Diamond Clarity</label>
+                                <input type="text" name="diamond_clarity" value="{{ old('diamond_clarity') }}" placeholder="SI2 / VS1 / VVS2" list="diamond-clarity-options" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Diamond Colour</label>
+                                <input type="text" name="diamond_colour" value="{{ old('diamond_colour') }}" placeholder="HI / FG / DE" list="diamond-colour-options" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">No. of Diamonds</label>
+                                <input type="number" name="diamond_count" value="{{ old('diamond_count') }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Diamond Setting</label>
+                                <input type="text" name="diamond_setting" value="{{ old('diamond_setting') }}" placeholder="Prong / Bezel / Pave" list="diamond-setting-options" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Diamond Shape</label>
+                                <input type="text" name="diamond_shape" value="{{ old('diamond_shape') }}" placeholder="Round / Princess / Oval" list="diamond-shape-options" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Diamond Weight (carat)</label>
+                                <input type="number" step="0.001" name="diamond_weight_carat" value="{{ old('diamond_weight_carat') }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- STONE DETAILS --}}
+                    <div class="border-t pt-6">
+                        <h3 class="text-sm font-semibold text-gray-800 mb-1">Stone Details</h3>
+                        <p class="text-xs text-gray-500 mb-4">Optional — Polki, Kundan, Ruby jaise additional stones ke liye. Khaali chhodne pe ye section frontend pe nahi dikhega.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Stone Type</label>
+                                <input type="text" name="stone_type" value="{{ old('stone_type') }}" placeholder="Polki / Kundan / Ruby" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Stone Count</label>
+                                <input type="number" name="stone_count" value="{{ old('stone_count') }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- PRICE BREAKUP --}}
+                    <div class="border-t pt-6">
+                        <h3 class="text-sm font-semibold text-gray-800 mb-1">Price Breakup</h3>
+                        <p class="text-xs text-gray-500 mb-4">Ye values frontend pe "Price Breakup" tab me automatically calculate ho ke dikhengi.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Metal Weight (net, g)</label>
+                                <input type="number" step="0.001" name="metal_weight" value="{{ old('metal_weight') }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Metal Rate (₹/g)</label>
+                                <input type="number" step="0.01" name="metal_rate_per_gram" value="{{ old('metal_rate_per_gram') }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Stone Value (₹)</label>
+                                <input type="number" step="0.01" name="stone_value" value="{{ old('stone_value') }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Stone Weight (carat)</label>
+                                <input type="number" step="0.001" name="stone_weight_carat" value="{{ old('stone_weight_carat') }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Discount Amount (₹)</label>
+                                <input type="number" step="0.01" name="discount_amount" value="{{ old('discount_amount') }}" placeholder="Flat amount to subtract" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">GST %</label>
+                                <input type="number" step="0.01" name="gst_percentage" value="{{ old('gst_percentage', 3.00) }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- LIVE PRICE PREVIEW --}}
+                    <div class="border-t pt-6">
+                        <h3 class="text-sm font-semibold text-gray-800 mb-1">Live Price Preview</h3>
+                        <p class="text-xs text-gray-500 mb-4">Reference site se price copy karte waqt match karne ke liye — upar fields bharte hi yahan live update hoga.</p>
+                        <div class="border border-gray-200 rounded-lg overflow-hidden text-sm">
+                            <table class="w-full">
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr>
+                                        <td class="px-4 py-2 text-gray-700">Metal Value</td>
+                                        <td class="px-4 py-2 text-right text-gray-800" id="lp-metal-value">₹0.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-2 text-gray-700">Stone Value</td>
+                                        <td class="px-4 py-2 text-right text-gray-800" id="lp-stone-value">₹0.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-2 text-gray-700">Making Charges</td>
+                                        <td class="px-4 py-2 text-right text-gray-800" id="lp-making-charges">₹0.00</td>
+                                    </tr>
+                                    <tr class="bg-gray-50 font-medium">
+                                        <td class="px-4 py-2 text-gray-800">Subtotal</td>
+                                        <td class="px-4 py-2 text-right text-gray-800" id="lp-subtotal">₹0.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-2 text-green-600">Discount</td>
+                                        <td class="px-4 py-2 text-right text-green-600" id="lp-discount">-₹0.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-2 text-gray-700" id="lp-gst-label">GST (3%)</td>
+                                        <td class="px-4 py-2 text-right text-gray-800" id="lp-gst">₹0.00</td>
+                                    </tr>
+                                    <tr class="bg-indigo-50 font-bold">
+                                        <td class="px-4 py-3 text-indigo-700">Grand Total</td>
+                                        <td class="px-4 py-3 text-right text-indigo-700" id="lp-grand-total">₹0.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 border-t pt-6">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Making Charges</label>
-                            <input type="number" step="0.01" name="making_charges" value="{{ old('making_charges') }}" class="w-full rounded-md border-gray-300 shadow-sm" required>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Making Charges (₹) <span class="text-gray-400 font-normal">(Optional)</span></label>
+                            <input type="number" step="0.01" name="making_charges" value="{{ old('making_charges') }}" class="w-full rounded-md border-gray-300 shadow-sm">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Stock</label>
@@ -73,13 +229,14 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Price (Original / before-discount price shown to customer) <span class="text-gray-400 font-normal">(Optional)</span></label>
+                        <input type="number" step="0.01" name="price" id="price-field" value="{{ old('price') }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                        <p class="text-xs text-gray-500 mt-1">If left blank, the Grand Total (Discount Price) will be shown to customers as the final price.</p>
+                    </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Price</label>
-                            <input type="number" step="0.01" name="price" value="{{ old('price') }}" class="w-full rounded-md border-gray-300 shadow-sm" required>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Discount Price (Optional)</label>
-                            <input type="number" step="0.01" name="discount_price" value="{{ old('discount_price') }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Discount Price (auto-filled from Grand Total)</label>
+                            <input type="number" step="0.01" name="discount_price" id="discount-price-field" value="{{ old('discount_price') }}" class="w-full rounded-md border-gray-300 shadow-sm bg-gray-50">
                         </div>
                     </div>
 
@@ -108,4 +265,59 @@
             </div>
         </div>
     </div>
+
+    <script>
+        (function () {
+            // Note: 'price' is intentionally excluded — it's the admin's manual original price,
+            // not something the live preview should react to or overwrite.
+            const ids = ['metal_weight', 'metal_rate_per_gram', 'stone_value', 'making_charges', 'discount_amount', 'gst_percentage'];
+
+            function num(name) {
+                const el = document.querySelector(`[name="${name}"]`);
+                return el && el.value ? parseFloat(el.value) : 0;
+            }
+
+            function fmt(n) {
+                if (isNaN(n)) n = 0;
+                return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function recalc() {
+                const metalWeight = num('metal_weight');
+                const metalRate = num('metal_rate_per_gram');
+                const stoneValue = num('stone_value');
+                const making = num('making_charges');
+                const discountAmount = num('discount_amount');
+                const gstPct = num('gst_percentage') || 3;
+
+                const metalValue = metalWeight * metalRate;
+                const subtotal = metalValue + stoneValue + making;
+
+                const subtotalAfterDiscount = Math.max(0, subtotal - discountAmount);
+                const gstAmount = subtotalAfterDiscount * (gstPct / 100);
+                const grandTotal = subtotalAfterDiscount + gstAmount;
+
+                document.getElementById('lp-metal-value').textContent = fmt(metalValue);
+                document.getElementById('lp-stone-value').textContent = fmt(stoneValue);
+                document.getElementById('lp-making-charges').textContent = fmt(making);
+                document.getElementById('lp-subtotal').textContent = fmt(subtotal);
+                document.getElementById('lp-discount').textContent = '-' + fmt(discountAmount);
+                document.getElementById('lp-gst-label').textContent = `GST (${gstPct}%)`;
+                document.getElementById('lp-gst').textContent = fmt(gstAmount);
+                document.getElementById('lp-grand-total').textContent = fmt(grandTotal);
+
+                // Auto-fill the "Discount Price" field with the computed Grand Total
+                // so it always reflects what the customer actually pays after discount.
+                const discountPriceField = document.getElementById('discount-price-field');
+                if (discountPriceField) discountPriceField.value = grandTotal.toFixed(2);
+            }
+
+            ids.forEach((name) => {
+                const el = document.querySelector(`[name="${name}"]`);
+                if (el) el.addEventListener('input', recalc);
+            });
+
+            recalc();
+        })();
+    </script>
 </x-app-layout>
