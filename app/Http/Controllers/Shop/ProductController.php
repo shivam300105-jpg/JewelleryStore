@@ -23,8 +23,18 @@ class ProductController extends Controller
                 $query->where('category_id', $category->id);
             }
         }
+
+        if ($request->filled('category_group')) {
+            $keyword = $request->category_group;
+            $categoryIds = \App\Models\Category::where('name', 'like', "%{$keyword}%")->pluck('id');
+            $query->whereIn('category_id', $categoryIds);
+        }
         if ($request->filled('metal_type')) {
             $query->where('metal_type', $request->metal_type);
+        }
+
+        if ($request->filled('daily_wear')) {
+            $query->where('is_daily_wear', true);
         }
 
         if ($request->filled('purity')) {
@@ -62,29 +72,52 @@ class ProductController extends Controller
             ->distinct()
             ->pluck('metal_type');
 
-        return view('shop.products', compact('products', 'categories', 'metalTypes'));
+        // return view('shop.products', compact('products', 'categories', 'metalTypes'));
+        $currentCategory = null;
+
+        if ($request->filled('category_name')) {
+            $currentCategory = $request->category_name;
+        } elseif ($request->filled('category_group') && $request->filled('daily_wear')) {
+            $currentCategory = 'Dailywear ' . $request->category_group;
+        } elseif ($request->filled('category_group')) {
+            $currentCategory = $request->category_group;
+        } elseif ($request->filled('daily_wear')) {
+            $currentCategory = 'Daily Wear Jewellery';
+        }
+
+        return view(
+            'shop.products',
+            compact('products', 'categories', 'metalTypes', 'currentCategory')
+        );
     }
 
-    public function search(Request $request)
-{
-    $request->validate(['q' => 'required|string|min:1']);
-    $keyword = $request->q;
+//     
 
-    $words = preg_split('/\s+/', trim($keyword));
+public function search(Request $request)
+{
+    $request->validate([
+        'q' => 'required|string|min:1'
+    ]);
+
+    $keyword = trim($request->q);
 
     $products = Product::with('primaryImage', 'category')
         ->where('is_active', true)
-        ->where(function ($query) use ($words) {
-            foreach ($words as $word) {
-                $query->where(function ($q) use ($word) {
-                    $q->where('name', 'like', "%{$word}%")
-                      ->orWhere('metal_type', 'like', "%{$word}%")
-                      ->orWhere('description', 'like', "%{$word}%")
-                      ->orWhereHas('category', function ($catQuery) use ($word) {
-                          $catQuery->where('name', 'like', "%{$word}%");
-                      });
-                });
-            }
+        ->where(function ($query) use ($keyword) {
+
+            // Exact category match
+            $query->whereHas('category', function ($cat) use ($keyword) {
+                $cat->whereRaw('LOWER(name) = ?', [strtolower($keyword)]);
+            })
+
+            // Exact metal type
+            ->orWhereRaw('LOWER(metal_type) = ?', [strtolower($keyword)])
+
+            // Partial product name
+            ->orWhere('name', 'like', "%{$keyword}%")
+
+            // Partial description
+            ->orWhere('description', 'like', "%{$keyword}%");
         })
         ->latest()
         ->paginate(12);

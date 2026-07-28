@@ -44,6 +44,8 @@ class ProductController extends Controller
             // Metal Details
             'metal_colour' => 'nullable|string|max:100',
             'size' => 'nullable|string|max:100',
+            'earring_height' => 'nullable|numeric|min:0',
+            'earring_width' => 'nullable|numeric|min:0',
 
             // Diamond Details
             'diamond_clarity' => 'nullable|string|max:50',
@@ -59,8 +61,9 @@ class ProductController extends Controller
             'metal_rate_per_gram' => 'nullable|numeric|min:0',
             'stone_value' => 'nullable|numeric|min:0',
             'stone_weight_carat' => 'nullable|numeric|min:0',
-            'stone_type' => 'nullable|string|max:100',
-            'stone_count' => 'nullable|integer|min:0',
+            'stones' => 'nullable|array',
+            'stones.*.type' => 'nullable|string|max:100',
+            'stones.*.count' => 'nullable|integer|min:0',
             'gst_percentage' => 'nullable|numeric|min:0',
         ]);
 
@@ -83,10 +86,13 @@ class ProductController extends Controller
             'discount_amount' => $request->discount_amount,
             'stock' => $validated['stock'],
             'is_featured' => $request->has('is_featured'),
+            'is_daily_wear' => $request->has('is_daily_wear'),
             'is_active' => $request->has('is_active'),
 
             'metal_colour' => $validated['metal_colour'] ?? null,
             'size' => $validated['size'] ?? null,
+            'earring_height' => $validated['earring_height'] ?? null,
+            'earring_width' => $validated['earring_width'] ?? null,
 
             'diamond_clarity' => $validated['diamond_clarity'] ?? null,
             'diamond_colour' => $validated['diamond_colour'] ?? null,
@@ -98,11 +104,18 @@ class ProductController extends Controller
             'metal_rate_per_gram' => $validated['metal_rate_per_gram'] ?? null,
             'stone_value' => $validated['stone_value'] ?? null,
             'stone_weight_carat' => $validated['stone_weight_carat'] ?? null,
-            'stone_type' => $validated['stone_type'] ?? null,
-            'stone_count' => $validated['stone_count'] ?? null,
             'gst_percentage' => $validated['gst_percentage'] ?? 3.00,
         ]);
-
+        // Save each stone type + count as its own row (any number of stones allowed)
+        foreach ($request->input('stones', []) as $index => $stone) {
+            if (!empty($stone['type'])) {
+                $product->stones()->create([
+                    'stone_type' => $stone['type'],
+                    'stone_count' => $stone['count'] ?? null,
+                    'order' => $index,
+                ]);
+            }
+        }
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $index => $image) {
                 $path = $image->store('products', 'public');
@@ -123,7 +136,7 @@ class ProductController extends Controller
         $categories = Category::where('is_active', true)->get();
         $product->load(['images' => function ($query) {
             $query->orderBy('order');
-        }]);
+        }, 'stones']);
         return view('admin.products.edit', compact('product', 'categories'));
     }
 
@@ -148,6 +161,8 @@ class ProductController extends Controller
             // Metal Details
             'metal_colour' => 'nullable|string|max:100',
             'size' => 'nullable|string|max:100',
+            'earring_height' => 'nullable|numeric|min:0',
+            'earring_width' => 'nullable|numeric|min:0',    
 
             // Diamond Details
             'diamond_clarity' => 'nullable|string|max:50',
@@ -161,8 +176,9 @@ class ProductController extends Controller
             'metal_weight' => 'nullable|numeric|min:0',
             'metal_rate_per_gram' => 'nullable|numeric|min:0',
             'stone_value' => 'nullable|numeric|min:0',
-            'stone_type' => 'nullable|string|max:100',
-            'stone_count' => 'nullable|integer|min:0',
+            'stones' => 'nullable|array',
+            'stones.*.type' => 'nullable|string|max:100',
+            'stones.*.count' => 'nullable|string|max:100',
             'gst_percentage' => 'nullable|numeric|min:0',
         ]);
         
@@ -184,6 +200,7 @@ class ProductController extends Controller
             'discount_amount' => $request->discount_amount,
             'stock' => $validated['stock'],
             'is_featured' => $request->has('is_featured'),
+            'is_daily_wear' => $request->has('is_daily_wear'),
             'is_active' => $request->has('is_active'),
 
             'metal_colour' => $validated['metal_colour'] ?? null,
@@ -199,10 +216,20 @@ class ProductController extends Controller
             'metal_weight' => $validated['metal_weight'] ?? null,
             'metal_rate_per_gram' => $validated['metal_rate_per_gram'] ?? null,
             'stone_value' => $validated['stone_value'] ?? null,
-            'stone_type' => $validated['stone_type'] ?? null,
-            'stone_count' => $validated['stone_count'] ?? null,
             'gst_percentage' => $validated['gst_percentage'] ?? 3.00,
         ]);
+
+        // Replace old stones with whatever was submitted this time
+        $product->stones()->delete();
+        foreach ($request->input('stones', []) as $index => $stone) {
+            if (!empty($stone['type'])) {
+                $product->stones()->create([
+                    'stone_type' => $stone['type'],
+                    'stone_count' => $stone['count'] ?? null,
+                    'order' => $index,
+                ]);
+            }
+        }
 
         if ($request->hasFile('images')) {
             $hasExistingPrimary = $product->images()->where('is_primary', true)->exists();

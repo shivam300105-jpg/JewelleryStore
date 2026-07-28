@@ -41,7 +41,7 @@
                 @if ($product->images->count())
                     <div class="mb-6">
                         <label class="block text-sm font-medium text-gray-700 mb-2">Current Images</label>
-                        <p class="text-xs text-gray-500 mb-2">Drag images to reorder — pehli image hi frontend pe main image ban ke dikhegi.</p>
+                        <p class="text-xs text-gray-500 mb-2"> Drag and drop to reorder images. The first image will be used as the primary image on the frontend. </p>
                         <div id="sortable-images" class="flex flex-wrap gap-3">
                             @foreach ($product->images as $image)
                                 <div class="relative cursor-move" data-id="{{ $image->id }}">
@@ -107,12 +107,20 @@
                                 <input type="text" name="metal_colour" value="{{ old('metal_colour', $product->metal_colour) }}" placeholder="Yellow / Rose / White" class="w-full rounded-md border-gray-300 shadow-sm">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Weight (grams)</label>
-                                <input type="number" step="0.01" name="weight_grams" value="{{ old('weight_grams', $product->weight_grams) }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Gross Weight</label>
+                            <input type="number" step="any" name="weight_grams" value="{{ old('weight_grams', $product->weight_grams) }}" class="w-full rounded-md border-gray-300 shadow-sm">
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Size (Optional)</label>
                                 <input type="text" name="size" value="{{ old('size', $product->size) }}" placeholder="Ring size, chain length, etc." class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Earring Height (mm) <span class="text-gray-400 font-normal">(Optional)</span></label>
+                                <input type="number" step="0.01" name="earring_height" value="{{ old('earring_height', $product->earring_height) }}" placeholder="e.g. 22.5" class="w-full rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Earring Width (mm) <span class="text-gray-400 font-normal">(Optional)</span></label>
+                                <input type="number" step="0.01" name="earring_width" value="{{ old('earring_width', $product->earring_width) }}" placeholder="e.g. 8.2" class="w-full rounded-md border-gray-300 shadow-sm">
                             </div>
                         </div>
                     </div>
@@ -152,17 +160,30 @@
                     {{-- STONE DETAILS --}}
                     <div class="border-t pt-6">
                         <h3 class="text-sm font-semibold text-gray-800 mb-1">Stone Details</h3>
-                        <p class="text-xs text-gray-500 mb-4">Optional — Polki, Kundan, Ruby jaise additional stones ke liye. Khaali chhodne pe ye section frontend pe nahi dikhega.</p>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Stone Type</label>
-                                <input type="text" name="stone_type" value="{{ old('stone_type', $product->stone_type) }}" placeholder="Polki / Kundan / Ruby" class="w-full rounded-md border-gray-300 shadow-sm">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Stone Count</label>
-                                <input type="number" name="stone_count" value="{{ old('stone_count', $product->stone_count) }}" class="w-full rounded-md border-gray-300 shadow-sm">
-                            </div>
+                        <p class="text-xs text-gray-500 mb-4">Optional — Polki, Kundan, Ruby jaise additional stones ke liye. Jitne stone type hai utne add karo. Khaali chhodne pe ye section frontend pe nahi dikhega.</p>
+
+                        <div id="stone-rows-container" class="space-y-4">
+                            @php
+                                $existingStones = old('stones', $product->stones->map(fn ($s) => ['type' => $s->stone_type, 'count' => $s->stone_count])->toArray());
+                            @endphp
+                            @foreach ($existingStones as $i => $stone)
+                                <div class="stone-row grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Stone Type</label>
+                                        <input type="text" name="stones[{{ $i }}][type]" value="{{ $stone['type'] ?? '' }}" placeholder="Polki / Kundan / Ruby" class="w-full rounded-md border-gray-300 shadow-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Stone Count</label>
+                                        <input type="text" name="stones[{{ $i }}][count]" value="{{ $stone['count'] ?? '' }}" class="w-full rounded-md border-gray-300 shadow-sm">>
+                                    </div>
+                                    <div>
+                                        <button type="button" class="remove-stone-row px-3 py-2 text-sm text-red-600 border border-red-200 rounded-md hover:bg-red-50">Remove</button>
+                                    </div>
+                                </div>
+                            @endforeach
                         </div>
+
+                        <button type="button" id="add-stone-row" class="mt-4 px-4 py-2 text-sm rounded-md border border-indigo-300 text-indigo-700 hover:bg-indigo-50">+ Add Stone</button>
                     </div>
 
                     {{-- PRICE BREAKUP --}}
@@ -171,27 +192,27 @@
                         <p class="text-xs text-gray-500 mb-4">Ye values frontend pe "Price Breakup" tab me automatically calculate ho ke dikhengi.</p>
                         <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Metal Weight (net, g)</label>
+                                <label class="block text-sm font-medium text-gray-700 mb-1 h-10 flex items-end">Metal Weight (net, g)</label>
                                 <input type="number" step="0.001" name="metal_weight" value="{{ old('metal_weight', $product->metal_weight) }}" class="w-full rounded-md border-gray-300 shadow-sm">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Metal Rate (₹/g)</label>
+                                <label class="block text-sm font-medium text-gray-700 mb-1 h-10 flex items-end">Metal Rate (₹/g)</label>
                                 <input type="number" step="0.01" name="metal_rate_per_gram" value="{{ old('metal_rate_per_gram', $product->metal_rate_per_gram) }}" class="w-full rounded-md border-gray-300 shadow-sm">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Stone Value (₹)</label>
+                                <label class="block text-sm font-medium text-gray-700 mb-1 h-10 flex items-end">Stone Value (₹)</label>
                                 <input type="number" step="0.01" name="stone_value" value="{{ old('stone_value', $product->stone_value) }}" class="w-full rounded-md border-gray-300 shadow-sm">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Stone Weight (carat)</label>
+                                <label class="block text-sm font-medium text-gray-700 mb-1 h-10 flex items-end">Stone Weight (carat)</label>
                                 <input type="number" step="0.001" name="stone_weight_carat" value="{{ old('stone_weight_carat', $product->stone_weight_carat) }}" class="w-full rounded-md border-gray-300 shadow-sm">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Discount Amount (₹)</label>
+                                <label class="block text-sm font-medium text-gray-700 mb-1 h-10 flex items-end">Discount Amount (₹)</label>
                                 <input type="number" step="0.01" name="discount_amount" value="{{ old('discount_amount', $product->discount_amount) }}" placeholder="Flat amount to subtract" class="w-full rounded-md border-gray-300 shadow-sm">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">GST %</label>
+                                <label class="block text-sm font-medium text-gray-700 mb-1 h-10 flex items-end">GST %</label>
                                 <input type="number" step="0.01" name="gst_percentage" value="{{ old('gst_percentage', $product->gst_percentage ?? 3.00) }}" class="w-full rounded-md border-gray-300 shadow-sm">
                             </div>
                         </div>
@@ -251,7 +272,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Price (Original / before-discount price shown to customer) <span class="text-gray-400 font-normal">(Optional)</span></label>
-                        <input type="number" step="0.01" name="price" id="price-field" value="{{ old('price') }}" class="w-full rounded-md border-gray-300 shadow-sm">
+                        <input type="number" step="0.01" name="price" id="price-field" value="{{ old('price', $product->price) }}" class="w-full rounded-md border-gray-300 shadow-sm">
                         <p class="text-xs text-gray-500 mt-1">If left blank, the Grand Total (Discount Price) will be shown to customers as the final price.</p>
                     </div>
                         <div>
@@ -269,6 +290,10 @@
                         <label class="flex items-center gap-2">
                             <input type="checkbox" name="is_featured" value="1" {{ old('is_featured', $product->is_featured) ? 'checked' : '' }} class="rounded border-gray-300">
                             <span class="text-sm text-gray-700">Featured Product</span>
+                        </label>
+                        <label class="flex items-center gap-2">
+                            <input type="checkbox" name="is_daily_wear" value="1" {{ old('is_daily_wear', $product->is_daily_wear) ? 'checked' : '' }} class="rounded border-gray-300">
+                            <span class="text-sm text-gray-700">Daily Wear</span>
                         </label>
                         <label class="flex items-center gap-2">
                             <input type="checkbox" name="is_active" value="1" {{ old('is_active', $product->is_active) ? 'checked' : '' }} class="rounded border-gray-300">
@@ -356,7 +381,7 @@
                 // Auto-fill the "Discount Price" field with the computed Grand Total
                 // so it always reflects what the customer actually pays after discount.
                 const discountPriceField = document.getElementById('discount-price-field');
-                if (discountPriceField) discountPriceField.value = grandTotal.toFixed(2);
+                if (discountPriceField) discountPriceField.value = Math.round(grandTotal);
             }
 
             ids.forEach((name) => {
@@ -367,4 +392,41 @@
             recalc();
         })();
     </script>
+    <script>
+    (function () {
+        const container = document.getElementById('stone-rows-container');
+        let stoneIndex = container.querySelectorAll('.stone-row').length;
+
+        function addStoneRow() {
+            const row = document.createElement('div');
+            row.className = 'stone-row grid grid-cols-1 md:grid-cols-3 gap-6 items-end';
+            row.innerHTML = `
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Stone Type</label>
+                    <input type="text" name="stones[${stoneIndex}][type]" placeholder="Polki / Kundan / Ruby" class="w-full rounded-md border-gray-300 shadow-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Stone Count</label>
+                    <input type="text" name="stones[${stoneIndex}][count]" class="w-full rounded-md border-gray-300 shadow-sm">
+                </div>
+                <div>
+                    <button type="button" class="remove-stone-row px-3 py-2 text-sm text-red-600 border border-red-200 rounded-md hover:bg-red-50">Remove</button>
+                </div>
+            `;
+            container.appendChild(row);
+            stoneIndex++;
+        }
+
+        // Event delegation on the document — works no matter when the button
+        // was rendered, avoids "button does nothing" issues from load order.
+        document.addEventListener('click', function (e) {
+            if (e.target && e.target.id === 'add-stone-row') {
+                addStoneRow();
+            }
+            if (e.target && e.target.classList.contains('remove-stone-row')) {
+                e.target.closest('.stone-row').remove();
+            }
+        });
+    })();
+</script>
 </x-app-layout>

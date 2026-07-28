@@ -55,47 +55,54 @@
                     @endif
                 </div>
 
-                @if ($product->purity || $product->diamond_weight_carat)
-                    <div class="flex items-center gap-5 mb-6 text-sm text-gray-700">
-                        @if ($product->purity)
-                            <span class="flex items-center gap-2">
-                                <svg class="bounce-icon w-6 h-6" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                                    <defs>
-                                        <radialGradient id="goldCoinGrad" cx="35%" cy="30%" r="75%">
-                                            <stop offset="0%" stop-color="#fff6d5"/>
-                                            <stop offset="35%" stop-color="#f5d576"/>
-                                            <stop offset="70%" stop-color="#d4a72c"/>
-                                            <stop offset="100%" stop-color="#a67c1c"/>
-                                        </radialGradient>
-                                    </defs>
-                                    <circle cx="16" cy="16" r="14" fill="url(#goldCoinGrad)" stroke="#8a6410" stroke-width="1"/>
-                                    <circle cx="16" cy="16" r="10.5" fill="none" stroke="#a67c1c" stroke-width="0.8" opacity="0.6"/>
-                                    <text x="16" y="20" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#7a5a10" text-anchor="middle">K</text>
-                                </svg>
-                                <span class="font-medium">{{ $product->purity }}</span>
-                            </span>
-                        @endif
-                        @if ($product->diamond_weight_carat)
-                            <span class="flex items-center gap-2">
-                                <svg class="bounce-icon w-5 h-5" style="animation-delay: 0.3s;" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                                    <defs>
-                                        <linearGradient id="diamondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stop-color="#ffffff"/>
-                                            <stop offset="45%" stop-color="#cdeeff"/>
-                                            <stop offset="100%" stop-color="#7fc7e8"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <polygon points="16,3 24,11 16,29 8,11" fill="url(#diamondGrad)" stroke="#5fa8c9" stroke-width="0.7"/>
-                                    <polygon points="8,11 24,11 16,3" fill="#eaf9ff" stroke="#5fa8c9" stroke-width="0.5"/>
-                                    <polygon points="12,11 20,11 16,20" fill="#a9def0" opacity="0.7"/>
-                                    <line x1="12" y1="11" x2="16" y2="3" stroke="#5fa8c9" stroke-width="0.4"/>
-                                    <line x1="20" y1="11" x2="16" y2="3" stroke="#5fa8c9" stroke-width="0.4"/>
-                                </svg>
-                                <span class="font-medium">{{ $product->diamond_weight_carat }} ct</span>
-                            </span>
-                        @endif
+                @php
+                    $specs = [];
+
+                    if ($product->purity) {
+                        $specs[] = [
+                            'icon' => asset('images/icon-gold.png'),
+                            'text' => str_replace('K', ' Karat', strtoupper($product->purity)),
+                            'alt'  => 'Gold',
+                        ];
+                    }
+
+                    if ($product->has_diamond_details && $product->diamond_weight_carat) {
+                        $specs[] = [
+                            'icon' => asset('images/icon-diamond.png'),
+                            'text' => number_format($product->diamond_weight_carat, 2) . ' ct',
+                            'alt'  => 'Diamond',
+                        ];
+                    }
+
+                    if ($product->weight_grams) {
+                        $specs[] = [
+                            'icon' => asset('images/Gold icon.png'),
+                            'text' => rtrim(rtrim(number_format($product->weight_grams, 3), '0'), '.') . ' gm',
+                            'alt'  => 'Weight',
+                        ];
+                    }
+                @endphp
+
+                @if (count($specs))
+                    <div class="product-specs mb-6">
+                        @foreach ($specs as $index => $spec)
+                            @if ($index > 0)
+                                <span class="spec-divider">•</span>
+                            @endif
+                            <div class="spec-item">
+                                @if ($spec['icon'])
+                                    <img src="{{ $spec['icon'] }}" class="metal-icon {{ $index > 0 ? 'delay-icon' : '' }}" alt="{{ $spec['alt'] }}">
+                                @else
+                                    <svg class="metal-icon weight-icon" viewBox="0 0 24 24" fill="none" stroke="#832729" stroke-width="1.6" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7 8h10l2 11a2 2 0 01-2 2H7a2 2 0 01-2-2L7 8z" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M9 8a3 3 0 016 0" stroke-linecap="round"/>
+                                    </svg>
+                                @endif
+                                <span class="product-spec-text">{{ $spec['text'] }}</span>
+                            </div>
+                        @endforeach
                     </div>
-                @endif  
+                @endif
 
                 <div x-data="{ tab: 'details' }" class="mb-6">
                     @if ($product->has_price_breakup)
@@ -208,8 +215,14 @@
                                     <svg class="w-4 h-4 text-gray-400 transition-transform" :class="open === 'stone' ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                                 </button>
                                 <div x-show="open === 'stone'" x-collapse class="px-4 pb-4">
-                                    <p class="text-sm text-gray-800 font-medium">{{ $product->stone_type }}{{ $product->stone_count ? ' (' . $product->stone_count . ')' : '' }}</p>
-                                    <p class="text-gray-500 text-xs">Gemstone 1</p>
+                                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+                                        @foreach ($product->stones as $index => $stone)
+                                            <div>
+                                                <p class="text-gray-800 font-medium">{{ $stone->stone_type }}{{ $stone->stone_count ? ' (' . $stone->stone_count . ')' : '' }}</p>
+                                                <p class="text-gray-500 text-xs">Gemstone {{ $index + 1 }}</p>
+                                            </div>
+                                        @endforeach
+                                    </div>
                                 </div>
                             </div>
                         @endif
@@ -354,9 +367,59 @@
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-4px); }
         }
-        .bounce-icon {
-            animation: gentle-bounce 1.6s ease-in-out infinite;
+        @keyframes floatingIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
         }
+
+        .product-specs {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .spec-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #832729 !important;
+            font-size: 18px;
+            line-height: 1;
+            margin: 0 2px;
+        }
+
+        .product-spec-text {
+            color: #832729 !important;
+            font-size: 19px;
+            font-weight: 500;
+            font-family: "Cormorant Garamond", serif;
+            line-height: 1;
+        }
+
+        .delay-icon {
+            animation-delay: .4s;
+        }
+
+        .metal-icon {
+            animation: floatingIcon 1.8s ease-in-out infinite;
+            transition: .3s;
+        }
+
+        .metal-icon:hover {
+            transform: scale(1.15);
+        }
+
+        .weight-icon {
+            width: 18px;
+            height: 18px;
+        }
+
     </style>
     @if ($product->images->count() > 1)
     <script>

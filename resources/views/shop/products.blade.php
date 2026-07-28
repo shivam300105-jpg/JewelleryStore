@@ -2,30 +2,34 @@
 
     <section class="max-w-7xl mx-auto px-6 py-16">
         <div class="text-center mb-10">
-            <p class="text-gold text-xs tracking-[0.25em] uppercase mb-2">Our Collection</p>
-            <h1 class="font-royal text-4xl font-bold text-gray-800">Explore Jewellery</h1>
+            <p class="text-gold text-xs tracking-[0.25em] uppercase mb-2">
+                {{ $currentCategory ? 'Category' : 'Our Collection' }}
+            </p>
+
+            <h1 class="font-royal text-4xl font-bold text-gray-800">
+                {{ $currentCategory ? $currentCategory : 'Explore Jewellery' }}
+            </h1>
+
+            @if($currentCategory)
+                <p class="text-gray-500 mt-2">
+                    {{ $products->total() }} {{ Str::plural('product', $products->total()) }} found
+                </p>
+            @endif
         </div>
 
         <div x-data="{ filterOpen: false }" class="relative mb-12">
 
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <a href="{{ route('shop.products') }}"
-                   class="px-5 py-2 rounded-full text-sm border {{ !request('category') ? 'btn-gold border-transparent' : 'border-gray-300 text-gray-600 hover:border-brand hover:text-brand' }}">
-                    All
-                </a>
-                @foreach ($categories as $category)
-                    <a href="{{ route('shop.products', ['category' => $category->id]) }}"
-                       class="px-5 py-2 rounded-full text-sm border {{ request('category') == $category->id ? 'btn-gold border-transparent' : 'border-gray-300 text-gray-600 hover:border-brand hover:text-brand' }}">
-                        {{ $category->name }}
-                    </a>
-                @endforeach
-
-                {{-- FILTER ICON BUTTON --}}
+            {{-- FILTER TRIGGER — just the icon/button, no category pills --}}
+            <div class="flex items-center justify-center">
                 <button @click="filterOpen = !filterOpen"
-                        class="w-10 h-10 rounded-full btn-gold shadow-sm flex items-center justify-center hover:scale-105 transition ml-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="flex items-center gap-2 px-6 py-2.5 rounded-full btn-gold shadow-sm hover:shadow-md hover:scale-[1.02] transition-all duration-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h18M6 12h12M10 20h4"/>
                     </svg>
+                    <span class="text-sm font-medium">Filters</span>
+                    @if(request('category') || request('metal_type') || request('min_price') || request('max_price') || (request('sort') && request('sort') != 'newest'))
+                        <span class="w-2 h-2 rounded-full bg-white"></span>
+                    @endif
                 </button>
             </div>
 
@@ -38,7 +42,7 @@
      x-transition:leave="transition ease-in duration-150"
      x-transition:leave-start="opacity-100 translate-y-0"
      x-transition:leave-end="opacity-0 -translate-y-2"
-     class="mt-5"
+     class="mt-5 bg-white border border-gray-100 shadow-lg rounded-2xl p-6 max-w-4xl mx-auto"
      style="display:none;">
 
     <form method="GET"
@@ -46,9 +50,15 @@
           onsubmit="return cleanEmptyFilterFields(this)"
           class="flex flex-wrap items-end justify-center gap-5">
 
-                    @if(request('category'))
-                        <input type="hidden" name="category" value="{{ request('category') }}">
-                    @endif
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-1 tracking-wide uppercase">Category</label>
+                        <select name="category" class="text-sm border-gray-300 rounded-lg">
+                            <option value="">All Categories</option>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
 
                     <div>
                         <label class="block text-xs text-gray-500 mb-1 tracking-wide uppercase">Metal Type</label>
@@ -81,8 +91,8 @@
 
                     <button type="submit" class="btn-gold px-6 py-2 rounded-lg text-sm">Apply</button>
 
-                    @if(request('metal_type') || request('min_price') || request('max_price') || request('purity') || (request('sort') && request('sort') != 'newest'))
-                        <a href="{{ route('shop.products', request('category') ? ['category' => request('category')] : []) }}" class="text-sm text-gray-400 hover:text-brand underline">Clear</a>
+                    @if(request('category') || request('metal_type') || request('min_price') || request('max_price') || request('purity') || (request('sort') && request('sort') != 'newest'))
+                        <a href="{{ route('shop.products') }}" class="text-sm text-gray-400 hover:text-brand underline">Clear</a>
                     @endif
                 </form>
             </div>
@@ -107,11 +117,23 @@
                     @endauth
         
                     <a href="{{ route('shop.product.show', $product) }}">
-                        <div class="aspect-square bg-gray-50 overflow-hidden">
+                        <div class="aspect-square bg-gray-50 overflow-hidden relative">
                             @if ($product->primaryImage)
-                                <img src="{{ asset('storage/' . $product->primaryImage->image_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <img src="{{ asset('storage/' . $product->primaryImage->image_path) }}"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500 {{ $product->stock == 0 ? 'grayscale opacity-60' : '' }}">
                             @else
                                 <div class="w-full h-full flex items-center justify-center text-gray-300 text-sm">No Image</div>
+                            @endif
+
+                                @if($product->stock > 0 && $product->stock <= 5)
+                                    <span class="absolute bottom-2 left-2 bg-white/95 text-brand text-[10px] font-semibold px-2.5 py-1 rounded-full shadow-sm border border-brand/15 flex items-center gap-1">
+                                        <svg class="w-2.5 h-2.5 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2l1.5 5.5L17 9l-5.5 1.5L10 16l-1.5-5.5L3 9l5.5-1.5L10 2z"/></svg>
+                                        Only {{ $product->stock }} left
+                                    </span>
+                                @elseif($product->stock == 0)
+                                <span class="absolute inset-0 flex items-center justify-center bg-black/40">
+                                    <span class="bg-white text-gray-800 text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm tracking-wide uppercase">Out of Stock</span>
+                                </span>
                             @endif
                         </div>
                         <div class="p-4">

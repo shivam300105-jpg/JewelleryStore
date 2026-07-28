@@ -9,7 +9,7 @@ class Product extends Model
     protected $fillable = [
         'category_id', 'name', 'slug', 'description', 'sku',
         'metal_type', 'purity', 'weight_grams', 'making_charges',
-        'price', 'discount_price', 'discount_amount', 'stock', 'is_featured', 'is_active',
+        'price', 'discount_price', 'discount_amount', 'stock', 'is_featured', 'is_active', 'is_daily_wear',
         'metal_colour', 'size',
         'diamond_clarity', 'diamond_colour', 'diamond_count', 'diamond_setting', 'diamond_shape', 'diamond_weight_carat',
         'metal_weight', 'metal_rate_per_gram', 'stone_value', 'stone_weight_carat', 'gst_percentage',
@@ -30,7 +30,10 @@ class Product extends Model
     {
         return $this->hasOne(ProductImage::class)->where('is_primary', true);
     }
-
+    public function stones()
+    {
+        return $this->hasMany(ProductStone::class)->orderBy('order');
+    }
     // Final selling price = price + making charges - discount
     public function getFinalPriceAttribute()
     {
@@ -49,7 +52,7 @@ class Product extends Model
         return $this->metal_value + ($this->stone_value ?? 0) + ($this->making_charges ?? 0);
     }
 
-    public function getDiscountAmountAttribute()
+    public function getComputedDiscountAmountAttribute()
     {
         if (!$this->discount_price || !$this->price) return 0;
         $ratio = $this->discount_price / $this->price;
@@ -58,7 +61,7 @@ class Product extends Model
 
     public function getSubtotalAfterDiscountAttribute()
     {
-        return $this->discount_price ? ($this->subtotal - $this->discount_amount) : $this->subtotal;
+        return $this->discount_price ? ($this->subtotal - $this->computed_discount_amount) : $this->subtotal;
     }
 
     public function getGstAmountAttribute()
@@ -83,7 +86,7 @@ class Product extends Model
 
     public function getHasStoneDetailsAttribute()
     {
-        return !empty($this->stone_type) || !empty($this->stone_count);
+        return $this->stones->count() > 0;
     }
 
     public function getHasPriceBreakupAttribute()
