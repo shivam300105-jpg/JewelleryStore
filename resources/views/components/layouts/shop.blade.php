@@ -22,13 +22,13 @@
 </head>
 <body class="bg-[#FFFDF9]">
 
-    <div x-data="{ scrolled: false, activeMenu: null, mobileMenuOpen: false, mobileSearchOpen: false, mobileActiveMenu: null, mobileTab: 'category', currency: 'INR' }" x-init="window.addEventListener('scroll', () => scrolled = window.scrollY > 40)">
+    <div x-data="{ scrolled: false, activeMenu: null, mobileMenuOpen: false, mobileSearchOpen: false, mobileActiveMenu: null, mobileTab: 'category', currency: 'INR' }" x-init="window.addEventListener('scroll', () => scrolled = window.scrollY > 40); $nextTick(() => { $refs.headerSpacer.style.height = $refs.stickyHeader.offsetHeight + 'px' }); window.addEventListener('resize', () => { $refs.headerSpacer.style.height = $refs.stickyHeader.offsetHeight + 'px' })">
 
-    <header class="bg-white sticky top-0 z-50 shadow-sm">
+   <header x-ref="stickyHeader" class="bg-white fixed top-0 inset-x-0 z-50 shadow-sm">
 
         {{-- ROW 1: Logo + Search + Icons --}}
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 lg:h-20 gap-3 lg:gap-6">
+            <div class="flex items-center justify-between h-16 lg:h-20 gap-3 lg:gap-6 relative">
 
                 {{-- Hamburger — mobile & tablet only --}}
                 <button type="button" @click="mobileMenuOpen = true" class="lg:hidden text-brand flex-shrink-0" aria-label="Open menu">
@@ -42,7 +42,7 @@
                 </a>
 
                 {{-- Desktop / tablet search bar --}}
-                <form action="{{ route('shop.search') }}" method="GET" class="hidden md:block flex-1 mx-6" style="max-width: 480px;">
+                <form action="{{ route('shop.search') }}" method="GET" class="hidden md:block absolute left-1/2 -translate-x-1/2 w-full" style="max-width: 480px;">
                     <div class="relative">
                         <input type="text" name="q" id="headerSearchInput" autocomplete="off"
                                class="w-full h-11 border border-gray-200 rounded-full pl-5 pr-11 text-sm text-gray-700 shadow-sm hover:shadow-md transition duration-300 focus:outline-none focus:border-brand">
@@ -260,6 +260,8 @@
             </div>
         </div>
     </header>
+
+    <div x-ref="headerSpacer" x-effect="scrolled; $nextTick(() => { $refs.headerSpacer.style.height = $refs.stickyHeader.offsetHeight + 'px' })" style="transition: height 150ms ease;"></div>
 
     {{-- ============ MOBILE MENU DRAWER (hamburger) ============ --}}
     <div x-show="mobileMenuOpen" x-transition.opacity class="fixed inset-0 bg-black/40 z-[60] lg:hidden" @click="mobileMenuOpen = false" style="display:none;"></div>
@@ -1256,8 +1258,44 @@
                             </a>
                         </div>
 
-                        <div class="invisible"></div>
-                    </div>
+                        <div class="mt-8 px-6">
+                            <div class="bg-gradient-to-r from-[#FBF3E9] via-[#FFF8F1] to-[#FBF3E9]
+                                        rounded-2xl
+                                        border border-[#F0E4D6]
+                                        px-8 py-5
+                                        flex items-center justify-between
+                                        shadow-sm
+                                        hover:shadow-md
+                                        transition-all duration-300">
+                                <div>
+                                    <p class="text-base font-semibold text-[#4b2323]">Jewellery For Every Moment</p>
+                                    <p class="text-sm text-gray-500 mt-1">Explore our complete collection</p>
+                                </div>
+                                <a href="{{ route('shop.products') }}"
+                                    class="bg-brand text-white text-sm font-medium
+                                    px-6 py-2.5 rounded-full
+                                    flex items-center gap-2
+                                    hover:bg-[#6d102d]
+                                    transition">
+
+                                    View All
+
+                                    <svg class="w-4 h-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24">
+
+                                    <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 12h14M13 5l7 7-7 7"/>
+
+                                    </svg>
+
+                                </a>
+                            </div>
+                        </div>
+                                            </div>
                     <div class="w-72 flex-shrink-0 pl-8 border-l border-gray-200 flex flex-col py-8">
                         <a href="{{ route('shop.products') }}"
                         class="block bg-white rounded-2xl overflow-hidden border border-gray-100">
@@ -1293,253 +1331,319 @@
                         </a>
                     </div>
                 </div>
-                <div class="bg-[#FBF3E9] px-8 py-4">
-                    <div class="max-w-7xl mx-auto flex items-center justify-between">
-                        <div>
-                            <p class="text-sm font-medium text-gray-800">Jewellery For Every Moment</p>
-                            <p class="text-xs text-gray-500">Explore our complete collection</p>
-                        </div>
-                        <a href="{{ route('shop.products') }}" class="bg-brand text-white text-xs px-4 py-2 rounded-full">View All</a>
-                    </div>
-                </div>
+            </div>
         </div>
+            {{-- ============ GOLD MEGA MENU ============ --}}
+            <div x-show="activeMenu === 'gold'" x-transition @mouseenter="activeMenu = 'gold'" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100" style="display: none;">
+                <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex">
+                    <div class="w-40 border-r border-gray-100 py-16 space-y-1 flex-shrink-0">
+                        <button @mouseenter="tab = 'category'"
+                            :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
+                            class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
+                            Category
+                        </button>
 
-        {{-- ============ GOLD MEGA MENU ============ --}}
-        <div x-show="activeMenu === 'gold'" x-transition @mouseenter="activeMenu = 'gold'" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100" style="display: none;">
-            <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex">
-                <div class="w-40 border-r border-gray-100 py-16 space-y-1 flex-shrink-0">
-                    <button @mouseenter="tab = 'category'"
-                        :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
-                        class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
-                        Category
-                    </button>
+                        <button @mouseenter="tab = 'price'"
+                            :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
+                            class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
+                            Price
+                        </button>
 
-                    <button @mouseenter="tab = 'price'"
-                        :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
-                        class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
-                        Price
-                    </button>
+                        <button @mouseenter="tab = 'occasion'"
+                            :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
+                            class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
+                            Occasion
+                        </button>
 
-                    <button @mouseenter="tab = 'occasion'"
-                        :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
-                        class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
-                        Occasion
-                    </button>
+                        <button @mouseenter="tab = 'goldcoin'"
+                            :class="tab === 'goldcoin' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
+                            class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
+                            Gold Coin
+                        </button>
 
-                    <button @mouseenter="tab = 'goldcoin'"
-                        :class="tab === 'goldcoin' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
-                        class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
-                        Gold Coin
-                    </button>
+                        <button @mouseenter="tab = 'men'"
+                            :class="tab === 'men' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
+                            class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
+                            Men
+                        </button>
 
-                    <button @mouseenter="tab = 'men'"
-                        :class="tab === 'men' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
-                        class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
-                        Men
-                    </button>
-
-                    <button @mouseenter="tab = 'metal'"
-                        :class="tab === 'metal' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
-                        class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
-                        Metal
-                    </button>
-                </div>
-
-                <div class="flex-1 px-0 flex flex-col self-start">
-                    {{-- CATEGORY --}}
-                    <div
-                        x-show="tab === 'category'"
-                        class="grid w-full min-h-[300px] border-b border-gray-200"
-                        style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-                        <div class="border-r border-gray-200 pl-0 pr-8 py-5 grid" style="grid-template-rows: repeat(4, 1fr);">
-                            <a href="{{ route('shop.search', ['q' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    <img src="{{ asset('images/all-gold.webp') }}" class="w-full h-full object-cover">
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">All Gold</span>
-                            </a>
-                            <a href="{{ route('shop.products', ['category_name' => 'Earrings', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Earrings']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Earrings']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><path d="M8 9.5h8l-1 8a3 3 0 01-6 0l-1-8z"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Earrings</span>
-                            </a>
-                            <a href="{{ route('shop.products', ['category_name' => 'Rings', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Rings']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Rings']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 4l3-2 3 2-1.5 4h-3L9 4z"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Rings</span>
-                            </a>
-                            <a href="{{ route('shop.search', ['q' => 'Gold Nose Pin']) }}" class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Nose Pin']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Nose Pin']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><path d="M12 6.2v10" stroke-linecap="round"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Nose Pins</span>
-                            </a>
-                        </div>
-                        <div class="border-r border-gray-200 px-8 py-5">
-                            <a href="{{ route('shop.products', ['category_name' => 'Bangles', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Bangles']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Bangles']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Bangles</span>
-                            </a>
-                            <a href="{{ route('shop.products', ['category_name' => 'Chains', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Chains']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Chains']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Chains</span>
-                            </a>
-                            <a href="{{ route('shop.products', ['category_name' => 'Gold Engagement Rings']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Gold Engagement Rings']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Gold Engagement Rings']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 4l3-2 3 2-1.5 4h-3L9 4z"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Engagement Rings</span>
-                            </a>
-                            <a href="{{ route('shop.products', ['category_name' => 'Gold Kadas']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Gold Kadas']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Gold Kadas']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Kadas</span>
-                            </a>
-                        </div>
-                        <div class="px-8 py-5 grid" style="grid-template-rows: repeat(4, 1fr);">
-                            <a href="{{ route('shop.products', ['category_name' => 'Bracelets', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Bracelets']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Bracelets']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="5"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Bracelets</span>
-                            </a>
-                            <a href="{{ route('shop.search', ['q' => 'Gold Pendant']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Pendants']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Pendants']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 3v4" stroke-linecap="round"/><circle cx="12" cy="13" r="5"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Pendants</span>
-                            </a>
-                            <a href="{{ route('shop.products', ['category_name' => 'Necklaces', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Necklaces']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Necklaces']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4c3 4 5 5 8 5s5-1 8-5" stroke-linecap="round"/><circle cx="12" cy="15" r="2.5"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Necklaces</span>
-                            </a>
-                            <a href="{{ route('shop.products', ['category_name' => 'Mangalsutra', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Mangalsutra']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Mangalsutra']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 3v3M8 8h8l1 10a2 2 0 01-2 2H9a2 2 0 01-2-2L8 8z"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Mangalsutras</span>
-                            </a>
-                        </div>
+                        <button @mouseenter="tab = 'metal'"
+                            :class="tab === 'metal' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
+                            class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
+                            Metal
+                        </button>
                     </div>
 
-                    {{-- PRICE --}}
-                    <div x-show="tab === 'price'" x-transition
-                        class="grid grid-cols-4 gap-x-6 gap-y-3 pt-8 pb-6 px-6">
-                            <a href="{{ route('shop.products', ['max_price' => 25000, 'sort' => 'price_low']) }}"
-                            class="group relative z-0 hover:z-10 flex flex-col items-center text-center
+                    <div class="flex-1 px-0 flex flex-col self-start">
+                        {{-- CATEGORY --}}
+                        <div
+                            x-show="tab === 'category'"
+                            class="grid w-full min-h-[300px] border-b border-gray-200"
+                            style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+                            <div class="border-r border-gray-200 pl-0 pr-8 py-5 grid" style="grid-template-rows: repeat(4, 1fr);">
+                                <a href="{{ route('shop.search', ['q' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        <img src="{{ asset('images/all-gold.webp') }}" class="w-full h-full object-cover">
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">All Gold</span>
+                                </a>
+                                <a href="{{ route('shop.products', ['category_name' => 'Earrings', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Earrings']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Earrings']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><path d="M8 9.5h8l-1 8a3 3 0 01-6 0l-1-8z"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Earrings</span>
+                                </a>
+                                <a href="{{ route('shop.products', ['category_name' => 'Rings', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Rings']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Rings']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 4l3-2 3 2-1.5 4h-3L9 4z"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Rings</span>
+                                </a>
+                                <a href="{{ route('shop.search', ['q' => 'Gold Nose Pin']) }}" class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Nose Pin']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Nose Pin']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><path d="M12 6.2v10" stroke-linecap="round"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Nose Pins</span>
+                                </a>
+                            </div>
+                            <div class="border-r border-gray-200 px-8 py-5">
+                                <a href="{{ route('shop.products', ['category_name' => 'Bangles', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Bangles']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Bangles']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Bangles</span>
+                                </a>
+                                <a href="{{ route('shop.products', ['category_name' => 'Chains', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Chains']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Chains']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Chains</span>
+                                </a>
+                                <a href="{{ route('shop.products', ['category_name' => 'Gold Engagement Rings']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Gold Engagement Rings']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Gold Engagement Rings']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 4l3-2 3 2-1.5 4h-3L9 4z"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Engagement Rings</span>
+                                </a>
+                                <a href="{{ route('shop.products', ['category_name' => 'Gold Kadas']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Gold Kadas']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Gold Kadas']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Kadas</span>
+                                </a>
+                            </div>
+                            <div class="px-8 py-5 grid" style="grid-template-rows: repeat(4, 1fr);">
+                                <a href="{{ route('shop.products', ['category_name' => 'Bracelets', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Bracelets']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Bracelets']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="5"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Bracelets</span>
+                                </a>
+                                <a href="{{ route('shop.search', ['q' => 'Gold Pendant']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Pendants']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Pendants']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 3v4" stroke-linecap="round"/><circle cx="12" cy="13" r="5"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Pendants</span>
+                                </a>
+                                <a href="{{ route('shop.products', ['category_name' => 'Necklaces', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Necklaces']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Necklaces']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4c3 4 5 5 8 5s5-1 8-5" stroke-linecap="round"/><circle cx="12" cy="15" r="2.5"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Necklaces</span>
+                                </a>
+                                <a href="{{ route('shop.products', ['category_name' => 'Mangalsutra', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Mangalsutra']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Mangalsutra']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 3v3M8 8h8l1 10a2 2 0 01-2 2H9a2 2 0 01-2-2L8 8z"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Gold Mangalsutras</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        {{-- PRICE --}}
+                        <div x-show="tab === 'price'" x-transition
+                            class="grid grid-cols-4 gap-x-6 gap-y-3 pt-8 pb-6 px-6">
+                                <a href="{{ route('shop.products', ['max_price' => 25000, 'sort' => 'price_low']) }}"
+                                class="group relative z-0 hover:z-10 flex flex-col items-center text-center
+                                        p-2.5 rounded-xl
+                                        border border-transparent
+                                        hover:border-[#832728]
+                                        hover:shadow-[0_10px_22px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.05)]
+                                        transition-all duration-300 ease-out">
+
+                                    <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fafafa]">
+                                        <img src="{{ asset('images/all-jew-below-25k-hr.webp') }}"
+                                            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                                    </div>
+
+                                    <p class="text-sm font-medium text-gray-800 group-hover:text-[#832728] transition-colors duration-300 mt-3">
+                                        <25K
+                                    </p>
+
+                                </a> 
+                                <a href="{{ route('shop.products', ['min_price' => 25000, 'max_price' => 50000, 'sort' => 'price_low']) }}"
+                                class="group relative z-0 hover:z-10 flex flex-col items-center text-center
+                                        p-2.5 rounded-xl
+                                        border border-transparent
+                                        hover:border-[#832728]
+                                        hover:shadow-[0_10px_22px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.05)]
+                                        transition-all duration-300 ease-out">
+
+                                    <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fafafa]">
+                                        <img src="{{ asset('images/all-jew-25k-50k-hr.webp') }}"
+                                            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                                    </div>
+
+                                    <p class="text-sm font-medium text-gray-800 group-hover:text-[#832728] transition-colors duration-300 mt-3">
+                                        25K - 50K
+                                    </p>
+
+                                </a>
+                                <a href="{{ route('shop.products', ['min_price' => 50000, 'max_price' => 100000, 'sort' => 'price_low']) }}"
+                                class="group relative z-0 hover:z-10 flex flex-col items-center text-center
+                                        p-2.5 rounded-xl
+                                        border border-transparent
+                                        hover:border-[#832728]
+                                        hover:shadow-[0_10px_22px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.05)]
+                                        transition-all duration-300 ease-out">
+
+                                    <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fafafa]">
+                                        <img src="{{ asset('images/all-jew-50k-1l-hr.webp') }}"
+                                            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                                    </div>
+
+                                    <p class="text-sm font-medium text-gray-800 group-hover:text-[#832728] transition-colors duration-300 mt-3">
+                                        50K - 1L
+                                    </p>
+
+                                </a>
+                                <a href="{{ route('shop.products', ['min_price' => 100000, 'sort' => 'price_low']) }}"
+                                class="group relative z-0 hover:z-10 flex flex-col items-center text-center
+                                        p-2.5 rounded-xl
+                                        border border-transparent
+                                        hover:border-[#832728]
+                                        hover:shadow-[0_10px_22px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.05)]
+                                        transition-all duration-300 ease-out">
+
+                                    <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fafafa]">
+                                        <img src="{{ asset('images/all-jew-50k-1l-hr.webp') }}"
+                                            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                                    </div>
+
+                                    <p class="text-sm font-medium text-gray-800 group-hover:text-[#832728] transition-colors duration-300 mt-3">
+                                        1L & Above
+                                    </p>
+
+                                </a>
+                        </div>
+
+                        {{-- OCCASION --}}
+                        <div x-show="tab === 'occasion'" x-transition class="grid grid-cols-4 gap-x-6 gap-y-3 pt-8 pb-6 px-6">
+                            <a href="{{ route('shop.search', ['q' => 'Office Wear']) }}"    class="group relative z-0 hover:z-10 flex flex-col items-center text-center
                                     p-2.5 rounded-xl
                                     border border-transparent
                                     hover:border-[#832728]
@@ -1547,17 +1651,18 @@
                                     transition-all duration-300 ease-out">
 
                                 <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fafafa]">
-                                    <img src="{{ asset('images/all-jew-below-25k-hr.webp') }}"
+
+                                    <img src="{{ asset('images/office-wear.webp') }}"
                                         class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+
                                 </div>
 
                                 <p class="text-sm font-medium text-gray-800 group-hover:text-[#832728] transition-colors duration-300 mt-3">
-                                    <25K
+                                    Office Wear
                                 </p>
 
-                            </a> 
-                            <a href="{{ route('shop.products', ['min_price' => 25000, 'max_price' => 50000, 'sort' => 'price_low']) }}"
-                            class="group relative z-0 hover:z-10 flex flex-col items-center text-center
+                            </a>
+                            <a href="{{ route('shop.search', ['q' => 'Modern Wear']) }}"    class="group relative z-0 hover:z-10 flex flex-col items-center text-center
                                     p-2.5 rounded-xl
                                     border border-transparent
                                     hover:border-[#832728]
@@ -1565,17 +1670,18 @@
                                     transition-all duration-300 ease-out">
 
                                 <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fafafa]">
-                                    <img src="{{ asset('images/all-jew-25k-50k-hr.webp') }}"
+
+                                    <img src="{{ asset('images/modern-wear.webp') }}"
                                         class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+
                                 </div>
 
                                 <p class="text-sm font-medium text-gray-800 group-hover:text-[#832728] transition-colors duration-300 mt-3">
-                                    25K - 50K
+                                    Modern Wear
                                 </p>
 
                             </a>
-                            <a href="{{ route('shop.products', ['min_price' => 50000, 'max_price' => 100000, 'sort' => 'price_low']) }}"
-                            class="group relative z-0 hover:z-10 flex flex-col items-center text-center
+                            <a href="{{ route('shop.search', ['q' => 'Casual Wear']) }}"    class="group relative z-0 hover:z-10 flex flex-col items-center text-center
                                     p-2.5 rounded-xl
                                     border border-transparent
                                     hover:border-[#832728]
@@ -1583,17 +1689,18 @@
                                     transition-all duration-300 ease-out">
 
                                 <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fafafa]">
-                                    <img src="{{ asset('images/all-jew-50k-1l-hr.webp') }}"
+
+                                    <img src="{{ asset('images/casual-wear.webp') }}"
                                         class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+
                                 </div>
 
                                 <p class="text-sm font-medium text-gray-800 group-hover:text-[#832728] transition-colors duration-300 mt-3">
-                                    50K - 1L
+                                    Casual Wear
                                 </p>
 
                             </a>
-                            <a href="{{ route('shop.products', ['min_price' => 100000, 'sort' => 'price_low']) }}"
-                            class="group relative z-0 hover:z-10 flex flex-col items-center text-center
+                            <a href="{{ route('shop.search', ['q' => 'Traditional Wear']) }}"    class="group relative z-0 hover:z-10 flex flex-col items-center text-center
                                     p-2.5 rounded-xl
                                     border border-transparent
                                     hover:border-[#832728]
@@ -1601,429 +1708,378 @@
                                     transition-all duration-300 ease-out">
 
                                 <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fafafa]">
-                                    <img src="{{ asset('images/all-jew-50k-1l-hr.webp') }}"
+
+                                    <img src="{{ asset('images/traditional-wear.webp') }}"
                                         class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+
                                 </div>
 
                                 <p class="text-sm font-medium text-gray-800 group-hover:text-[#832728] transition-colors duration-300 mt-3">
-                                    1L & Above
+                                    Traditional Wear
                                 </p>
 
                             </a>
-                    </div>
+                        </div>
+                        {{-- GOLD COIN --}}
+                        <div
+                            x-show="tab === 'goldcoin'"
+                            x-transition
+                            class="grid w-full border-b border-gray-200"
+                            style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+                            
+                            <div class="flex flex-col py-5 pl-0 pr-8 border-r border-gray-200 space-y-2">
+                                <a href="{{ route('shop.search',['q'=>'Special Coin']) }}"
+                                class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
 
-                    {{-- OCCASION --}}
-                    <div x-show="tab === 'occasion'" x-transition class="grid grid-cols-4 gap-x-6 gap-y-3 pt-8 pb-6 px-6">
-                        <a href="{{ route('shop.search', ['q' => 'Office Wear']) }}"    class="group relative z-0 hover:z-10 flex flex-col items-center text-center
-                                p-2.5 rounded-xl
-                                border border-transparent
-                                hover:border-[#832728]
-                                hover:shadow-[0_10px_22px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.05)]
-                                transition-all duration-300 ease-out">
+                                    <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
 
-                            <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fafafa]">
+                                        <img src="{{ asset('images/special-coins.webp') }}"
+                                            class="w-full h-full object-cover">
 
-                                <img src="{{ asset('images/office-wear.webp') }}"
-                                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                                    </span>
+
+                                    <span class="text-sm text-gray-700 group-hover:text-brand">
+                                        Special Coins
+                                    </span>
+
+                                </a>
+                            
+                                <a href="{{ route('shop.search',['q'=>'1 Gram Coin']) }}"
+                                class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+
+                                    <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
+
+                                        <img src="{{ asset('images/Gold-Coin.webp') }}"
+                                            class="w-full h-full object-cover">
+
+                                    </span>
+
+                                    <span class="text-sm text-gray-700 group-hover:text-brand">
+                                        1 Gram
+                                    </span>
+
+                                </a>
+
+                                <a href="{{ route('shop.search',['q'=>'2 Gram Coin']) }}"
+                                class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+
+                                    <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
+
+                                        <img src="{{ asset('images/Gold-Coin.webp') }}"
+                                            class="w-full h-full object-cover">
+
+                                    </span>
+
+                                    <span class="text-sm text-gray-700 group-hover:text-brand">
+                                        2 Gram
+                                    </span>
+
+                                </a>
+                            </div>
+
+                            <div class="flex flex-col py-5 px-8 border-r border-gray-200 space-y-2">
+                                <a href="{{ route('shop.search',['q'=>'4 Gram Coin']) }}"
+                                class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+
+                                    <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
+                                        <img src="{{ asset('images/Gold-Coin.webp') }}"
+                                            class="w-full h-full object-cover">
+                                    </span>
+
+                                    <span class="text-sm text-gray-700 group-hover:text-brand">
+                                        4 Gram
+                                    </span>
+
+                                </a>
+
+                                <a href="{{ route('shop.search',['q'=>'5 Gram Coin']) }}"
+                                class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+
+                                    <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
+                                        <img src="{{ asset('images/Gold-Coin.webp') }}"
+                                            class="w-full h-full object-cover">
+                                    </span>
+
+                                    <span class="text-sm text-gray-700 group-hover:text-brand">
+                                        5 Gram
+                                    </span>
+
+                                </a>
+                            </div>
+
+                            <div class="flex flex-col py-5 px-8 space-y-2">
+                                <a href="{{ route('shop.search',['q'=>'8 Gram Coin']) }}"
+                                class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+
+                                    <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
+                                        <img src="{{ asset('images/Gold-Coin.webp') }}"
+                                            class="w-full h-full object-cover">
+                                    </span>
+
+                                    <span class="text-sm text-gray-700 group-hover:text-brand">
+                                        8 Gram
+                                    </span>
+
+                                </a>
+
+                                <a href="{{ route('shop.search',['q'=>'10 Gram Coin']) }}"
+                                class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+
+                                    <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
+                                        <img src="{{ asset('images/Gold-Coin.webp') }}"
+                                            class="w-full h-full object-cover">
+                                    </span>
+
+                                    <span class="text-sm text-gray-700 group-hover:text-brand">
+                                        10 Gram
+                                    </span>
+
+                                </a>
+                            </div>
+                        </div>
+
+                        {{-- MEN --}}
+                        <div
+                            x-show="tab === 'men'"
+                            x-transition
+                            class="grid w-full border-b border-gray-200"
+                            style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+                            <div class="flex flex-col py-5 pl-0 pr-8 border-r border-gray-200 space-y-2">
+                                <a href="{{ route('shop.products', ['category_name' => 'Bracelets', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Bracelets']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Bracelets']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="5"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Men's Bracelets</span>
+                                </a>
+                                <a href="{{ route('shop.products', ['category_name' => 'Gold Kadas']) }}" class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Gold Kadas']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Gold Kadas']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Men's Kadas</span>
+                                </a>
+                            </div>
+                            <div class="flex flex-col py-5 px-8 border-r border-gray-200 space-y-2">
+                                <a href="{{ route('shop.products', ['category_name' => 'Chains', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Chains']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Chains']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Men's Chains</span>
+                                </a>
+                                <a href="{{ route('shop.search', ['q' => 'Men Pendant']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Pendants']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Pendants']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 3v4" stroke-linecap="round"/><circle cx="12" cy="13" r="5"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Men's Pendants</span>
+                                </a>
+                            </div>
+                            <div class="flex flex-col py-5 px-8 space-y-2">
+                                <a href="{{ route('shop.products', ['category_name' => 'Gold Engagement Rings']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Gold Engagement Rings']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Gold Engagement Rings']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 4l3-2 3 2-1.5 4h-3L9 4z"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Men's Engagement Rings</span>
+                                </a>
+                                <a href="{{ route('shop.products', ['category_name' => 'Rings', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                                    <span
+                                        class="w-10 h-10 rounded-full overflow-hidden
+                                        border border-[#ECE7DF]
+                                        bg-white
+                                        transition-all duration-300 ease-out
+                                        group-hover:border-[#832728]">
+                                        @if(!empty($categoryImages['Rings']))
+                                            <img src="{{ asset('storage/' . $categoryImages['Rings']) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 4l3-2 3 2-1.5 4h-3L9 4z"/></svg>
+                                        @endif
+                                    </span>
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition">Men's Rings</span>
+                                </a>
+                            </div>    
+                        </div>
+
+                        {{-- METAL --}}
+                        <div
+                            x-show="tab === 'metal'"
+                            x-transition
+                            class="grid w-full border-b border-gray-200"
+                            style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+
+                            <div class="flex flex-col py-5 pl-0 pr-8 border-r border-gray-200 space-y-2">
+
+                                <a href="{{ route('shop.search',['q'=>'Rose Gold']) }}"
+                                class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+
+                                    <span class="w-11 h-11 rounded-full bg-white border border-gray-200 overflow-hidden flex items-center justify-center shadow-sm">
+                                        <img src="{{ asset('images/metal-rose.webp') }}"
+                                            class="w-full h-full object-cover">
+                                    </span>
+
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition-colors">
+                                        Rose
+                                    </span>
+
+                                </a>
 
                             </div>
 
-                            <p class="text-sm font-medium text-gray-800 group-hover:text-[#832728] transition-colors duration-300 mt-3">
-                                Office Wear
-                            </p>
+                            <div class="flex flex-col py-5 px-8 border-r border-gray-200 space-y-2">
 
-                        </a>
-                        <a href="{{ route('shop.search', ['q' => 'Modern Wear']) }}"    class="group relative z-0 hover:z-10 flex flex-col items-center text-center
-                                p-2.5 rounded-xl
-                                border border-transparent
-                                hover:border-[#832728]
-                                hover:shadow-[0_10px_22px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.05)]
-                                transition-all duration-300 ease-out">
+                                <a href="{{ route('shop.search',['q'=>'White Gold']) }}"
+                                class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
 
-                            <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fafafa]">
+                                    <span class="w-11 h-11 rounded-full bg-white border border-gray-200 overflow-hidden flex items-center justify-center shadow-sm">
+                                        <img src="{{ asset('images/metal-white.webp') }}"
+                                            class="w-full h-full object-cover">
+                                    </span>
 
-                                <img src="{{ asset('images/modern-wear.webp') }}"
-                                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition-colors">
+                                        White
+                                    </span>
 
-                            </div>
-
-                            <p class="text-sm font-medium text-gray-800 group-hover:text-[#832728] transition-colors duration-300 mt-3">
-                                Modern Wear
-                            </p>
-
-                        </a>
-                        <a href="{{ route('shop.search', ['q' => 'Casual Wear']) }}"    class="group relative z-0 hover:z-10 flex flex-col items-center text-center
-                                p-2.5 rounded-xl
-                                border border-transparent
-                                hover:border-[#832728]
-                                hover:shadow-[0_10px_22px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.05)]
-                                transition-all duration-300 ease-out">
-
-                            <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fafafa]">
-
-                                <img src="{{ asset('images/casual-wear.webp') }}"
-                                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                                </a>
 
                             </div>
 
-                            <p class="text-sm font-medium text-gray-800 group-hover:text-[#832728] transition-colors duration-300 mt-3">
-                                Casual Wear
-                            </p>
+                            <div class="flex flex-col py-5 px-8 space-y-2">
 
-                        </a>
-                        <a href="{{ route('shop.search', ['q' => 'Traditional Wear']) }}"    class="group relative z-0 hover:z-10 flex flex-col items-center text-center
-                                p-2.5 rounded-xl
-                                border border-transparent
-                                hover:border-[#832728]
-                                hover:shadow-[0_10px_22px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.05)]
-                                transition-all duration-300 ease-out">
+                                <a href="{{ route('shop.search',['q'=>'Yellow Gold']) }}"
+                                class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
 
-                            <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fafafa]">
+                                    <span class="w-11 h-11 rounded-full bg-white border border-gray-200 overflow-hidden flex items-center justify-center shadow-sm">
+                                        <img src="{{ asset('images/metal-yellow.webp') }}"
+                                            class="w-full h-full object-cover">
+                                    </span>
 
-                                <img src="{{ asset('images/traditional-wear.webp') }}"
-                                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                                    <span class="text-sm text-gray-700 group-hover:text-brand transition-colors">
+                                        Yellow
+                                    </span>
+
+                                </a>
 
                             </div>
 
-                            <p class="text-sm font-medium text-gray-800 group-hover:text-[#832728] transition-colors duration-300 mt-3">
-                                Traditional Wear
-                            </p>
-
-                        </a>
-                    </div>
-                    {{-- GOLD COIN --}}
-                    <div
-                        x-show="tab === 'goldcoin'"
-                        x-transition
-                        class="grid w-full border-b border-gray-200"
-                        style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-                        
-                        <div class="flex flex-col py-5 pl-0 pr-8 border-r border-gray-200 space-y-2">
-                            <a href="{{ route('shop.search',['q'=>'Special Coin']) }}"
-                            class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-
-                                <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
-
-                                    <img src="{{ asset('images/special-coins.webp') }}"
-                                        class="w-full h-full object-cover">
-
-                                </span>
-
-                                <span class="text-sm text-gray-700 group-hover:text-brand">
-                                    Special Coins
-                                </span>
-
-                            </a>
-                        
-                            <a href="{{ route('shop.search',['q'=>'1 Gram Coin']) }}"
-                            class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-
-                                <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
-
-                                    <img src="{{ asset('images/Gold-Coin.webp') }}"
-                                        class="w-full h-full object-cover">
-
-                                </span>
-
-                                <span class="text-sm text-gray-700 group-hover:text-brand">
-                                    1 Gram
-                                </span>
-
-                            </a>
-
-                            <a href="{{ route('shop.search',['q'=>'2 Gram Coin']) }}"
-                            class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-
-                                <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
-
-                                    <img src="{{ asset('images/Gold-Coin.webp') }}"
-                                        class="w-full h-full object-cover">
-
-                                </span>
-
-                                <span class="text-sm text-gray-700 group-hover:text-brand">
-                                    2 Gram
-                                </span>
-
-                            </a>
                         </div>
 
-                        <div class="flex flex-col py-5 px-8 border-r border-gray-200 space-y-2">
-                            <a href="{{ route('shop.search',['q'=>'4 Gram Coin']) }}"
-                            class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
+                        <div class="mt-8 px-6">
+                            <div class="bg-gradient-to-r from-[#FBF3E9] via-[#FFF8F1] to-[#FBF3E9]
+                                        rounded-2xl
+                                        border border-[#F0E4D6]
+                                        px-8 py-5
+                                        flex items-center justify-between
+                                        shadow-sm
+                                        hover:shadow-md
+                                        transition-all duration-300">
+                                <div>
+                                    <p class="text-base font-semibold text-[#4b2323]">From Classic to Contemporary</p>
+                                    <p class="text-sm text-gray-500 mt-1">Explore our gold collection</p>
+                                </div>
+                                <a href="{{ route('shop.products') }}"
+                                    class="bg-brand text-white text-sm font-medium
+                                    px-6 py-2.5 rounded-full
+                                    flex items-center gap-2
+                                    hover:bg-[#6d102d]
+                                    transition">
 
-                                <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
-                                    <img src="{{ asset('images/Gold-Coin.webp') }}"
-                                        class="w-full h-full object-cover">
-                                </span>
+                                    View All
 
-                                <span class="text-sm text-gray-700 group-hover:text-brand">
-                                    4 Gram
-                                </span>
-
-                            </a>
-
-                            <a href="{{ route('shop.search',['q'=>'5 Gram Coin']) }}"
-                            class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-
-                                <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
-                                    <img src="{{ asset('images/Gold-Coin.webp') }}"
-                                        class="w-full h-full object-cover">
-                                </span>
-
-                                <span class="text-sm text-gray-700 group-hover:text-brand">
-                                    5 Gram
-                                </span>
-
-                            </a>
-                        </div>
-
-                        <div class="flex flex-col py-5 px-8 space-y-2">
-                            <a href="{{ route('shop.search',['q'=>'8 Gram Coin']) }}"
-                            class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-
-                                <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
-                                    <img src="{{ asset('images/Gold-Coin.webp') }}"
-                                        class="w-full h-full object-cover">
-                                </span>
-
-                                <span class="text-sm text-gray-700 group-hover:text-brand">
-                                    8 Gram
-                                </span>
-
-                            </a>
-
-                            <a href="{{ route('shop.search',['q'=>'10 Gram Coin']) }}"
-                            class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-
-                                <span class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center">
-                                    <img src="{{ asset('images/Gold-Coin.webp') }}"
-                                        class="w-full h-full object-cover">
-                                </span>
-
-                                <span class="text-sm text-gray-700 group-hover:text-brand">
-                                    10 Gram
-                                </span>
-
-                            </a>
-                        </div>
-                    </div>
-
-                    {{-- MEN --}}
-                    <div
-                        x-show="tab === 'men'"
-                        x-transition
-                        class="grid w-full border-b border-gray-200"
-                        style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-                        <div class="flex flex-col py-5 pl-0 pr-8 border-r border-gray-200 space-y-2">
-                            <a href="{{ route('shop.products', ['category_name' => 'Bracelets', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Bracelets']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Bracelets']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="5"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Men's Bracelets</span>
-                            </a>
-                            <a href="{{ route('shop.products', ['category_name' => 'Gold Kadas']) }}" class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Gold Kadas']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Gold Kadas']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Men's Kadas</span>
-                            </a>
-                        </div>
-                        <div class="flex flex-col py-5 px-8 border-r border-gray-200 space-y-2">
-                            <a href="{{ route('shop.products', ['category_name' => 'Chains', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Chains']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Chains']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Men's Chains</span>
-                            </a>
-                            <a href="{{ route('shop.search', ['q' => 'Men Pendant']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Pendants']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Pendants']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 3v4" stroke-linecap="round"/><circle cx="12" cy="13" r="5"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Men's Pendants</span>
-                            </a>
-                        </div>
-                        <div class="flex flex-col py-5 px-8 space-y-2">
-                            <a href="{{ route('shop.products', ['category_name' => 'Gold Engagement Rings']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Gold Engagement Rings']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Gold Engagement Rings']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 4l3-2 3 2-1.5 4h-3L9 4z"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Men's Engagement Rings</span>
-                            </a>
-                            <a href="{{ route('shop.products', ['category_name' => 'Rings', 'metal_type' => 'Gold']) }}" class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-                                <span
-                                    class="w-10 h-10 rounded-full overflow-hidden
-                                    border border-[#ECE7DF]
-                                    bg-white
-                                    transition-all duration-300 ease-out
-                                    group-hover:border-[#832728]">
-                                    @if(!empty($categoryImages['Rings']))
-                                        <img src="{{ asset('storage/' . $categoryImages['Rings']) }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-4 h-4 text-gray-500 group-hover:text-brand transition" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 4l3-2 3 2-1.5 4h-3L9 4z"/></svg>
-                                    @endif
-                                </span>
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition">Men's Rings</span>
-                            </a>
-                        </div>    
-                    </div>
-
-                    {{-- METAL --}}
-                    <div
-                        x-show="tab === 'metal'"
-                        x-transition
-                        class="grid w-full border-b border-gray-200"
-                        style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-
-                        <div class="flex flex-col py-5 pl-0 pr-8 border-r border-gray-200 space-y-2">
-
-                            <a href="{{ route('shop.search',['q'=>'Rose Gold']) }}"
-                            class="flex items-center gap-3 group px-4 py-3 ml-3 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-
-                                <span class="w-11 h-11 rounded-full bg-white border border-gray-200 overflow-hidden flex items-center justify-center shadow-sm">
-                                    <img src="{{ asset('images/metal-rose.webp') }}"
-                                        class="w-full h-full object-cover">
-                                </span>
-
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition-colors">
-                                    Rose
-                                </span>
-
-                            </a>
-
-                        </div>
-
-                        <div class="flex flex-col py-5 px-8 border-r border-gray-200 space-y-2">
-
-                            <a href="{{ route('shop.search',['q'=>'White Gold']) }}"
-                            class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-
-                                <span class="w-11 h-11 rounded-full bg-white border border-gray-200 overflow-hidden flex items-center justify-center shadow-sm">
-                                    <img src="{{ asset('images/metal-white.webp') }}"
-                                        class="w-full h-full object-cover">
-                                </span>
-
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition-colors">
-                                    White
-                                </span>
-
-                            </a>
-
-                        </div>
-
-                        <div class="flex flex-col py-5 px-8 space-y-2">
-
-                            <a href="{{ route('shop.search',['q'=>'Yellow Gold']) }}"
-                            class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
-
-                                <span class="w-11 h-11 rounded-full bg-white border border-gray-200 overflow-hidden flex items-center justify-center shadow-sm">
-                                    <img src="{{ asset('images/metal-yellow.webp') }}"
-                                        class="w-full h-full object-cover">
-                                </span>
-
-                                <span class="text-sm text-gray-700 group-hover:text-brand transition-colors">
-                                    Yellow
-                                </span>
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <div class="invisible"></div>
-                </div>
-
-                <div class="w-72 flex-shrink-0 pl-8 border-l border-gray-200 flex flex-col py-8">
-                    <a href="{{ route('shop.search', ['q' => 'Gold']) }}"
-                    class="block bg-white rounded-2xl overflow-hidden border border-gray-100">
-
-                        <!-- Image -->
-                        <div class="rounded-2xl overflow-hidden">
-                            <img
-                                src="{{ asset('images/menu-gold.jpg') }}"
-                                alt="Gold Jewellery"
-                                class="w-full h-[290px] object-cover object-top rounded-2xl">
-                        </div>
-
-                        <!-- Content -->
-                        <div class="px-4 py-4 bg-white">
-                            <h3 class="text-[15px] font-medium text-[#4b2323] leading-snug">
-                                From Classic to Contemporary
-                            </h3>
-
-                            <span class="inline-flex items-center gap-2 mt-2 text-[#832728] text-sm">
-                                Explore Now
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    class="w-4 h-4"
+                                    <svg class="w-4 h-4"
                                     fill="none"
-                                    viewBox="0 0 24 24"
                                     stroke="currentColor"
-                                    stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M7 17L17 7M9 7h8v8"/>
-                                </svg>
-                            </span>
-                        </div>
+                                    viewBox="0 0 24 24">
 
-                    </a>
-                </div>
-            </div>
-            <div class="bg-[#FBF3E9] px-8 py-4">
-                <div class="max-w-7xl mx-auto flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-800">From Classic to Contemporary</p>
-                        <p class="text-xs text-gray-500">Explore our gold collection</p>
+                                    <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 12h14M13 5l7 7-7 7"/>
+
+                                    </svg>
+
+                                </a>
+                            </div>
+                        </div>
                     </div>
-                    <a href="{{ route('shop.search', ['q' => 'Gold']) }}" class="bg-brand text-white text-xs px-4 py-2 rounded-full">View All</a>
+
+                    <div class="w-72 flex-shrink-0 pl-8 border-l border-gray-200 flex flex-col py-8">
+                        <a href="{{ route('shop.search', ['q' => 'Gold']) }}"
+                        class="block bg-white rounded-2xl overflow-hidden border border-gray-100">
+
+                            <!-- Image -->
+                            <div class="rounded-2xl overflow-hidden">
+                                <img
+                                    src="{{ asset('images/menu-gold.jpg') }}"
+                                    alt="Gold Jewellery"
+                                    class="w-full h-[290px] object-cover object-top rounded-2xl">
+                            </div>
+
+                            <!-- Content -->
+                            <div class="px-4 py-4 bg-white">
+                                <h3 class="text-[15px] font-medium text-[#4b2323] leading-snug">
+                                    From Classic to Contemporary
+                                </h3>
+
+                                <span class="inline-flex items-center gap-2 mt-2 text-[#832728] text-sm">
+                                    Explore Now
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="w-4 h-4"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                        stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M7 17L17 7M9 7h8v8"/>
+                                    </svg>
+                                </span>
+                            </div>
+
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
 
         {{-- ============ DIAMOND MEGA MENU ============ --}}
         <div x-show="activeMenu === 'diamond'" x-transition @mouseenter="activeMenu = 'diamond'" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100" style="display: none;">
@@ -2377,7 +2433,43 @@
                             </a>
                         </div>
 
-                        <div class="invisible"></div>
+                       <div class="mt-8 px-6">
+                            <div class="bg-gradient-to-r from-[#FBF3E9] via-[#FFF8F1] to-[#FBF3E9]
+                                        rounded-2xl
+                                        border border-[#F0E4D6]
+                                        px-8 py-5
+                                        flex items-center justify-between
+                                        shadow-sm
+                                        hover:shadow-md
+                                        transition-all duration-300">
+                                <div>
+                                    <p class="text-base font-semibold text-[#4b2323]">Diamonds for Every Sparkle</p>
+                                    <p class="text-sm text-gray-500 mt-1">Exquisite designs await</p>
+                                </div>
+                                <a href="{{ route('shop.products') }}"
+                                    class="bg-brand text-white text-sm font-medium
+                                    px-6 py-2.5 rounded-full
+                                    flex items-center gap-2
+                                    hover:bg-[#6d102d]
+                                    transition">
+
+                                    View All
+
+                                    <svg class="w-4 h-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24">
+
+                                    <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 12h14M13 5l7 7-7 7"/>
+
+                                    </svg>
+
+                                </a>
+                            </div>
+                        </div>
                     </div>
                     <div class="w-72 flex-shrink-0 pl-8 border-l border-gray-200 flex flex-col py-8">
                         <a href="{{ route('shop.search', ['q' => 'Diamond']) }}"
@@ -2414,15 +2506,7 @@
                         </a>
                     </div>
                 </div>
-                <div class="bg-[#FBF3E9] px-8 py-4">
-                    <div class="max-w-7xl mx-auto flex items-center justify-between">
-                        <div>
-                            <p class="text-sm font-medium text-gray-800">Diamonds for Every Sparkle</p>
-                            <p class="text-xs text-gray-500">Exquisite designs await</p>
-                        </div>
-                        <a href="{{ route('shop.search', ['q' => 'Diamond']) }}" class="bg-brand text-white text-xs px-4 py-2 rounded-full">View All</a>
-                    </div>
-                </div>
+                
         </div>
 
         {{-- ============ EARRINGS MEGA MENU ============ --}}
@@ -2757,7 +2841,43 @@
 
                         </div>
 
-                        <div class="invisible"></div>
+                        <div class="mt-8 px-6">
+                            <div class="bg-gradient-to-r from-[#FBF3E9] via-[#FFF8F1] to-[#FBF3E9]
+                                        rounded-2xl
+                                        border border-[#F0E4D6]
+                                        px-8 py-5
+                                        flex items-center justify-between
+                                        shadow-sm
+                                        hover:shadow-md
+                                        transition-all duration-300">
+                                <div>
+                                    <p class="text-base font-semibold text-[#4b2323]">Earrings for Every Elegance</p>
+                                    <p class="text-sm text-gray-500 mt-1">Singular brilliance, infinite charm</p>
+                                </div>
+                                <a href="{{ route('shop.products') }}"
+                                    class="bg-brand text-white text-sm font-medium
+                                    px-6 py-2.5 rounded-full
+                                    flex items-center gap-2
+                                    hover:bg-[#6d102d]
+                                    transition">
+
+                                    View All
+
+                                    <svg class="w-4 h-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24">
+
+                                    <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 12h14M13 5l7 7-7 7"/>
+
+                                    </svg>
+
+                                </a>
+                            </div>
+                        </div>
                     </div>
                     <div class="w-72 flex-shrink-0 pl-8 border-l border-gray-200 flex flex-col py-8">
                         <a href="{{ route('shop.products', ['category_name' => 'Earrings']) }}"
@@ -2794,15 +2914,7 @@
                         </a>
                     </div>
                 </div>
-                <div class="bg-[#FBF3E9] px-8 py-4">
-                    <div class="max-w-7xl mx-auto flex items-center justify-between">
-                        <div>
-                            <p class="text-sm font-medium text-gray-800">Earrings for Every Elegance</p>
-                            <p class="text-xs text-gray-500">Singular brilliance, infinite charm</p>
-                        </div>
-                        <a href="{{ route('shop.products', ['category_name' => 'Earrings']) }}" class="bg-brand text-white text-xs px-4 py-2 rounded-full">View All</a>
-                    </div>
-                </div>
+
         </div>
 
         {{-- ============ RINGS MEGA MENU ============ --}}
@@ -3216,7 +3328,40 @@
 
                     </div>
 
-                    <div class="invisible"></div>
+                    <div class="mt-8 px-6">
+                        <div class="bg-gradient-to-r from-[#FBF3E9] via-[#FFF8F1] to-[#FBF3E9]
+                                    rounded-2xl
+                                    border border-[#F0E4D6]
+                                    px-8 py-5
+                                    flex items-center justify-between
+                                    shadow-sm
+                                    hover:shadow-md
+                                    transition-all duration-300">
+                            <p class="text-base font-semibold text-[#4b2323]">A Ring That Speaks Your Heart</p>
+                            <a href="{{ route('shop.products') }}"
+                                class="bg-brand text-white text-sm font-medium
+                                px-6 py-2.5 rounded-full
+                                flex items-center gap-2
+                                hover:bg-[#6d102d]
+                                transition">
+
+                                View All
+
+                                <svg class="w-4 h-4"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24">
+
+                                <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M5 12h14M13 5l7 7-7 7"/>
+
+                                </svg>
+
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="w-72 flex-shrink-0 pl-8 border-l border-gray-200 flex flex-col py-8">
@@ -3252,12 +3397,6 @@
                         </div>
 
                     </a>
-                </div>
-            </div>
-            <div class="bg-[#FBF3E9] px-8 py-4">
-                <div class="max-w-7xl mx-auto flex items-center justify-between">
-                    <p class="text-sm font-medium text-gray-800">A Ring That Speaks Your Heart</p>
-                    <a href="{{ route('shop.search', ['q' => 'Rings']) }}" class="bg-brand text-white text-xs px-4 py-2 rounded-full">View All</a>
                 </div>
             </div>
         </div>
@@ -3434,7 +3573,43 @@
                         </a>
                     </div>
 
-                    <div class="invisible"></div>
+                    <div class="mt-8 px-6">
+                        <div class="bg-gradient-to-r from-[#FBF3E9] via-[#FFF8F1] to-[#FBF3E9]
+                                    rounded-2xl
+                                    border border-[#F0E4D6]
+                                    px-8 py-5
+                                    flex items-center justify-between
+                                    shadow-sm
+                                    hover:shadow-md
+                                    transition-all duration-300">
+                            <div>
+                                <p class="text-base font-semibold text-[#4b2323]">Effortless Everyday Elegance</p>
+                                <p class="text-sm text-gray-500 mt-1">Perfect for everyday moments</p>
+                            </div>
+                           <a href="{{ route('shop.products') }}"
+                                class="bg-brand text-white text-sm font-medium
+                                px-6 py-2.5 rounded-full
+                                flex items-center gap-2
+                                hover:bg-[#6d102d]
+                                transition">
+
+                                View All
+
+                                <svg class="w-4 h-4"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24">
+
+                                <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M5 12h14M13 5l7 7-7 7"/>
+
+                                </svg>
+
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="w-72 flex-shrink-0 pl-8 border-l border-gray-200 flex flex-col py-8">
@@ -3470,15 +3645,6 @@
                         </div>
 
                     </a>
-                </div>
-            </div>
-            <div class="bg-[#FBF3E9] px-8 py-4">
-                <div class="max-w-7xl mx-auto flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-800">Effortless Everyday Elegance</p>
-                        <p class="text-xs text-gray-500">Perfect for everyday moments</p>
-                    </div>
-                    <a href="{{ route('shop.search', ['q' => 'Daily Wear']) }}" class="bg-brand text-white text-xs px-4 py-2 rounded-full">View All</a>
                 </div>
             </div>
         </div>
@@ -3692,7 +3858,43 @@
                         </a>
                     </div>
 
-                    <div class="invisible"></div>
+                    <div class="mt-8 px-6">
+                        <div class="bg-gradient-to-r from-[#FBF3E9] via-[#FFF8F1] to-[#FBF3E9]
+                                    rounded-2xl
+                                    border border-[#F0E4D6]
+                                    px-8 py-5
+                                    flex items-center justify-between
+                                    shadow-sm
+                                    hover:shadow-md
+                                    transition-all duration-300">
+                            <div>
+                                <p class="text-base font-semibold text-[#4b2323]">Colours That Tell a Story</p>
+                                <p class="text-sm text-gray-500 mt-1">Explore our gemstone collection</p>
+                            </div>
+                            <a href="{{ route('shop.products') }}"
+                                class="bg-brand text-white text-sm font-medium
+                                px-6 py-2.5 rounded-full
+                                flex items-center gap-2
+                                hover:bg-[#6d102d]
+                                transition">
+
+                                View All
+
+                                <svg class="w-4 h-4"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24">
+
+                                <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M5 12h14M13 5l7 7-7 7"/>
+
+                                </svg>
+
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="w-72 flex-shrink-0 pl-8 border-l border-gray-200 flex flex-col py-8">
@@ -3728,15 +3930,6 @@
                         </div>
 
                     </a>
-                </div>
-            </div>
-            <div class="bg-[#FBF3E9] px-8 py-4">
-                <div class="max-w-7xl mx-auto flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-800">Colours That Tell a Story</p>
-                        <p class="text-xs text-gray-500">Explore our gemstone collection</p>
-                    </div>
-                    <a href="{{ route('shop.products', ['category_group' => 'Gemstone']) }}" class="bg-brand text-white text-xs px-4 py-2 rounded-full">View All</a>
                 </div>
             </div>
         </div>
@@ -3784,7 +3977,43 @@
                         @endforeach
                     </div>
 
-                    <div class="invisible"></div>
+                    <div class="mt-8 px-6">
+                        <div class="bg-gradient-to-r from-[#FBF3E9] via-[#FFF8F1] to-[#FBF3E9]
+                                    rounded-2xl
+                                    border border-[#F0E4D6]
+                                    px-8 py-5
+                                    flex items-center justify-between
+                                    shadow-sm
+                                    hover:shadow-md
+                                    transition-all duration-300">
+                            <div>
+                                <p class="text-base font-semibold text-[#4b2323]">Rivaah – Timeless Wedding Traditions</p>
+                                <p class="text-sm text-gray-500 mt-1">Explore our wedding collection</p>
+                            </div>
+                            <a href="{{ route('shop.products') }}"
+                                class="bg-brand text-white text-sm font-medium
+                                px-6 py-2.5 rounded-full
+                                flex items-center gap-2
+                                hover:bg-[#6d102d]
+                                transition">
+
+                                View All
+
+                                <svg class="w-4 h-4"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24">
+
+                                <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M5 12h14M13 5l7 7-7 7"/>
+
+                                </svg>
+
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="w-72 flex-shrink-0 pl-8 border-l border-gray-200 flex flex-col py-8">
@@ -3820,15 +4049,6 @@
                         </div>
 
                     </a>
-                </div>
-            </div>
-            <div class="bg-[#FBF3E9] px-8 py-4">
-                <div class="max-w-7xl mx-auto flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-800">Rivaah – Timeless Wedding Traditions</p>
-                        <p class="text-xs text-gray-500">Explore our wedding collection</p>
-                    </div>
-                    <a href="{{ route('shop.search', ['q' => 'Wedding']) }}" class="bg-brand text-white text-xs px-4 py-2 rounded-full">View All</a>
                 </div>
             </div>
         </div>
@@ -3975,7 +4195,43 @@
                         </a>
                     </div>
 
-                    <div class="invisible"></div>
+                    <div class="mt-8 px-6">
+                        <div class="bg-gradient-to-r from-[#FBF3E9] via-[#FFF8F1] to-[#FBF3E9]
+                                    rounded-2xl
+                                    border border-[#F0E4D6]
+                                    px-8 py-5
+                                    flex items-center justify-between
+                                    shadow-sm
+                                    hover:shadow-md
+                                    transition-all duration-300">
+                            <div>
+                                <p class="text-base font-semibold text-[#4b2323]">A Gift That Lasts Forever</p>
+                                <p class="text-sm text-gray-500 mt-1">Find the jewellery for all occasions and celebrations</p>
+                            </div>
+                            <a href="{{ route('shop.products') }}"
+                                class="bg-brand text-white text-sm font-medium
+                                px-6 py-2.5 rounded-full
+                                flex items-center gap-2
+                                hover:bg-[#6d102d]
+                                transition">
+
+                                View All
+
+                                <svg class="w-4 h-4"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24">
+
+                                <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M5 12h14M13 5l7 7-7 7"/>
+
+                                </svg>
+
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="w-72 flex-shrink-0 pl-8 border-l border-gray-200 flex flex-col py-8">
@@ -4013,15 +4269,6 @@
                     </a>
                 </div>
             </div>
-            <div class="bg-[#FBF3E9] px-8 py-4">
-                <div class="max-w-7xl mx-auto flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-800">A Gift That Lasts Forever</p>
-                        <p class="text-xs text-gray-500">Find the jewellery for all occasions and celebrations</p>
-                    </div>
-                    <a href="{{ route('shop.search', ['q' => 'Gift']) }}" class="bg-brand text-white text-xs px-4 py-2 rounded-full">View All</a>
-                </div>
-            </div>
         </div>
 
         {{-- ============ MORE (simple list style) ============ --}}
@@ -4036,8 +4283,29 @@
             </div>
             <div class="bg-[#FBF3E9] px-8 py-4">
                 <div class="max-w-7xl mx-auto flex items-center justify-between">
-                    <p class="text-sm font-medium text-gray-800">Need Help?</p>
-                    <a href="#" class="bg-brand text-white text-xs px-4 py-2 rounded-full">Contact Us</a>
+                    <p class="text-base font-semibold text-[#4b2323]">Need Help?</p>
+                    <a href="{{ route('shop.products') }}"
+                        class="bg-brand text-white text-sm font-medium
+                        px-6 py-2.5 rounded-full
+                        flex items-center gap-2
+                        hover:bg-[#6d102d]
+                        transition">
+
+                        View All
+
+                        <svg class="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24">
+
+                        <path stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 12h14M13 5l7 7-7 7"/>
+
+                        </svg>
+
+                    </a>
                 </div>
             </div>
         </div>
@@ -4085,7 +4353,6 @@
             }
         })();
     </script>
-
     @if (session('success'))
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
             <div class="p-3 bg-green-50 border border-green-200 text-green-800 rounded-md text-sm">{{ session('success') }}</div>

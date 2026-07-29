@@ -81,7 +81,7 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <a href="{{ route('shop.products', ['max_price' => 50000, 'sort' => 'price_low']) }}" class="relative h-[420px] rounded-xl overflow-hidden group">
-                <img src="https://images.pexels.com/photos/29038003/pexels-photo-29038003.jpeg?w=800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <img src="{{ asset('images/all-jew-25k-50k-hr.webp') }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
                     <h3 class="font-royal text-2xl font-bold text-white">Sub ₹50k Collection</h3>
                 </div>
@@ -111,14 +111,23 @@
                 <h2 class="font-royal text-3xl font-bold text-gray-800">Shop by Categories</h2>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                @php
+                    $homepageCategoryImages = [
+                        'Necklaces'   => 'images/necklace.webp',
+                        'Rings'       => 'images/Ring.webp',
+                        'Earrings'    => 'images/earrings.webp',
+                        'Bangles'     => 'images/bangle.webp',
+                        'Bracelets'   => 'images/Bracelet.webp',
+                        'Chains'      => 'images/Chains.webp',
+                        'Mangalsutra' => 'images/Mangalsuta.webp',
+                    ];
+                    $defaultHomepageImage = 'images/home-cat-default.jpg';
+                @endphp
+
                 @foreach ($categories->take(7) as $category)
                     <a href="{{ route('shop.products', ['category' => $category->id]) }}" class="group">
                         <div class="aspect-square rounded-xl overflow-hidden bg-white mb-3 shadow-sm group-hover:shadow-lg transition">
-                            @if ($category->image)
-                                <img src="{{ asset('storage/' . $category->image) }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                            @else
-                                <img src="https://images.pexels.com/photos/29038003/pexels-photo-29038003.jpeg?w=400" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                            @endif
+                            <img src="{{ asset($homepageCategoryImages[$category->name] ?? $defaultHomepageImage) }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                         </div>
                         <h4 class="text-center text-xs tracking-wider uppercase font-medium text-gray-700 group-hover:text-brand transition">{{ $category->name }}</h4>
                     </a>
@@ -379,13 +388,14 @@
             <button @click="next()" class="absolute right-0 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white shadow-md flex items-center justify-center hover:scale-110 transition">
                 <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
+            <div class="flex justify-center gap-2 mt-6">
+                <template x-for="(item, index) in items" :key="index">
+                    <button @click="active = index" :class="active === index ? 'bg-brand w-6' : 'bg-gray-300 w-2'" class="h-2 rounded-full transition-all"></button>
+                </template>
+            </div>
         </div>
 
-        <div class="flex justify-center gap-2 mt-6">
-            <template x-for="(item, index) in items" :key="index">
-                <button @click="active = index" :class="active === index ? 'bg-brand w-6' : 'bg-gray-300 w-2'" class="h-2 rounded-full transition-all"></button>
-            </template>
-        </div>
+
     </section>
     @endif
 
