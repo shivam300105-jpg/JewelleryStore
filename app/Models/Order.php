@@ -9,6 +9,7 @@ class Order extends Model
     protected $fillable = [
         'user_id', 'order_number', 'total_amount', 'status',
         'payment_status', 'shipping_address', 'phone',
+        'razorpay_order_id', 'razorpay_payment_id', 'razorpay_signature',
     ];
 
     public function user()

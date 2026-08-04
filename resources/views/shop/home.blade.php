@@ -195,7 +195,8 @@
         <div class="flex flex-col gap-2">
 
             {{-- Wedding (smaller) --}}
-            <a href="{{ route('shop.products') }}"
+            
+            <a href="{{ route('shop.search', ['q' => 'Wedding']) }}"
                class="relative h-[360px] overflow-hidden rounded-3xl group">
 
                 <img
@@ -211,7 +212,7 @@
             </a>
 
             {{-- Gold (bigger) --}}
-            <a href="{{ route('shop.products') }}"
+            <a href="{{ route('shop.search', ['q' => 'Gold']) }}"
                class="relative h-[400px] overflow-hidden rounded-3xl group">
 
                 <img
@@ -232,7 +233,7 @@
         <div class="flex flex-col gap-2">
 
             {{-- Diamond (bigger — light-weight, minimalist piece) --}}
-            <a href="{{ route('shop.products') }}"
+            <a href="{{ route('shop.search', ['q' => 'Diamond']) }}"
                class="relative h-[400px] overflow-hidden rounded-3xl group">
 
                 <img
@@ -248,7 +249,7 @@
             </a>
 
             {{-- Dailywear (smaller — thin light chain, everyday wear look) --}}
-            <a href="{{ route('shop.products') }}"
+            <a href="{{ route('shop.products', ['daily_wear' => 1]) }}"
                class="relative h-[360px] overflow-hidden rounded-3xl group">
 
                 <img

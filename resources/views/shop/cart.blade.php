@@ -25,8 +25,11 @@
                             @csrf
                             @method('PATCH')
                             <input type="number" name="quantity" value="{{ $item->quantity }}" min="1" class="w-16 border border-gray-300 rounded px-2 py-1 text-sm">
-                            <button type="submit" class="text-xs text-brand border border-brand px-3 py-1.5 rounded-full hover:bg-brand hover:text-white transition">Update</button>
-                        </form>
+<button
+    type="submit"
+    class="text-xs text-brand border border-brand px-3 py-1.5 rounded-full transition duration-300 hover:text-[#C9A227] hover:border-[#C9A227]">
+    Update
+</button>                  </form>
 
                         <p class="text-brand font-semibold w-28 text-right">₹{{ number_format($item->product->price * $item->quantity, 2) }}</p>
 

@@ -4,7 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Shop\HomeController;
-
+use App\Http\Controllers\PaymentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -52,4 +52,12 @@ Route::middleware('auth')->group(function () {
 Route::get('/debug-categories', function () {
     return \App\Models\Category::pluck('image', 'name');
 });
+
+Route::get('/order-success/{order}', function (\App\Models\Order $order) {
+    return view('shop.order-success', compact('order'));
+})->name('order.success');
+
+Route::post('/checkout/create-order', [PaymentController::class, 'createOrder'])->name('payment.create');
+Route::post('/checkout/verify', [PaymentController::class, 'verify'])->name('payment.verify');
+Route::post('/razorpay/webhook', [PaymentController::class, 'webhook'])->name('razorpay.webhook');
 require __DIR__.'/auth.php';

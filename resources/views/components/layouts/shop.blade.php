@@ -199,11 +199,7 @@ x-init="
 
                     <div class="relative" 	@mouseenter="openMenu('all')">
                         <a href="{{ route('shop.products') }}" class="flex items-center gap-1.5 py-3 hover:text-brand hover:font-semibold transition-all duration-200" :class="activeMenu === 'all' ? 'text-brand font-semibold' : ''">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                                <path d="M4 4c3 4 5 5 8 5s5-1 8-5" stroke-linecap="round"/>
-                                <path d="M12 9v4" stroke-linecap="round"/>
-                                <path d="M12 13a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/>
-                            </svg>
+                            <img src="{{ asset('images/all-jewellery-l1.svg') }}" class="w-4 h-4" alt="All Jewellery">
                             <span>All Jewellery</span>
                             <span class="absolute left-0 -bottom-0.5 h-[3px] bg-brand transition-all duration-300" :class="activeMenu === 'all' ? 'w-full' : 'w-0'"></span>
                         </a>
@@ -211,10 +207,7 @@ x-init="
 
                     <div class="relative" @mouseenter="openMenu('gold')">
                         <a href="{{ route('shop.search', ['q' => 'Gold']) }}" class="flex items-center gap-1.5 py-3 hover:text-brand hover:font-semibold transition-all duration-200" :class="activeMenu === 'gold' ? 'text-brand font-semibold' : ''">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="7.5"/>
-                                <circle cx="12" cy="12" r="4"/>
-                            </svg>
+                            <img src="{{ asset('images/gold-l1.svg') }}" class="w-4 h-4" alt="Gold">
                             <span>Gold</span>
                             <span class="absolute left-0 -bottom-0.5 h-[3px] bg-brand transition-all duration-300" :class="activeMenu === 'gold' ? 'w-full' : 'w-0'"></span>
                         </a>
@@ -222,10 +215,7 @@ x-init="
 
                     <div class="relative" @mouseenter="openMenu('diamond')">
                         <a href="{{ route('shop.search', ['q' => 'Diamond']) }}" class="flex items-center gap-1.5 py-3 hover:text-brand hover:font-semibold transition-all duration-200" :class="activeMenu === 'diamond' ? 'text-brand font-semibold' : ''">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                                <path d="M7 4h10l4 5-9 11L3 9l4-5z"/>
-                                <path d="M3 9h18M9 4l1.5 5L12 20l1.5-11L15 4"/>
-                            </svg>
+                            <img src="{{ asset('images/diamond-l1.svg') }}" class="w-4 h-4" alt="Diamond">
                             <span>Diamond</span>
                             <span class="absolute left-0 -bottom-0.5 h-[3px] bg-brand transition-all duration-300" :class="activeMenu === 'diamond' ? 'w-full' : 'w-0'"></span>
                         </a>
@@ -233,11 +223,7 @@ x-init="
 
                     <div class="relative" @mouseenter="openMenu('earrings')">
                         <a href="{{ route('shop.products', ['category_name' => 'Earrings']) }}" class="flex items-center gap-1.5 py-3 hover:text-brand hover:font-semibold transition-all duration-200" :class="activeMenu === 'earrings' ? 'text-brand font-semibold' : ''">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                                <circle cx="12" cy="4.5" r="1.6"/>
-                                <path d="M12 6.2v3" stroke-linecap="round"/>
-                                <path d="M8 9.5h8l-1 8a3 3 0 01-6 0l-1-8z"/>
-                            </svg>
+                            <img src="{{ asset('images/earrings-l1.svg') }}" class="w-4 h-4" alt="Earrings">
                             <span>Earrings</span>
                             <span class="absolute left-0 -bottom-0.5 h-[3px] bg-brand transition-all duration-300" :class="activeMenu === 'earrings' ? 'w-full' : 'w-0'"></span>
                         </a>
@@ -245,10 +231,7 @@ x-init="
 
                     <div class="relative" @mouseenter="openMenu('rings')">
                         <a href="{{ route('shop.products', ['category_name' => 'Rings']) }}" class="flex items-center gap-1.5 py-3 hover:text-brand hover:font-semibold transition-all duration-200" :class="activeMenu === 'rings' ? 'text-brand font-semibold' : ''">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                                <path d="M9 4l3-2 3 2-1.5 4h-3L9 4z"/>
-                                <circle cx="12" cy="14" r="6.5"/>
-                            </svg>
+                            <img src="{{ asset('images/rings-l1.svg') }}" class="w-4 h-4" alt="Rings">
                             <span>Rings</span>
                             <span class="absolute left-0 -bottom-0.5 h-[3px] bg-brand transition-all duration-300" :class="activeMenu === 'rings' ? 'w-full' : 'w-0'"></span>
                         </a>
@@ -256,10 +239,7 @@ x-init="
 
                     <div class="relative" @mouseenter="openMenu('dailywear')">
                         <a href="{{ route('shop.products', ['daily_wear' => 1]) }}" class="flex items-center gap-1.5 py-3 hover:text-brand hover:font-semibold transition-all duration-200" :class="activeMenu === 'dailywear' ? 'text-brand font-semibold' : ''">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                                <circle cx="8" cy="12" r="3.5"/>
-                                <circle cx="16" cy="12" r="3.5"/>
-                            </svg>
+                            <img src="{{ asset('images/dailywear-l1.svg') }}" class="w-4 h-4" alt="Daily Wear">
                             <span>Daily Wear</span>
                             <span class="absolute left-0 -bottom-0.5 h-[3px] bg-brand transition-all duration-300" :class="activeMenu === 'dailywear' ? 'w-full' : 'w-0'"></span>
                         </a>
@@ -267,9 +247,7 @@ x-init="
 
                     <div class="relative" @mouseenter="openMenu('gemstone')">
                         <a href="{{ route('shop.search', ['q' => 'Gemstone']) }}" class="flex items-center gap-1.5 py-3 hover:text-brand hover:font-semibold transition-all duration-200" :class="activeMenu === 'gemstone' ? 'text-brand font-semibold' : ''">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                                <path d="M8 3h8l5 6-9 12L3 9l5-6z"/>
-                            </svg>
+                            <img src="{{ asset('images/gemstone resized.webp') }}" class="w-4 h-4" alt="Gemstone">
                             <span>Gemstone</span>
                             <span class="absolute left-0 -bottom-0.5 h-[3px] bg-brand transition-all duration-300" :class="activeMenu === 'gemstone' ? 'w-full' : 'w-0'"></span>
                         </a>
@@ -277,10 +255,7 @@ x-init="
 
                     <div class="relative" 	@mouseenter="openMenu('wedding')">
                         <a href="{{ route('shop.search', ['q' => 'Wedding']) }}" class="flex items-center gap-1.5 py-3 hover:text-brand hover:font-semibold transition-all duration-200" :class="activeMenu === 'wedding' ? 'text-brand font-semibold' : ''">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                                <circle cx="8" cy="12" r="5"/>
-                                <circle cx="16" cy="12" r="5"/>
-                            </svg>
+                            <img src="{{ asset('images/wedding-l1.svg') }}" class="w-4 h-4" alt="Wedding">
                             <span>Wedding</span>
                             <span class="absolute left-0 -bottom-0.5 h-[3px] bg-brand transition-all duration-300" :class="activeMenu === 'wedding' ? 'w-full' : 'w-0'"></span>
                         </a>
@@ -288,10 +263,7 @@ x-init="
 
                     <div class="relative" @mouseenter="openMenu('gifting')">
                         <a href="{{ route('shop.search', ['q' => 'Gift']) }}" class="flex items-center gap-1.5 py-3 hover:text-brand hover:font-semibold transition-all duration-200" :class="activeMenu === 'gifting' ? 'text-brand font-semibold' : ''">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                                <rect x="4" y="9" width="16" height="11" rx="1"/>
-                                <path d="M4 9h16M12 9v11M12 9c-2-4-6-4-6 0M12 9c2-4 6-4 6 0" stroke-linecap="round"/>
-                            </svg>
+                            <img src="{{ asset('images/gifting-l1.svg') }}" class="w-4 h-4" alt="Gifting">
                             <span>Gifting</span>
                             <span class="absolute left-0 -bottom-0.5 h-[3px] bg-brand transition-all duration-300" :class="activeMenu === 'gifting' ? 'w-full' : 'w-0'"></span>
                         </a>
@@ -316,10 +288,10 @@ x-init="
             <div x-show="activeMenu === 'all'" x-transition @mouseenter="openMenu('all')" :class="{ 'pointer-events-none': activeMenu !== 'all' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
-                        <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Category</button>
-                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Price</button>
-                        <button @mouseenter="tab = 'occasion'" :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Occasion</button>
-                        <button @mouseenter="tab = 'gender'" :class="tab === 'gender' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Gender</button>
+                        <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Category</button>
+                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Price</button>
+                        <button @mouseenter="tab = 'occasion'" :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Occasion</button>
+                        <button @mouseenter="tab = 'gender'" :class="tab === 'gender' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Gender</button>
                     </div>
                                             
                         <div class="flex-1 px-0 flex flex-col justify-between h-full">
@@ -768,38 +740,38 @@ x-init="
                     <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                         <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
                             <button @mouseenter="tab = 'category'"
-                                :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
-                                class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
+                                :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'"
+                                class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">
                                 Category
                             </button>
 
                             <button @mouseenter="tab = 'price'"
-                                :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
-                                class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
+                                :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'"
+                                class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">
                                 Price
                             </button>
 
                             <button @mouseenter="tab = 'occasion'"
-                                :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
-                                class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
+                                :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'"
+                                class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">
                                 Occasion
                             </button>
 
                             <button @mouseenter="tab = 'goldcoin'"
-                                :class="tab === 'goldcoin' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
-                                class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
+                                :class="tab === 'goldcoin' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'"
+                                class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">
                                 Gold Coin
                             </button>
 
                             <button @mouseenter="tab = 'men'"
-                                :class="tab === 'men' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
-                                class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
+                                :class="tab === 'men' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'"
+                                class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">
                                 Men
                             </button>
 
                             <button @mouseenter="tab = 'metal'"
-                                :class="tab === 'metal' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'"
-                                class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">
+                                :class="tab === 'metal' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'"
+                                class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">
                                 Metal
                             </button>
                         </div>
@@ -1448,7 +1420,7 @@ x-init="
                                         <p class="text-base font-semibold text-[#4b2323]">From Classic to Contemporary</p>
                                         <p class="text-sm text-gray-500 mt-1">Explore our gold collection</p>
                                     </div>
-                                    <a href="{{ route('shop.products') }}"
+                                    <a href="{{ route('shop.search', ['q' => 'Gold']) }}"
                                         class="bg-brand text-white text-sm font-medium
                                         px-6 py-2.5 rounded-full
                                         flex items-center gap-2
@@ -1515,10 +1487,10 @@ x-init="
             <div x-show="activeMenu === 'diamond'" x-transition @mouseenter="openMenu('diamond')" :class="{ 'pointer-events-none': activeMenu !== 'diamond' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
-                        <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Category</button>
-                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Price</button>
-                        <button @mouseenter="tab = 'occasion'" :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Occasion</button>
-                        <button @mouseenter="tab = 'gender'" :class="tab === 'gender' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Gender</button>
+                        <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Category</button>
+                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Price</button>
+                        <button @mouseenter="tab = 'occasion'" :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Occasion</button>
+                        <button @mouseenter="tab = 'gender'" :class="tab === 'gender' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Gender</button>
                     </div>
 
                         <div class="flex-1 px-0 flex flex-col justify-between h-full">
@@ -1876,7 +1848,7 @@ x-init="
                                         <p class="text-base font-semibold text-[#4b2323]">Diamonds for Every Sparkle</p>
                                         <p class="text-sm text-gray-500 mt-1">Exquisite designs await</p>
                                     </div>
-                                    <a href="{{ route('shop.products') }}"
+                                    <a href="{{ route('shop.search', ['q' => 'Diamond']) }}"
                                         class="bg-brand text-white text-sm font-medium
                                         px-6 py-2.5 rounded-full
                                         flex items-center gap-2
@@ -1943,10 +1915,10 @@ x-init="
             <div x-show="activeMenu === 'earrings'" x-transition @mouseenter="openMenu('earrings')" :class="{ 'pointer-events-none': activeMenu !== 'earrings' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
-                        <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Category</button>
-                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Price</button>
-                        <button @mouseenter="tab = 'occasion'" :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Occasion</button>
-                        <button @mouseenter="tab = 'metal'" :class="tab === 'metal' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Metal &amp; Stones</button>
+                        <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Category</button>
+                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Price</button>
+                        <button @mouseenter="tab = 'occasion'" :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Occasion</button>
+                        <button @mouseenter="tab = 'metal'" :class="tab === 'metal' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Metal &amp; Stones</button>
                     </div>
 
                         <div class="flex-1 px-0 flex flex-col justify-between h-full">
@@ -2221,7 +2193,7 @@ x-init="
 
                                 </a>
 
-                                <a href="{{ route('shop.products', ['metal_type' => 'Gold']) }}"
+                                <a href="{{ route('shop.search', ['q' => 'Gold']) }}"
                                 class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
 
                                     <span class="w-11 h-11 rounded-full bg-white border border-gray-200 overflow-hidden flex items-center justify-center shadow-sm">
@@ -2284,7 +2256,7 @@ x-init="
                                         <p class="text-base font-semibold text-[#4b2323]">Earrings for Every Elegance</p>
                                         <p class="text-sm text-gray-500 mt-1">Singular brilliance, infinite charm</p>
                                     </div>
-                                    <a href="{{ route('shop.products') }}"
+                                    <a href="{{ route('shop.products', ['category_name' => 'Earrings']) }}"
                                         class="bg-brand text-white text-sm font-medium
                                         px-6 py-2.5 rounded-full
                                         flex items-center gap-2
@@ -2351,10 +2323,10 @@ x-init="
             <div x-show="activeMenu === 'rings'" x-transition @mouseenter="openMenu('rings')" :class="{ 'pointer-events-none': activeMenu !== 'rings' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
-                        <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Category</button>
-                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Price</button>
-                        <button @mouseenter="tab = 'occasion'" :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Occasion</button>
-                        <button @mouseenter="tab = 'metal'" :class="tab === 'metal' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Metal &amp; Stones</button>
+                        <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Category</button>
+                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Price</button>
+                        <button @mouseenter="tab = 'occasion'" :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Occasion</button>
+                        <button @mouseenter="tab = 'metal'" :class="tab === 'metal' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Metal &amp; Stones</button>
                     </div>
 
                     <div class="flex-1 px-0 flex flex-col justify-between h-full">
@@ -2693,7 +2665,7 @@ x-init="
 
                             </a>
 
-                            <a href="{{ route('shop.products', ['metal_type' => 'Gold']) }}"
+                            <a href="{{ route('shop.search', ['q' => 'Gold']) }}"
                             class="flex items-center gap-3 group px-4 py-3 -mx-4 rounded-xl hover:bg-gray-50 hover:shadow-md border border-transparent transition-all duration-200">
 
                                 <span class="w-11 h-11 rounded-full bg-white border border-gray-200 overflow-hidden flex items-center justify-center shadow-sm">
@@ -2768,7 +2740,7 @@ x-init="
                                         hover:shadow-md
                                         transition-all duration-300">
                                 <p class="text-base font-semibold text-[#4b2323]">A Ring That Speaks Your Heart</p>
-                                <a href="{{ route('shop.products') }}"
+                                <a href="{{ route('shop.products', ['category_name' => 'Rings']) }}"
                                     class="bg-brand text-white text-sm font-medium
                                     px-6 py-2.5 rounded-full
                                     flex items-center gap-2
@@ -2835,10 +2807,10 @@ x-init="
             <div x-show="activeMenu === 'dailywear'" x-transition @mouseenter="openMenu('dailywear')" :class="{ 'pointer-events-none': activeMenu !== 'dailywear' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
-                        <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Category</button>
-                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Price</button>
-                        <button @mouseenter="tab = 'style'" :class="tab === 'style' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Style</button>
-                        <button @mouseenter="tab = 'gender'" :class="tab === 'gender' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Gender</button>
+                        <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Category</button>
+                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Price</button>
+                        <button @mouseenter="tab = 'style'" :class="tab === 'style' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Style</button>
+                        <button @mouseenter="tab = 'gender'" :class="tab === 'gender' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Gender</button>
                     </div>
 
                     <div class="flex-1 px-0 flex flex-col justify-between h-full">
@@ -3016,7 +2988,7 @@ x-init="
                                     <p class="text-base font-semibold text-[#4b2323]">Effortless Everyday Elegance</p>
                                     <p class="text-sm text-gray-500 mt-1">Perfect for everyday moments</p>
                                 </div>
-                            <a href="{{ route('shop.products') }}"
+                            <a href="{{ route('shop.products', ['daily_wear' => 1]) }}"
                                     class="bg-brand text-white text-sm font-medium
                                     px-6 py-2.5 rounded-full
                                     flex items-center gap-2
@@ -3083,10 +3055,10 @@ x-init="
             <div x-show="activeMenu === 'gemstone'" x-transition @mouseenter="openMenu('gemstone')" :class="{ 'pointer-events-none': activeMenu !== 'gemstone' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
-                        <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Category</button>
-                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Price</button>
-                        <button @mouseenter="tab = 'occasion'" :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Occasion</button>
-                        <button @mouseenter="tab = 'gender'" :class="tab === 'gender' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Gender</button>
+                        <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Category</button>
+                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Price</button>
+                        <button @mouseenter="tab = 'occasion'" :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Occasion</button>
+                        <button @mouseenter="tab = 'gender'" :class="tab === 'gender' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Gender</button>
                     </div>
 
                     <div class="flex-1 px-0 flex flex-col justify-between h-full">
@@ -3301,7 +3273,7 @@ x-init="
                                     <p class="text-base font-semibold text-[#4b2323]">Colours That Tell a Story</p>
                                     <p class="text-sm text-gray-500 mt-1">Explore our gemstone collection</p>
                                 </div>
-                                <a href="{{ route('shop.products') }}"
+                                <a href="{{ route('shop.products', ['category_group' => 'Gemstone']) }}"
                                     class="bg-brand text-white text-sm font-medium
                                     px-6 py-2.5 rounded-full
                                     flex items-center gap-2
@@ -3487,10 +3459,10 @@ x-init="
             <div x-show="activeMenu === 'gifting'" x-transition @mouseenter="openMenu('gifting')" :class="{ 'pointer-events-none': activeMenu !== 'gifting' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'gifts_for' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
-                        <button @mouseenter="tab = 'gifts_for'" :class="tab === 'gifts_for' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Gifts for</button>
-                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Price</button>
-                        <button @mouseenter="tab = 'occasion'" :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Occasion</button>
-                        <button @mouseenter="tab = 'corporate'" :class="tab === 'corporate' ? 'bg-[#FBF3E9] text-brand font-semibold' : 'text-gray-500 hover:text-brand'" class="w-[85%] text-left pl-1 pr-3 py-2.5 rounded-lg text-sm transition">Corporate Gifting</button>
+                        <button @mouseenter="tab = 'gifts_for'" :class="tab === 'gifts_for' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Gifts for</button>
+                        <button @mouseenter="tab = 'price'" :class="tab === 'price' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Price</button>
+                        <button @mouseenter="tab = 'occasion'" :class="tab === 'occasion' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Occasion</button>
+                        <button @mouseenter="tab = 'corporate'" :class="tab === 'corporate' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Corporate Gifting</button>
                     </div>
 
                     <div class="flex-1 px-0 flex flex-col justify-between h-full">
@@ -3638,7 +3610,7 @@ x-init="
                                     <p class="text-base font-semibold text-[#4b2323]">A Gift That Lasts Forever</p>
                                     <p class="text-sm text-gray-500 mt-1">Find the jewellery for all occasions and celebrations</p>
                                 </div>
-                                <a href="{{ route('shop.products') }}"
+                                <a href="{{ route('shop.search', ['q' => 'Gift']) }}"
                                     class="bg-brand text-white text-sm font-medium
                                     px-6 py-2.5 rounded-full
                                     flex items-center gap-2
@@ -3769,7 +3741,7 @@ x-init="
             <nav x-show="!mobileActiveMenu" class="py-2">
                 <button type="button" @click="mobileActiveMenu = 'all'; mobileTab = 'category'" class="w-full flex items-center justify-between px-5 py-3.5 text-sm text-gray-700 border-b border-gray-50">
                     <span class="flex items-center gap-3">
-                        <svg class="w-4 h-4 text-brand flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4c3 4 5 5 8 5s5-1 8-5" stroke-linecap="round"/><path d="M12 9v4" stroke-linecap="round"/><path d="M12 13a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/></svg>
+                        <img src="{{ asset('images/all-jewellery-l1.svg') }}" class="w-4 h-4 flex-shrink-0" alt="All Jewellery">
                         All Jewellery
                     </span>
                     <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -3777,7 +3749,7 @@ x-init="
 
                 <button type="button" @click="mobileActiveMenu = 'gold'; mobileTab = 'category'" class="w-full flex items-center justify-between px-5 py-3.5 text-sm text-gray-700 border-b border-gray-50">
                     <span class="flex items-center gap-3">
-                        <svg class="w-4 h-4 text-brand flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4"/></svg>
+                        <img src="{{ asset('images/gold-l1.svg') }}" class="w-4 h-4 flex-shrink-0" alt="Gold">
                         Gold
                     </span>
                     <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -3785,7 +3757,7 @@ x-init="
 
                 <button type="button" @click="mobileActiveMenu = 'diamond'; mobileTab = 'category'" class="w-full flex items-center justify-between px-5 py-3.5 text-sm text-gray-700 border-b border-gray-50">
                     <span class="flex items-center gap-3">
-                        <svg class="w-4 h-4 text-brand flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 4h10l4 5-9 11L3 9l4-5z"/></svg>
+                        <img src="{{ asset('images/diamond-l1.svg') }}" class="w-4 h-4 flex-shrink-0" alt="Diamond">
                         Diamond
                     </span>
                     <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -3793,7 +3765,7 @@ x-init="
 
                 <button type="button" @click="mobileActiveMenu = 'earrings'; mobileTab = 'category'" class="w-full flex items-center justify-between px-5 py-3.5 text-sm text-gray-700 border-b border-gray-50">
                     <span class="flex items-center gap-3">
-                        <svg class="w-4 h-4 text-brand flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><path d="M8 9.5h8l-1 8a3 3 0 01-6 0l-1-8z"/></svg>
+                        <img src="{{ asset('images/earrings-l1.svg') }}" class="w-4 h-4 flex-shrink-0" alt="Earrings">
                         Earrings
                     </span>
                     <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -3801,7 +3773,7 @@ x-init="
 
                 <button type="button" @click="mobileActiveMenu = 'rings'; mobileTab = 'category'" class="w-full flex items-center justify-between px-5 py-3.5 text-sm text-gray-700 border-b border-gray-50">
                     <span class="flex items-center gap-3">
-                        <svg class="w-4 h-4 text-brand flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 4l3-2 3 2-1.5 4h-3L9 4z"/><circle cx="12" cy="14" r="6.5"/></svg>
+                        <img src="{{ asset('images/rings-l1.svg') }}" class="w-4 h-4 flex-shrink-0" alt="Rings">
                         Rings
                     </span>
                     <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -3809,7 +3781,7 @@ x-init="
 
                 <button type="button" @click="mobileActiveMenu = 'dailywear'; mobileTab = 'category'" class="w-full flex items-center justify-between px-5 py-3.5 text-sm text-gray-700 border-b border-gray-50">
                     <span class="flex items-center gap-3">
-                        <svg class="w-4 h-4 text-brand flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><circle cx="16" cy="12" r="3.5"/></svg>
+                        <img src="{{ asset('images/dailywear-l1.svg') }}" class="w-4 h-4 flex-shrink-0" alt="Daily Wear">
                         Daily Wear
                     </span>
                     <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -3817,7 +3789,7 @@ x-init="
 
                 <button type="button" @click="mobileActiveMenu = 'gemstone'" class="w-full flex items-center justify-between px-5 py-3.5 text-sm text-gray-700 border-b border-gray-50">
                     <span class="flex items-center gap-3">
-                        <svg class="w-4 h-4 text-brand flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M8 3h8l5 6-9 12L3 9l5-6z"/></svg>
+                        <img src="{{ asset('images/gemstone resized.webp') }}" class="w-4 h-4 flex-shrink-0" alt="Gemstone">
                         Gemstone
                     </span>
                     <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -3825,7 +3797,7 @@ x-init="
 
                 <button type="button" @click="mobileActiveMenu = 'wedding'" class="w-full flex items-center justify-between px-5 py-3.5 text-sm text-gray-700 border-b border-gray-50">
                     <span class="flex items-center gap-3">
-                        <svg class="w-4 h-4 text-brand flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>
+                        <img src="{{ asset('images/wedding-l1.svg') }}" class="w-4 h-4 flex-shrink-0" alt="Wedding">
                         Wedding
                     </span>
                     <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -3833,7 +3805,7 @@ x-init="
 
                 <button type="button" @click="mobileActiveMenu = 'gifting'" class="w-full flex items-center justify-between px-5 py-3.5 text-sm text-gray-700 border-b border-gray-50">
                     <span class="flex items-center gap-3">
-                        <svg class="w-4 h-4 text-brand flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 9h16M12 9v11M12 9c-2-4-6-4-6 0M12 9c2-4 6-4 6 0" stroke-linecap="round"/></svg>
+                        <img src="{{ asset('images/gifting-l1.svg') }}" class="w-4 h-4 flex-shrink-0" alt="Gifting">
                         Gifting
                     </span>
                     <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -4088,7 +4060,7 @@ x-init="
 
                 <div x-show="mobileTab === 'metal'" class="px-5 py-4 grid grid-cols-2 gap-2.5">
                     <a href="{{ route('shop.products', ['category_name' => 'Diamond']) }}" class="text-center text-sm font-medium text-gray-700 border border-gray-200 rounded-full py-2.5 hover:border-brand hover:text-brand hover:bg-[#FBF3E9] transition"> Diamond</a>
-                    <a href="{{ route('shop.products', ['metal_type' => 'Gold']) }}" class="text-center text-sm font-medium text-gray-700 border border-gray-200 rounded-full py-2.5 hover:border-brand hover:text-brand hover:bg-[#FBF3E9] transition"> Gold</a>
+                    <a href="{{ route('shop.search', ['q' => 'Gold']) }}" class="text-center text-sm font-medium text-gray-700 border border-gray-200 rounded-full py-2.5 hover:border-brand hover:text-brand hover:bg-[#FBF3E9] transition"> Gold</a>
                     <a href="{{ route('shop.search', ['q' => 'Platinum']) }}" class="text-center text-sm font-medium text-gray-700 border border-gray-200 rounded-full py-2.5 hover:border-brand hover:text-brand hover:bg-[#FBF3E9] transition"> Platinum</a>
                     <a href="{{ route('shop.search', ['q' => 'Rose Gold']) }}"
                     class="text-center text-sm font-medium text-gray-700 border border-gray-200 rounded-full py-2.5 hover:border-brand hover:text-brand hover:bg-[#FBF3E9] transition"> Rose Gold</a>

@@ -6,17 +6,20 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
                 <h3 class="font-medium text-gray-800 mb-4">Shipping Details</h3>
-                <form action="{{ route('shop.checkout.place') }}" method="POST" class="space-y-4">
+                <form id="checkout-form" class="space-y-4">
                     @csrf
                     <div>
                         <label class="block text-sm text-gray-600 mb-1">Full Address</label>
-                        <textarea name="shipping_address" rows="3" class="w-full border border-gray-300 rounded px-3 py-2" required></textarea>
+                        <textarea id="shipping_address" name="shipping_address" rows="3" class="w-full border border-gray-300 rounded px-3 py-2" required></textarea>
                     </div>
                     <div>
                         <label class="block text-sm text-gray-600 mb-1">Contact Number</label>
-<input type="text" name="phone" class="w-full border border-gray-300 rounded px-3 py-2" required>
+                        <input type="text" id="phone" name="phone" class="w-full border border-gray-300 rounded px-3 py-2" required>
                     </div>
-                    <button type="submit" class="btn-gold px-8 py-3 rounded-full font-medium">Place Order</button>
+                    <button type="button" id="pay-btn" class="btn-gold px-8 py-3 rounded-full font-medium">
+                        Pay ₹{{ number_format($total, 2) }}
+                    </button>
+                    <p id="checkout-error" class="text-red-600 text-sm hidden"></p>
                 </form>
             </div>
 
@@ -37,5 +40,87 @@
             </div>
         </div>
     </section>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        document.getElementById('pay-btn').addEventListener('click', function () {
+            const address = document.getElementById('shipping_address').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const errorBox = document.getElementById('checkout-error');
+
+            if (!address || !phone) {
+                errorBox.textContent = 'Please fill in address and phone number.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+            errorBox.classList.add('hidden');
+
+            fetch("{{ route('payment.create') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({
+                    amount: {{ $total }},
+                    shipping_address: address,
+                    phone: phone
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                var options = {
+                    key: data.key,
+                    amount: data.amount,
+                    currency: "INR",
+                    name: "A.S Jewellers",
+                    description: "Jewellery Purchase",
+                    order_id: data.razorpay_order_id,
+                    handler: function (response) {
+                        fetch("{{ route('payment.verify') }}", {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            },
+                            body: JSON.stringify({
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature
+                            })
+                        })
+                        .then(res => res.json())
+                        .then(result => {
+                            if (result.status === 'success') {
+                                window.location.href = "/order-success/" + result.order_id;
+                            } else {
+                                errorBox.textContent = 'Payment verification failed. Please contact support.';
+                                errorBox.classList.remove('hidden');
+                            }
+                        });
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            errorBox.textContent = 'Payment cancelled.';
+                            errorBox.classList.remove('hidden');
+                        }
+                    },
+                    prefill: {
+                        name: "{{ auth()->user()->name ?? '' }}",
+                        email: "{{ auth()->user()->email ?? '' }}",
+                        contact: phone
+                    },
+                    theme: { color: "#8a1538" }
+                };
+
+                var rzp = new Razorpay(options);
+                rzp.open();
+            })
+            .catch(() => {
+                errorBox.textContent = 'Something went wrong. Please try again.';
+                errorBox.classList.remove('hidden');
+            });
+        });
+    </script>
 
 </x-layouts.shop>
