@@ -21,7 +21,7 @@
                             <p class="text-sm text-gray-500">₹{{ number_format($item->product->price, 2) }}</p>
                         </div>
 
-                        <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
+                        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-start">
                             <form action="{{ route('shop.cart.update', $item) }}" method="POST" class="flex items-center gap-2">
                                 @csrf
                                 @method('PATCH')
@@ -33,7 +33,7 @@
                                 </button>
                             </form>
 
-                            <p class="text-brand font-semibold text-right whitespace-nowrap">₹{{ number_format($item->product->price * $item->quantity, 2) }}</p>
+                            <p class="text-brand font-semibold whitespace-nowrap">₹{{ number_format($item->product->price * $item->quantity, 2) }}</p>
 
                             <form action="{{ route('shop.cart.remove', $item) }}" method="POST">
                                 @csrf

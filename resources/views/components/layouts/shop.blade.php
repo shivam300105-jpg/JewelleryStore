@@ -4389,7 +4389,7 @@ x-init="
     </main>
 
     <footer class="bg-[#3d0a1c] text-gray-300 mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 text-center sm:text-left">
             <div>
                 <a href="{{ route('shop.home') }}">
                     <img
@@ -4418,7 +4418,7 @@ x-init="
             <div>
                 <h4 class="font-semibold text-white mb-3 text-sm tracking-wider uppercase">Newsletter</h4>
                 <p class="text-sm text-gray-400 mb-3">Latest collections seedha inbox mein.</p>
-                <div class="flex">
+                <div class="flex justify-center sm:justify-start">
                     <input type="email" placeholder="Email address" class="bg-white/10 border border-white/20 rounded-l px-3 py-2 text-sm w-full text-white placeholder-gray-400 focus:outline-none">
                     <button class="btn-gold px-4 rounded-r text-sm font-medium">Join</button>
                 </div>
