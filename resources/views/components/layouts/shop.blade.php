@@ -271,7 +271,6 @@ x-init="
                 </nav>
             </div>
         
-    {{-- Mega menu panels — header ke ANDAR --}}
         <div class="absolute top-full inset-x-0 z-40 hidden lg:block">
 
             {{-- ============ ALL JEWELLERY MEGA MENU ============ --}}
@@ -4391,7 +4390,14 @@ x-init="
             </div>
         </div>
         <div class="border-t border-white/10 py-4 text-center text-xs text-gray-500">
-            &copy; {{ date('Y') }} Jewellery Store. All rights reserved.
+            &copy; {{ date('Y') }} A.S Jewellers. All Rights Reserved. |
+            Designed & Developed by
+            <a href="https://github.com/shivam300105-jpg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#C9A227] font-semibold hover:text-yellow-400 transition-colors duration-300">
+                Shivam
+            </a>
         </div>
     </footer>
     </div>
