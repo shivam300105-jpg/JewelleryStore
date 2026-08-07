@@ -1,0 +1,16 @@
+LOAD DATABASE
+     FROM mysql://root@host.docker.internal:3306/jewellerystore
+     INTO postgresql://postgres:Shivam@123@host.docker.internal:5432/jewellerystore
+
+ WITH include drop, create tables, no truncate,
+      create indexes, reset sequences
+
+ SET maximum_column_name_length to 63
+
+ CAST type datetime to timestamptz
+      drop default drop not null using zero-dates-to-null,
+      type date drop not null drop default using zero-dates-to-null
+
+ALTER SCHEMA 'jewellerystore' RENAME TO 'public'
+
+;
