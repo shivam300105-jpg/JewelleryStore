@@ -176,99 +176,98 @@
     </section>
     @endif
 
-{{-- WORLD / OCCASION TILES --}}
-<section class="max-w-7xl mx-auto px-6 py-20">
+    {{-- WORLD / OCCASION TILES --}}
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
 
-    <div class="text-center mb-10">
-        <p class="text-gold text-xs tracking-[0.3em] uppercase mb-2">
-            A Companion For Every Occasion
-        </p>
+        <div class="text-center mb-8 sm:mb-10">
+            <p class="text-gold text-xs tracking-[0.3em] uppercase mb-2">
+                A Companion For Every Occasion
+            </p>
 
-        <h2 class="font-royal text-5xl font-bold text-[#13284b]">
-            Jewellery World
-        </h2>
-    </div>
+            <h2 class="font-royal text-3xl sm:text-5xl font-bold text-[#13284b]">
+                Jewellery World
+            </h2>
+        </div>
 
-    <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-2 sm:gap-2">
 
-        {{-- LEFT COLUMN --}}
-        <div class="flex flex-col gap-2">
+            {{-- LEFT COLUMN --}}
+            <div class="flex flex-col gap-2">
 
-            {{-- Wedding (smaller) --}}
-            
-            <a href="{{ route('shop.search', ['q' => 'Wedding']) }}"
-               class="relative h-[360px] overflow-hidden rounded-3xl group">
+                {{-- Wedding (smaller) --}}
+                <a href="{{ route('shop.search', ['q' => 'Wedding']) }}"
+                class="relative h-[180px] sm:h-[360px] overflow-hidden rounded-2xl sm:rounded-3xl group">
 
-                <img
-                    src="https://images.pexels.com/photos/30780337/pexels-photo-30780337.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                    class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                    <img
+                        src="https://images.pexels.com/photos/30780337/pexels-photo-30780337.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
 
-                <div class="absolute inset-0 bg-gradient-to-t from-[#65112d]/75 via-[#65112d]/10 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#65112d]/75 via-[#65112d]/10 to-transparent"></div>
 
-                <h3 class="absolute bottom-8 left-8 text-white text-4xl font-royal font-bold">
-                    Wedding
-                </h3>
+                    <h3 class="absolute bottom-3 left-3 sm:bottom-8 sm:left-8 text-white text-lg sm:text-4xl font-royal font-bold">
+                        Wedding
+                    </h3>
 
-            </a>
+                </a>
 
-            {{-- Gold (bigger) --}}
-            <a href="{{ route('shop.search', ['q' => 'Gold']) }}"
-               class="relative h-[400px] overflow-hidden rounded-3xl group">
+                {{-- Gold (bigger) --}}
+                <a href="{{ route('shop.search', ['q' => 'Gold']) }}"
+                class="relative h-[200px] sm:h-[400px] overflow-hidden rounded-2xl sm:rounded-3xl group">
 
-                <img
-                    src="https://images.pexels.com/photos/13048652/pexels-photo-13048652.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                    class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                    <img
+                        src="https://images.pexels.com/photos/13048652/pexels-photo-13048652.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
 
-                <div class="absolute inset-0 bg-gradient-to-t from-[#65112d]/75 via-[#65112d]/10 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#65112d]/75 via-[#65112d]/10 to-transparent"></div>
 
-                <h3 class="absolute bottom-8 left-8 text-white text-4xl font-royal font-bold">
-                    Gold
-                </h3>
+                    <h3 class="absolute bottom-3 left-3 sm:bottom-8 sm:left-8 text-white text-lg sm:text-4xl font-royal font-bold">
+                        Gold
+                    </h3>
 
-            </a>
+                </a>
+
+            </div>
+
+            {{-- RIGHT COLUMN --}}
+            <div class="flex flex-col gap-2">
+
+                {{-- Diamond (bigger) --}}
+                <a href="{{ route('shop.search', ['q' => 'Diamond']) }}"
+                class="relative h-[200px] sm:h-[400px] overflow-hidden rounded-2xl sm:rounded-3xl group">
+
+                    <img
+                        src="https://images.pexels.com/photos/19646999/pexels-photo-19646999.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                        class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700">
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#65112d]/75 via-[#65112d]/10 to-transparent"></div>
+
+                    <h3 class="absolute bottom-3 left-3 sm:bottom-8 sm:left-8 text-white text-lg sm:text-4xl font-royal font-bold">
+                        Diamond
+                    </h3>
+
+                </a>
+
+                {{-- Dailywear (smaller) --}}
+                <a href="{{ route('shop.products', ['daily_wear' => 1]) }}"
+                class="relative h-[180px] sm:h-[360px] overflow-hidden rounded-2xl sm:rounded-3xl group">
+
+                    <img
+                        src="https://images.pexels.com/photos/28900494/pexels-photo-28900494.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                        class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700">
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#65112d]/75 via-[#65112d]/10 to-transparent"></div>
+
+                    <h3 class="absolute bottom-3 left-3 sm:bottom-8 sm:left-8 text-white text-lg sm:text-4xl font-royal font-bold">
+                        Dailywear
+                    </h3>
+
+                </a>
+
+            </div>
 
         </div>
 
-        {{-- RIGHT COLUMN --}}
-        <div class="flex flex-col gap-2">
-
-            {{-- Diamond (bigger — light-weight, minimalist piece) --}}
-            <a href="{{ route('shop.search', ['q' => 'Diamond']) }}"
-               class="relative h-[400px] overflow-hidden rounded-3xl group">
-
-                <img
-                    src="https://images.pexels.com/photos/19646999/pexels-photo-19646999.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                    class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700">
-
-                <div class="absolute inset-0 bg-gradient-to-t from-[#65112d]/75 via-[#65112d]/10 to-transparent"></div>
-
-                <h3 class="absolute bottom-8 left-8 text-white text-4xl font-royal font-bold">
-                    Diamond
-                </h3>
-
-            </a>
-
-            {{-- Dailywear (smaller — thin light chain, everyday wear look) --}}
-            <a href="{{ route('shop.products', ['daily_wear' => 1]) }}"
-               class="relative h-[360px] overflow-hidden rounded-3xl group">
-
-                <img
-                    src="https://images.pexels.com/photos/28900494/pexels-photo-28900494.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                    class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700">
-
-                <div class="absolute inset-0 bg-gradient-to-t from-[#65112d]/75 via-[#65112d]/10 to-transparent"></div>
-
-                <h3 class="absolute bottom-8 left-8 text-white text-4xl font-royal font-bold">
-                    Dailywear
-                </h3>
-
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
+    </section>    
 
     {{-- ASSURANCE BADGES --}}
     <section class="bg-dark-luxe py-16">
@@ -336,11 +335,20 @@
                     {
                         name: @js($p->name),
                         price: @js(number_format($p->discount_price ?? $p->price, 0)),
-                        image: @js($p->primaryImage ? asset('storage/' . $p->primaryImage->image_path) : ''),
+                        image: @js($p->primaryImage ? (str_starts_with($p->primaryImage->image_path, 'http') ? $p->primaryImage->image_path : asset('storage/' . $p->primaryImage->image_path)) : ''),
                         url: @js(route('shop.product.show', $p)),
                     },
                     @endforeach
                 ],
+                cardWidth: 210,
+                cardHeight: 330,
+                gap: 110,
+                updateSizes() {
+                    const isMobile = window.innerWidth < 640;
+                    this.cardWidth = isMobile ? 140 : 210;
+                    this.cardHeight = isMobile ? 220 : 330;
+                    this.gap = isMobile ? 60 : 110;
+                },
                 next() { this.active = (this.active + 1) % this.items.length; },
                 prev() { this.active = (this.active - 1 + this.items.length) % this.items.length; },
                 offsetOf(index) {
@@ -351,14 +359,15 @@
                     return diff;
                 }
              }"
-             x-init="setInterval(() => next(), 4000)"
-             class="relative max-w-[760px] mx-auto h-[420px] flex items-center justify-center">
+             x-init="updateSizes(); window.addEventListener('resize', () => updateSizes()); setInterval(() => next(), 4000)"
+             class="relative max-w-[760px] mx-auto h-[280px] sm:h-[420px] flex items-center justify-center overflow-hidden px-4">
 
             <template x-for="(item, index) in items" :key="index">
                 <div class="absolute transition-all duration-500 ease-out rounded-xl overflow-hidden"
-                    style="width: 210px; height: 330px;"
                     :style="{
-                        transform: `translateX(${offsetOf(index) * 110}px) scale(${1 - Math.abs(offsetOf(index)) * 0.15})`,
+                        width: cardWidth + 'px',
+                        height: cardHeight + 'px',
+                        transform: `translateX(${offsetOf(index) * gap}px) scale(${1 - Math.abs(offsetOf(index)) * 0.15})`,
                         opacity: Math.abs(offsetOf(index)) > 3 ? 0 : 1,
                         zIndex: 20 - Math.abs(offsetOf(index)),
                         boxShadow: offsetOf(index) === 0 ? '0 15px 30px rgba(0,0,0,0.25)' : '0 6px 14px rgba(0,0,0,0.12)',
@@ -401,27 +410,45 @@
     @endif
 
     {{-- TESTIMONIALS --}}
-    <section class="bg-white py-20 border-t border-gray-100">
-        <div class="max-w-5xl mx-auto px-6 text-center">
+    <section class="bg-gradient-to-b from-white to-[#FBF3E9]/40 py-20 sm:py-24 border-t border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 text-center">
             <p class="text-gold text-xs tracking-[0.25em] uppercase mb-2">Customer Love</p>
-            <h2 class="font-royal text-3xl font-bold text-gray-800 mb-14">What Our Customers Say</h2>
+            <h2 class="font-royal text-3xl sm:text-4xl font-bold text-gray-800 mb-14">What Our Customers Say</h2>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-[#FBF3E9] rounded-xl p-6">
-                    <p class="text-gold mb-3">★★★★★</p>
-                    <p class="text-sm text-gray-600 mb-4">"Beautiful craftsmanship and excellent quality. The necklace exceeded my expectations for my wedding day."</p>
-                    <p class="font-medium text-gray-800 text-sm">Priya Sharma</p>
-                </div>
-                <div class="bg-[#FBF3E9] rounded-xl p-6">
-                    <p class="text-gold mb-3">★★★★★</p>
-                    <p class="text-sm text-gray-600 mb-4">"Genuine hallmark jewellery with transparent pricing. Delivery was quick and packaging was premium."</p>
-                    <p class="font-medium text-gray-800 text-sm">Anjali Mehta</p>
-                </div>
-                <div class="bg-[#FBF3E9] rounded-xl p-6">
-                    <p class="text-gold mb-3">★★★★★</p>
-                    <p class="text-sm text-gray-600 mb-4">"Loved the daily wear collection — lightweight, elegant, and perfect for office wear."</p>
-                    <p class="font-medium text-gray-800 text-sm">Ritu Kapoor</p>
-                </div>
+                @php
+                    $testimonials = [
+                        ['name' => 'Priya Sharma', 'text' => 'Beautiful craftsmanship and excellent quality. The necklace exceeded my expectations for my wedding day.'],
+                        ['name' => 'Anjali Mehta', 'text' => 'Genuine hallmark jewellery with transparent pricing. Delivery was quick and packaging was premium.'],
+                        ['name' => 'Ritu Kapoor', 'text' => 'Loved the daily wear collection — lightweight, elegant, and perfect for office wear.'],
+                    ];
+                @endphp
+
+                @foreach ($testimonials as $t)
+                    <div class="group relative bg-white rounded-2xl p-8 text-left border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
+
+                        {{-- Quote mark --}}
+                        <svg class="w-9 h-9 text-gold/30 mb-4" fill="currentColor" viewBox="0 0 32 32">
+                            <path d="M9.352 4C4.456 7.456 1 13.12 1 19.36 1 24.28 4.144 27 7.808 27c3.464 0 6.032-2.72 6.032-6.16 0-3.36-2.336-5.76-5.36-5.76-.608 0-1.44.12-1.664.24.44-2.96 3.256-6.44 6.184-8.16L9.352 4zm16.688 0c-4.896 3.456-8.32 9.12-8.32 15.36 0 4.92 3.144 7.64 6.808 7.64 3.464 0 6.032-2.72 6.032-6.16 0-3.36-2.336-5.76-5.36-5.76-.608 0-1.44.12-1.664.24.44-2.96 3.256-6.44 6.184-8.16L26.04 4z"/>
+                        </svg>
+
+                        <p class="text-gold text-sm mb-3 tracking-wider">★★★★★</p>
+
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            "{{ $t['text'] }}"
+                        </p>
+
+                        <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                            <div class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center font-medium text-sm flex-shrink-0">
+                                {{ strtoupper(substr($t['name'], 0, 1)) }}
+                            </div>
+                            <p class="font-medium text-gray-800 text-sm">{{ $t['name'] }}</p>
+                        </div>
+
+                        {{-- Bottom accent line, expands on hover --}}
+                        <div class="absolute bottom-0 left-8 right-8 h-0.5 bg-gold scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>

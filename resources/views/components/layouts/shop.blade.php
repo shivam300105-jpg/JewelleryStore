@@ -4389,15 +4389,18 @@ x-init="
     </main>
 
     <footer class="bg-[#3d0a1c] text-gray-300 mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 text-center sm:text-left">
-            <div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 text-center sm:text-left">
+            <div class="flex flex-col items-center sm:items-start">
                 <a href="{{ route('shop.home') }}">
                     <img
                         src="{{ asset('images/A.S_Jewellers_Logo-removebg-preview.png') }}"
                         alt="A.S Jewellers"
                         class="h-14 w-auto">
                 </a>
-                <p class="text-sm text-gray-400 leading-relaxed">Traditional craftsmanship, modern elegance — timeless jewellery for every occasion.</p>
+
+                <p class="mt-6 text-sm text-gray-400 leading-relaxed max-w-xs text-center sm:text-left">
+                    Traditional craftsmanship, modern elegance — timeless jewellery for every occasion.
+                </p>
             </div>
             <div>
                 <h4 class="font-semibold text-white mb-3 text-sm tracking-wider uppercase">Quick Links</h4>
@@ -4415,12 +4418,24 @@ x-init="
                     <li><a href="{{ route('shop.products') }}" class="hover:text-white">Bridal Collection</a></li>
                 </ul>
             </div>
-            <div>
-                <h4 class="font-semibold text-white mb-3 text-sm tracking-wider uppercase">Newsletter</h4>
-                <p class="text-sm text-gray-400 mb-3">Latest collections seedha inbox mein.</p>
-                <div class="flex justify-center sm:justify-start">
-                    <input type="email" placeholder="Email address" class="bg-white/10 border border-white/20 rounded-l px-3 py-2 text-sm w-full text-white placeholder-gray-400 focus:outline-none">
-                    <button class="btn-gold px-4 rounded-r text-sm font-medium">Join</button>
+            <div class="flex flex-col items-center sm:items-start">
+                <h4 class="font-semibold text-white mb-4 text-sm tracking-wider uppercase">
+                    Newsletter
+                </h4>
+
+                <p class="text-sm text-gray-400 mb-5 text-center sm:text-left">
+                    Be the first to discover our latest collections, exclusive launches, and timeless jewellery.
+                </p>
+
+                <div class="flex w-full max-w-xs">
+                    <input
+                        type="email"
+                        placeholder="Email address"
+                        class="flex-1 bg-white/10 border border-white/20 rounded-l px-3 py-2 text-sm text-white placeholder-gray-400 focus:outline-none">
+
+                    <button class="btn-gold px-4 rounded-r text-sm font-medium">
+                        Join
+                    </button>
                 </div>
             </div>
         </div>

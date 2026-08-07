@@ -3,74 +3,95 @@
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">Order {{ $order->order_number }}</h2>
     </x-slot>
 
-    <div class="py-6">
+    <div class="py-10">
         <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
             @if (session('success'))
-                <div class="p-4 bg-green-100 text-green-800 rounded-md">{{ session('success') }}</div>
+                <div class="p-4 bg-green-50 border border-green-200 text-green-700 rounded-xl text-sm">
+                    {{ session('success') }}
+                </div>
             @endif
 
-            <div class="bg-white shadow-sm sm:rounded-lg p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div>
-                    <p class="text-sm text-gray-500">Customer</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">Customer</p>
                     <p class="font-medium text-gray-800">{{ $order->user->name ?? '-' }}</p>
-                    <p class="text-sm text-gray-600">{{ $order->user->email ?? '-' }}</p>
+                    <p class="text-sm text-gray-500 mt-0.5">{{ $order->user->email ?? '-' }}</p>
                 </div>
-                <div>
-                    <p class="text-sm text-gray-500">Shipping Address</p>
+
+                <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">Shipping Address</p>
                     <p class="font-medium text-gray-800">{{ $order->shipping_address }}</p>
-                    <p class="text-sm text-gray-600">{{ $order->phone }}</p>
+                    <p class="text-sm text-gray-500 mt-0.5">{{ $order->phone }}</p>
                 </div>
-                <div>
-                    <p class="text-sm text-gray-500">Update Status</p>
-                    <form action="{{ route('admin.orders.updateStatus', $order) }}" method="POST" class="flex gap-2 mt-1">
+
+                <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6">
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">Update Status</p>
+                    <form action="{{ route('admin.orders.updateStatus', $order) }}" method="POST" class="flex gap-2">
                         @csrf
                         @method('PATCH')
-                        <select name="status" class="rounded-md border-gray-300 shadow-sm text-sm">
+                        <select name="status" class="w-full rounded-xl border-gray-200 shadow-sm focus:border-[#832729] focus:ring-[#832729]/20 text-sm py-2">
                             @foreach (['pending', 'processing', 'shipped', 'delivered', 'cancelled'] as $status)
                                 <option value="{{ $status }}" {{ $order->status == $status ? 'selected' : '' }}>{{ ucfirst($status) }}</option>
                             @endforeach
                         </select>
-                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded-md text-sm">Update</button>
+                        <button type="submit" class="shrink-0 px-4 py-2 rounded-xl bg-[#832729] hover:bg-[#6b1f21] text-white text-sm font-medium shadow-sm hover:shadow-md transition-all">
+                            Update
+                        </button>
                     </form>
                 </div>
             </div>
 
-            <div class="bg-white shadow-sm sm:rounded-lg overflow-hidden">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
+            <div class="bg-white shadow-sm border border-gray-100 rounded-2xl overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-100">
+                    <h3 class="text-sm font-semibold text-gray-800">Items</h3>
+                </div>
+                <table class="min-w-full divide-y divide-gray-100">
+                    <thead class="bg-gray-50/70">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Product</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Price</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Qty</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Subtotal</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Qty</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Subtotal</th>
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
+                    <tbody class="divide-y divide-gray-100">
                         @foreach ($order->items as $item)
-                            <tr>
-                                <td class="px-6 py-4 flex items-center gap-3">
-                                    @if ($item->product?->primaryImage)
-                                        <img src="{{ image_url($item->product->primaryImage->image_path) }}" class="h-10 w-10 object-cover rounded-md">
-                                    @endif
-                                    <span class="text-sm text-gray-800">{{ $item->product->name ?? 'Deleted Product' }}</span>
+                            <tr class="hover:bg-gray-50/60 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        @if ($item->product?->primaryImage)
+                                            <img src="{{ image_url($item->product->primaryImage->image_path) }}"
+                                                 class="h-11 w-11 object-cover rounded-xl border border-gray-100">
+                                        @else
+                                            <div class="h-11 w-11 rounded-xl bg-gray-100 flex items-center justify-center text-gray-300">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M4 6h16v12H4V6z"/>
+                                                </svg>
+                                            </div>
+                                        @endif
+                                        <span class="text-sm font-medium text-gray-800">{{ $item->product->name ?? 'Deleted Product' }}</span>
+                                    </div>
                                 </td>
-                                <td class="px-6 py-4 text-sm text-gray-600">₹{{ number_format($item->price, 2) }}</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">{{ $item->quantity }}</td>
-                                <td class="px-6 py-4 text-sm text-gray-900">₹{{ number_format($item->price * $item->quantity, 2) }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-500">₹{{ number_format($item->price, 2) }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-500">{{ $item->quantity }}</td>
+                                <td class="px-6 py-4 text-sm font-medium text-gray-900">₹{{ number_format($item->price * $item->quantity, 2) }}</td>
                             </tr>
                         @endforeach
                     </tbody>
-                    <tfoot class="bg-gray-50">
+                    <tfoot class="bg-gray-50/70">
                         <tr>
-                            <td colspan="3" class="px-6 py-3 text-right font-medium text-gray-700">Total</td>
-                            <td class="px-6 py-3 font-semibold text-gray-900">₹{{ number_format($order->total_amount, 2) }}</td>
+                            <td colspan="3" class="px-6 py-4 text-right text-sm font-medium text-gray-600">Total</td>
+                            <td class="px-6 py-4 text-base font-semibold text-gray-900">₹{{ number_format($order->total_amount, 2) }}</td>
                         </tr>
                     </tfoot>
                 </table>
             </div>
 
-            <a href="{{ route('admin.orders.index') }}" class="text-sm text-indigo-600 hover:text-indigo-900">← Back to Orders</a>
+            <a href="{{ route('admin.orders.index') }}"
+               class="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-[#832729] transition-colors">
+                ← Back to Orders
+            </a>
         </div>
     </div>
 </x-app-layout>
