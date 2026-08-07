@@ -424,8 +424,7 @@
     @if ($product->images->count() > 1)
     <script>
         (function () {
-            const images = @json($product->images->pluck('image_path'));
-            const storageBase = '{{ asset('storage') }}/';
+            const images = @json($product->images->pluck('image_path')->map(fn($p) => str_starts_with($p, 'http') ? $p : asset('storage/' . $p)));
             let currentIndex = 0;
 
             const mainImage = document.getElementById('main-product-image');
@@ -435,7 +434,7 @@
 
             function showImage(index) {
                 currentIndex = (index + images.length) % images.length;
-                mainImage.src = storageBase + images[currentIndex];
+                mainImage.src = images[currentIndex];
                 thumbnails.forEach((thumb, i) => {
                     thumb.classList.toggle('border-brand', i === currentIndex);
                     thumb.classList.toggle('border-gray-200', i !== currentIndex);

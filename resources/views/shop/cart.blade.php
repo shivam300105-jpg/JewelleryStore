@@ -9,35 +9,38 @@
         @else
             <div class="space-y-4">
                 @foreach ($cartItems as $item)
-                    <div class="flex items-center gap-4 bg-white border border-gray-100 shadow-sm rounded-xl p-4">
+                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 bg-white border border-gray-100 shadow-sm rounded-xl p-4">
                         <div class="w-20 h-20 rounded-lg overflow-hidden bg-gray-50 flex-shrink-0">
                             @if ($item->product->primaryImage)
                                 <img src="{{ image_url($item->product->primaryImage->image_path) }}" class="w-full h-full object-cover">
                             @endif
                         </div>
 
-                        <div class="flex-1">
+                        <div class="flex-1 min-w-[140px]">
                             <h3 class="text-gray-800 font-medium">{{ $item->product->name }}</h3>
                             <p class="text-sm text-gray-500">₹{{ number_format($item->product->price, 2) }}</p>
                         </div>
 
-                        <form action="{{ route('shop.cart.update', $item) }}" method="POST" class="flex items-center gap-2">
-                            @csrf
-                            @method('PATCH')
-                            <input type="number" name="quantity" value="{{ $item->quantity }}" min="1" class="w-16 border border-gray-300 rounded px-2 py-1 text-sm">
-<button
-    type="submit"
-    class="text-xs text-brand border border-brand px-3 py-1.5 rounded-full transition duration-300 hover:text-[#C9A227] hover:border-[#C9A227]">
-    Update
-</button>                  </form>
+                        <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
+                            <form action="{{ route('shop.cart.update', $item) }}" method="POST" class="flex items-center gap-2">
+                                @csrf
+                                @method('PATCH')
+                                <input type="number" name="quantity" value="{{ $item->quantity }}" min="1" class="w-16 border border-gray-300 rounded px-2 py-1 text-sm">
+                                <button
+                                    type="submit"
+                                    class="text-xs text-brand border border-brand px-3 py-1.5 rounded-full transition duration-300 hover:text-[#C9A227] hover:border-[#C9A227] whitespace-nowrap">
+                                    Update
+                                </button>
+                            </form>
 
-                        <p class="text-brand font-semibold w-28 text-right">₹{{ number_format($item->product->price * $item->quantity, 2) }}</p>
+                            <p class="text-brand font-semibold text-right whitespace-nowrap">₹{{ number_format($item->product->price * $item->quantity, 2) }}</p>
 
-                        <form action="{{ route('shop.cart.remove', $item) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="text-red-500 hover:text-red-600 text-sm">Remove</button>
-                        </form>
+                            <form action="{{ route('shop.cart.remove', $item) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-red-500 hover:text-red-600 text-sm whitespace-nowrap">Remove</button>
+                            </form>
+                        </div>
                     </div>
                 @endforeach
             </div>
