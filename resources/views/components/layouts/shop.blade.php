@@ -268,16 +268,6 @@ x-init="
                             <span class="absolute left-0 -bottom-0.5 h-[3px] bg-brand transition-all duration-300" :class="activeMenu === 'gifting' ? 'w-full' : 'w-0'"></span>
                         </a>
                     </div>
-
-                    <div class="relative" @mouseenter="openMenu('more')">
-                        <a href="{{ route('shop.products') }}" class="flex items-center gap-1.5 py-3 hover:text-brand hover:font-semibold transition-all duration-200" :class="activeMenu === 'more' ? 'text-brand font-semibold' : ''">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                                <circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>
-                            </svg>
-                            <span>More</span>
-                            <span class="absolute left-0 -bottom-0.5 h-[3px] bg-brand transition-all duration-300" :class="activeMenu === 'more' ? 'w-full' : 'w-0'"></span>
-                        </a>
-                    </div>
                 </nav>
             </div>
         
@@ -3672,46 +3662,6 @@ x-init="
                     </div>
                 </div>
             </div>
-
-            {{-- ============ MORE (simple list style) ============ --}}
-            <div x-show="activeMenu === 'more'" x-transition @mouseenter="openMenu('more')" :class="{ 'pointer-events-none': activeMenu !== 'more' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
-                <div class="max-w-7xl mx-auto px-8 flex">
-                    <div class="grid grid-cols-2 gap-8 px-8 py-16 flex-1">
-                        <a href="{{ route('shop.orders') }}" class="block text-sm text-gray-700 hover:text-brand transition">Track Order</a>
-                        <a href="{{ route('shop.wishlist') }}" class="block text-sm text-gray-700 hover:text-brand transition">Wishlist</a>
-                        <a href="#" class="block text-sm text-gray-700 hover:text-brand transition">About Us</a>
-                        <a href="#" class="block text-sm text-gray-700 hover:text-brand transition">Contact Us</a>
-                    </div>
-                </div>
-                <div class="bg-[#FBF3E9] px-8 py-4">
-                    <div class="max-w-7xl mx-auto flex items-center justify-between">
-                        <p class="text-base font-semibold text-[#4b2323]">Need Help?</p>
-                        <a href="{{ route('shop.products') }}"
-                            class="bg-brand text-white text-sm font-medium
-                            px-6 py-2.5 rounded-full
-                            flex items-center gap-2
-                            hover:bg-[#6d102d]
-                            transition">
-
-                            View All
-
-                            <svg class="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24">
-
-                            <path stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M5 12h14M13 5l7 7-7 7"/>
-
-                            </svg>
-
-                        </a>
-                    </div>
-                </div>
-            </div>
-        
         </div>
     </header>
 
@@ -4427,16 +4377,17 @@ x-init="
                     Be the first to discover our latest collections, exclusive launches, and timeless jewellery.
                 </p>
 
-                <div class="flex w-full max-w-xs">
-                    <input
-                        type="email"
-                        placeholder="Email address"
-                        class="flex-1 bg-white/10 border border-white/20 rounded-l px-3 py-2 text-sm text-white placeholder-gray-400 focus:outline-none">
+            <div class="flex w-full max-w-sm mx-auto sm:mx-0">
+                <input
+                    type="email"
+                    placeholder="Email address"
+                    class="w-0 flex-1 min-w-0 bg-white/10 border border-white/20 rounded-l-md px-3 py-2 text-sm text-white placeholder-gray-400 focus:outline-none">
 
-                    <button class="btn-gold px-4 rounded-r text-sm font-medium">
-                        Join
-                    </button>
-                </div>
+                <button
+                    class="shrink-0 btn-gold px-4 sm:px-5 rounded-r-md text-sm font-medium">
+                    Join
+                </button>
+            </div>
             </div>
         </div>
         <div class="border-t border-white/10 py-4 text-center text-xs text-gray-500">
