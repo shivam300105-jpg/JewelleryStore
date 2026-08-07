@@ -117,11 +117,12 @@ class ProductController extends Controller
             }
         }
         if ($request->hasFile('images')) {
+            $cloudinary = new \App\Services\CloudinaryService();
             foreach ($request->file('images') as $index => $image) {
-                $path = $image->store('products', 'public');
+                $url = $cloudinary->upload($image, 'products');
                 ProductImage::create([
                     'product_id' => $product->id,
-                    'image_path' => $path,
+                    'image_path' => $url,
                     'is_primary' => $index === 0,
                     'order' => $index,
                 ]);
@@ -232,13 +233,14 @@ class ProductController extends Controller
         }
 
         if ($request->hasFile('images')) {
+            $cloudinary = new \App\Services\CloudinaryService();
             $hasExistingPrimary = $product->images()->where('is_primary', true)->exists();
             $maxOrder = $product->images()->max('order') ?? -1;
             foreach ($request->file('images') as $index => $image) {
-                $path = $image->store('products', 'public');
+                $url = $cloudinary->upload($image, 'products');
                 ProductImage::create([
                     'product_id' => $product->id,
-                    'image_path' => $path,
+                    'image_path' => $url,
                     'is_primary' => !$hasExistingPrimary && $index === 0,
                     'order' => $maxOrder + 1 + $index,
                 ]);

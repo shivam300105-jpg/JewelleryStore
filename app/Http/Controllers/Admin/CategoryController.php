@@ -34,7 +34,8 @@ class CategoryController extends Controller
         ];
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('categories', 'public');
+            $cloudinary = new \App\Services\CloudinaryService();
+            $data['image'] = $cloudinary->upload($request->file('image'), 'categories');
         }
 
         Category::create($data);
@@ -60,10 +61,8 @@ class CategoryController extends Controller
         ];
 
         if ($request->hasFile('image')) {
-            if ($category->image) {
-                \Storage::disk('public')->delete($category->image);
-            }
-            $data['image'] = $request->file('image')->store('categories', 'public');
+            $cloudinary = new \App\Services\CloudinaryService();
+            $data['image'] = $cloudinary->upload($request->file('image'), 'categories');
         }
 
         $category->update($data);
