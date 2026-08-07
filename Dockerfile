@@ -1,22 +1,14 @@
-FROM richarvey/nginx-php-fpm:3.1.6
+FROM webdevops/php-nginx:8.3-alpine
 
-COPY . .
+ENV WEB_DOCUMENT_ROOT=/app/public
+ENV APP_ENV=production
+ENV COMPOSER_ALLOW_SUPERUSER=1
+
+COPY . /app
+WORKDIR /app
+
+RUN composer install --no-dev --optimize-autoloader --no-interaction
 
 RUN chmod +x scripts/00-laravel-deploy.sh
 
-# Image config
-ENV SKIP_COMPOSER 1
-ENV WEBROOT /var/www/html/public
-ENV PHP_ERRORS_STDERR 1
-ENV RUN_SCRIPTS 1
-ENV REAL_IP_HEADER 1
-
-# Laravel config
-ENV APP_ENV production
-ENV APP_DEBUG false
-ENV LOG_CHANNEL stderr
-
-# Allow composer to run as root
-ENV COMPOSER_ALLOW_SUPERUSER 1
-
-CMD ["/start.sh"]
+CMD ["sh", "-c", "/app/scripts/00-laravel-deploy.sh && /entrypoint supervisord"]
