@@ -45,7 +45,7 @@
                         <div id="sortable-images" class="flex flex-wrap gap-3">
                             @foreach ($product->images as $image)
                                 <div class="relative cursor-move" data-id="{{ $image->id }}">
-                                    <img src="{{ asset('storage/' . $image->image_path) }}" class="h-20 w-20 object-cover rounded-md pointer-events-none {{ $image->is_primary ? 'ring-2 ring-indigo-500' : '' }}">
+                                    <img src="{{ image_url($image->image_path) }}" class="h-20 w-20 object-cover rounded-md pointer-events-none {{ $image->is_primary ? 'ring-2 ring-indigo-500' : '' }}">
                                     <form action="{{ route('admin.product-images.destroy', $image) }}" method="POST" onsubmit="return confirm('Delete this image?');" class="absolute -top-2 -right-2">
                                         @csrf
                                         @method('DELETE')

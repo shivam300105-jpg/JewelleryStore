@@ -82,7 +82,7 @@
                                 <tr>
                                     @if($item->product && $item->product->image)
                                     <td width="70" style="vertical-align:top;">
-                                        <img src="{{ asset('storage/' . $item->product->image) }}" alt="{{ $item->product->name }}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">
+                                        <img src="{{ image_url($item->product->image) }}" alt="{{ $item->product->name }}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">
                                     </td>
                                     @endif
                                     <td style="vertical-align:top; padding-left:12px;">

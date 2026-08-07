@@ -12,7 +12,7 @@
                     <div class="flex items-center gap-4 bg-white border border-gray-100 shadow-sm rounded-xl p-4">
                         <div class="w-20 h-20 rounded-lg overflow-hidden bg-gray-50 flex-shrink-0">
                             @if ($item->product->primaryImage)
-                                <img src="{{ asset('storage/' . $item->product->primaryImage->image_path) }}" class="w-full h-full object-cover">
+                                <img src="{{ image_url($item->product->primaryImage->image_path) }}" class="w-full h-full object-cover">
                             @endif
                         </div>
 

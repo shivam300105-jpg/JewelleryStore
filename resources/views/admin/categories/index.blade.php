@@ -32,7 +32,7 @@
                             <tr class="border-b">
                                 <td class="px-4 py-3">
                                     @if($category->image)
-                                        <img src="{{ asset('storage/' . $category->image) }}" class="w-12 h-12 object-cover rounded">
+                                        <img src="{{ image_url($category->image) }}" class="w-12 h-12 object-cover rounded">
                                     @else
                                         <span class="text-gray-400">No image</span>
                                     @endif

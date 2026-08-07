@@ -159,7 +159,7 @@
                         <span class="absolute top-3 left-3 z-10 bg-brand text-white text-[10px] font-medium px-2 py-1 rounded-full tracking-wide">BESTSELLER</span>
                         <div class="aspect-square bg-gray-50 overflow-hidden">
                             @if ($product->primaryImage)
-                                <img src="{{ asset('storage/' . $product->primaryImage->image_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <img src="{{ image_url($product->primaryImage->image_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             @else
                                 <div class="w-full h-full flex items-center justify-center text-gray-300 text-sm">No Image</div>
                             @endif

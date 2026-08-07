@@ -13,7 +13,7 @@
                    class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition block border border-gray-100">
                     <div class="aspect-square bg-gray-50 overflow-hidden">
                         @if ($product->primaryImage)
-                            <img src="{{ asset('storage/' . $product->primaryImage->image_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <img src="{{ image_url($product->primaryImage->image_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         @else
                             <div class="w-full h-full flex items-center justify-center text-gray-300 text-sm">No Image</div>
                         @endif

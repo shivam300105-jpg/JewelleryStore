@@ -20,7 +20,7 @@
                 @if ($category->image)
                     <div class="mb-6">
                         <label class="block text-sm font-medium text-gray-700 mb-2">Current Image</label>
-                        <img src="{{ asset('storage/' . $category->image) }}" class="h-24 w-24 object-cover rounded-md">
+                        <img src="{{ image_url($category->image) }}" class="h-24 w-24 object-cover rounded-md">
                     </div>
                 @endif
 

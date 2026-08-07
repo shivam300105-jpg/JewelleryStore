@@ -51,7 +51,7 @@
                             <tr>
                                 <td class="px-6 py-4 flex items-center gap-3">
                                     @if ($item->product?->primaryImage)
-                                        <img src="{{ asset('storage/' . $item->product->primaryImage->image_path) }}" class="h-10 w-10 object-cover rounded-md">
+                                        <img src="{{ image_url($item->product->primaryImage->image_path) }}" class="h-10 w-10 object-cover rounded-md">
                                     @endif
                                     <span class="text-sm text-gray-800">{{ $item->product->name ?? 'Deleted Product' }}</span>
                                 </td>

@@ -5,7 +5,7 @@
             <div>
                 <div class="relative aspect-square bg-gray-50 rounded-xl overflow-hidden border border-gray-100">
                     @if ($product->images->count())
-                        <img id="main-product-image" src="{{ asset('storage/' . $product->images->first()->image_path) }}" class="w-full h-full object-cover">
+                        <img id="main-product-image" src="{{ image_url($product->images->first()->image_path) }}" class="w-full h-full object-cover">
 
                         @if ($product->images->count() > 1)
                             <button type="button" id="prev-image-btn" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 shadow-md flex items-center justify-center hover:bg-white">
@@ -36,7 +36,7 @@
                 @if ($product->images->count() > 1)
                     <div class="flex gap-3 mt-4" id="thumbnail-row">
                         @foreach ($product->images as $index => $img)
-                            <img src="{{ asset('storage/' . $img->image_path) }}"
+                            <img src="{{ image_url($img->image_path) }}"
                                  data-index="{{ $index }}"
                                  class="thumbnail-img w-16 h-16 rounded-md object-cover border-2 cursor-pointer {{ $index === 0 ? 'border-brand' : 'border-gray-200' }}">
                         @endforeach
@@ -348,7 +348,7 @@
                     <a href="{{ route('shop.product.show', $related) }}" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition block border border-gray-100">
                         <div class="aspect-square bg-gray-50 overflow-hidden">
                             @if ($related->primaryImage)
-                                <img src="{{ asset('storage/' . $related->primaryImage->image_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <img src="{{ image_url($related->primaryImage->image_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             @endif
                         </div>
                         <div class="p-4">

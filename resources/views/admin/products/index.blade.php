@@ -38,7 +38,7 @@
                             <tr class="align-middle">
                                 <td class="px-3 py-4 align-middle whitespace-nowrap">
                                     @if ($product->primaryImage)
-                                        <img src="{{ asset('storage/' . $product->primaryImage->image_path) }}" class="h-12 w-12 object-cover rounded-md">
+                                        <img src="{{ image_url($product->primaryImage->image_path) }}" class="h-12 w-12 object-cover rounded-md">
                                     @else
                                         <div class="h-12 w-12 bg-gray-100 rounded-md flex items-center justify-center text-[10px] text-gray-400">No Image</div>
                                     @endif
