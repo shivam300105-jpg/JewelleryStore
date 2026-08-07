@@ -1,3 +1,15 @@
+# Stage 1: Build frontend assets with Node.js
+FROM node:20-alpine AS assets
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY resources ./resources
+COPY vite.config.js ./
+COPY tailwind.config.js ./
+COPY postcss.config.js ./
+RUN npm run build
+
+# Stage 2: PHP application
 FROM webdevops/php-nginx:8.4-alpine
 
 ENV WEB_DOCUMENT_ROOT=/app/public
@@ -6,6 +18,9 @@ ENV COMPOSER_ALLOW_SUPERUSER=1
 
 COPY . /app
 WORKDIR /app
+
+# Built assets ko Node stage se copy karo
+COPY --from=assets /app/public/build /app/public/build
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
