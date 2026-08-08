@@ -9,7 +9,7 @@ use App\Models\CartItem;
 use App\Models\OrderItem;
 use App\Mail\OrderConfirmationMail;
 use App\Mail\AdminOrderNotificationMail;
-use Illuminate\Support\Facades\Mail;
+use App\Services\BrevoMailer;
 use Illuminate\Support\Facades\Log;
 
 class PaymentController extends Controller
@@ -87,9 +87,9 @@ class PaymentController extends Controller
             // Emails ko alag try/catch me rakho taaki mail fail hone se payment flow na tute
             try {
                 if ($order->user && $order->user->email) {
-                    Mail::to($order->user->email)->send(new OrderConfirmationMail($order));
+                    BrevoMailer::send($order->user->email, $order->user->name ?? 'Customer', new OrderConfirmationMail($order));
                 }
-                Mail::to('shivam300105@gmail.com')->send(new AdminOrderNotificationMail($order));
+                BrevoMailer::send('shivam300105@gmail.com', 'Admin', new AdminOrderNotificationMail($order));
             } catch (\Exception $mailException) {
                 Log::error('Order mail sending failed: ' . $mailException->getMessage());
             }
