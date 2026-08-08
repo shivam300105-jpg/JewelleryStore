@@ -18,10 +18,10 @@
 
         {{-- SIDEBAR --}}
         <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-               class="fixed inset-y-0 left-0 z-40 w-64 bg-[#2b0f14] text-white flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:z-auto">
+               class="fixed inset-y-0 left-0 z-40 w-64 bg-[#2b0f14] text-white flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:z-auto">
 
             <div class="h-20 flex items-center gap-3 px-6 border-b border-white/10">
-                <img src="{{ asset('images/A.S Jewellers Logo.png') }}" alt="A.S Jewellers" class="h-10 w-auto">
+                <img src="{{ asset('images/A.S_Jewellers_Logo-removebg-preview.png') }}" alt="A.S Jewellers" class="h-10 w-auto">
                 <span class="font-semibold text-sm tracking-wide">Admin Panel</span>
             </div>
 

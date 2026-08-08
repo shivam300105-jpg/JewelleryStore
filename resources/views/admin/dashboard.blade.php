@@ -86,12 +86,61 @@
 
         </div>
 
+        {{-- METAL PRICES --}}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="relative overflow-hidden bg-gradient-to-br from-[#fff8e7] to-white rounded-2xl shadow-sm border border-[#C9A227]/20 p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium">Gold Price (24K, per gram)</p>
+                        @if ($goldPrice)
+                            <p class="text-3xl font-bold text-gray-800 mt-2">₹{{ number_format($goldPrice['price_gram_24k'], 2) }}</p>
+                            <p class="text-xs mt-1 {{ $goldPrice['change'] >= 0 ? 'text-green-600' : 'text-red-500' }}">
+                                {{ $goldPrice['change'] >= 0 ? '▲' : '▼' }} {{ number_format(abs($goldPrice['change']), 2) }} ({{ number_format($goldPrice['change_percent'], 2) }}%)
+                            </p>
+                        @else
+                            <p class="text-sm text-gray-400 mt-2">Unavailable right now</p>
+                        @endif
+                    </div>
+                    <div class="w-14 h-14 rounded-xl bg-[#C9A227]/15 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-7 h-7 text-[#C9A227]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path stroke-linecap="round" d="M12 7v10M9 9.5h4.5a1.5 1.5 0 010 3H9m0 0h4.5a1.5 1.5 0 010 3H9"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative overflow-hidden bg-gradient-to-br from-gray-50 to-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium">Silver Price (per gram)</p>
+                        @if ($silverPrice)
+                            <p class="text-3xl font-bold text-gray-800 mt-2">₹{{ number_format($silverPrice['price_gram_24k'], 2) }}</p>
+                            <p class="text-xs mt-1 {{ $silverPrice['change'] >= 0 ? 'text-green-600' : 'text-red-500' }}">
+                                {{ $silverPrice['change'] >= 0 ? '▲' : '▼' }} {{ number_format(abs($silverPrice['change']), 2) }} ({{ number_format($silverPrice['change_percent'], 2) }}%)
+                            </p>
+                        @else
+                            <p class="text-sm text-gray-400 mt-2">Unavailable right now</p>
+                        @endif
+                    </div>
+                    <div class="w-14 h-14 rounded-xl bg-gray-200/60 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path stroke-linecap="round" d="M12 7v10M9 9.5h4.5a1.5 1.5 0 010 3H9m0 0h4.5a1.5 1.5 0 010 3H9"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         {{-- CHARTS --}}
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
             <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
                 <h3 class="text-sm font-semibold text-gray-700 mb-4">Orders — Last 7 Days</h3>
-                <canvas id="salesTrendChart" height="90"></canvas>
+                <div style="height: 260px;">
+                    <canvas id="salesTrendChart"></canvas>
+                </div>
             </div>
 
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
@@ -186,6 +235,7 @@
                     }]
                 },
                 options: {
+                    maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
                 }

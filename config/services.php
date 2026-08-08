@@ -49,4 +49,8 @@ return [
     'brevo' => [
         'api_key' => env('BREVO_API_KEY'),
     ],
+
+    'goldapi' => [
+        'key' => env('GOLDAPI_KEY'),
+    ],
 ];
