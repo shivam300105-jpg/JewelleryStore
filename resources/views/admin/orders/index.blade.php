@@ -1,10 +1,7 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Orders</h2>
-    </x-slot>
+<x-admin-layout header="Orders">
 
-    <div class="py-10">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+    <div class="pt-4 pb-10">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
             @if (session('success'))
                 <div class="p-4 bg-green-50 border border-green-200 text-green-700 rounded-xl text-sm">
@@ -12,11 +9,50 @@
                 </div>
             @endif
 
-            <div class="flex items-center justify-between">
-                <div>
-                    <h3 class="text-lg font-semibold text-gray-800">All Orders</h3>
-                    <p class="text-sm text-gray-400">{{ $orders->count() }} total orders</p>
+            {{-- ORDER SUMMARY / ACTION BAR --}}
+            <div class="mb-6 bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-5
+                        transition-all duration-300 ease-in-out
+                        hover:-translate-y-1 hover:shadow-lg hover:border-gray-200">
+
+                <div class="flex items-center justify-between">
+
+                    {{-- LEFT: ORDER COUNT --}}
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-11 h-11 rounded-xl bg-[#832729]/10 flex items-center justify-center text-[#832729]">
+
+                            <svg
+                                class="w-5 h-5"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M9 2l1 4h4l1-4M5 6h14l-1.5 13.5a1.5 1.5 0 01-1.5 1.5H8a1.5 1.5 0 01-1.5-1.5L5 6z"
+                                />
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <p class="text-xl font-semibold text-gray-800 leading-tight">
+                                {{ $orders->count() }}
+                            </p>
+
+                            <p class="text-sm text-gray-500 mt-0.5">
+                                Total Orders
+                            </p>
+
+                        </div>
+
+                    </div>
+
                 </div>
+
             </div>
 
             <div class="bg-white shadow-sm border border-gray-100 rounded-2xl overflow-hidden">
@@ -91,4 +127,4 @@
             @endif
         </div>
     </div>
-</x-app-layout>
+</x-admin-layout>

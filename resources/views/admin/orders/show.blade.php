@@ -1,10 +1,7 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Order {{ $order->order_number }}</h2>
-    </x-slot>
+<x-admin-layout header="Order Details">
 
-    <div class="py-10">
-        <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
+   <div class="pt-4 pb-10">
+        <div class="max-w-5xl mx-auto sm:px-6 lg:px-8">
 
             @if (session('success'))
                 <div class="p-4 bg-green-50 border border-green-200 text-green-700 rounded-xl text-sm">
@@ -12,20 +9,26 @@
                 </div>
             @endif
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6
+                    transition-all duration-300
+                    hover:-translate-y-1 hover:shadow-lg hover:border-gray-200">
                     <p class="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">Customer</p>
                     <p class="font-medium text-gray-800">{{ $order->user->name ?? '-' }}</p>
                     <p class="text-sm text-gray-500 mt-0.5">{{ $order->user->email ?? '-' }}</p>
                 </div>
 
-                <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6">
+                <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6
+                    transition-all duration-300
+                    hover:-translate-y-1 hover:shadow-lg hover:border-gray-200">
                     <p class="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">Shipping Address</p>
                     <p class="font-medium text-gray-800">{{ $order->shipping_address }}</p>
                     <p class="text-sm text-gray-500 mt-0.5">{{ $order->phone }}</p>
                 </div>
 
-                <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6">
+                <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-6
+                    transition-all duration-300
+                    hover:-translate-y-1 hover:shadow-lg hover:border-gray-200">
                     <p class="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">Update Status</p>
                     <form action="{{ route('admin.orders.updateStatus', $order) }}" method="POST" class="flex gap-2">
                         @csrf
@@ -42,7 +45,9 @@
                 </div>
             </div>
 
-            <div class="bg-white shadow-sm border border-gray-100 rounded-2xl overflow-hidden">
+            <div class="bg-white shadow-sm border border-gray-100 rounded-2xl overflow-hidden
+                transition-all duration-300
+                hover:shadow-lg hover:border-gray-200">
                 <div class="px-6 py-4 border-b border-gray-100">
                     <h3 class="text-sm font-semibold text-gray-800">Items</h3>
                 </div>
@@ -88,10 +93,23 @@
                 </table>
             </div>
 
-            <a href="{{ route('admin.orders.index') }}"
-               class="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-[#832729] transition-colors">
-                ← Back to Orders
-            </a>
+            <div class="mt-6">
+                <a href="{{ route('admin.orders.index') }}"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full
+                        border border-[#832729]/30
+                        bg-white text-[#832729]
+                        text-sm font-medium
+                        shadow-sm
+                        hover:bg-[#832729] hover:text-white
+                        hover:shadow-md
+                        hover:-translate-y-0.5
+                        transition-all duration-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/>
+                    </svg>
+                    Back to Orders
+                </a>
+            </div>
         </div>
     </div>
-</x-app-layout>
+</x-admin-layout>

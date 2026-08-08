@@ -103,8 +103,9 @@
                     </div>
                     <div class="w-14 h-14 rounded-xl bg-[#C9A227]/15 flex items-center justify-center flex-shrink-0">
                         <svg class="w-7 h-7 text-[#C9A227]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="9"/>
-                            <path stroke-linecap="round" d="M12 7v10M9 9.5h4.5a1.5 1.5 0 010 3H9m0 0h4.5a1.5 1.5 0 010 3H9"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l2.5-8h11l2.5 8H4z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 8L8 4h8l1.5 4"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16h16v2a1 1 0 01-1 1H5a1 1 0 01-1-1v-2z"/>
                         </svg>
                     </div>
                 </div>
@@ -125,8 +126,9 @@
                     </div>
                     <div class="w-14 h-14 rounded-xl bg-gray-200/60 flex items-center justify-center flex-shrink-0">
                         <svg class="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="9"/>
-                            <path stroke-linecap="round" d="M12 7v10M9 9.5h4.5a1.5 1.5 0 010 3H9m0 0h4.5a1.5 1.5 0 010 3H9"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l2.5-8h11l2.5 8H4z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 8L8 4h8l1.5 4"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16h16v2a1 1 0 01-1 1H5a1 1 0 01-1-1v-2z"/>
                         </svg>
                     </div>
                 </div>
@@ -219,6 +221,28 @@
     @push('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+
+            // Custom plugin: draws a vertical crosshair line when hovering over the chart
+            const crosshairPlugin = {
+                id: 'crosshair',
+                afterDraw: (chart) => {
+                    if (chart.tooltip?._active?.length) {
+                        const x = chart.tooltip._active[0].element.x;
+                        const { top, bottom } = chart.scales.y;
+                        const ctx = chart.ctx;
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.setLineDash([4, 4]);
+                        ctx.moveTo(x, top);
+                        ctx.lineTo(x, bottom);
+                        ctx.lineWidth = 1;
+                        ctx.strokeStyle = '#C9A227';
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+            };
+
             // Sales trend line chart
             new Chart(document.getElementById('salesTrendChart'), {
                 type: 'line',
@@ -232,11 +256,28 @@
                         fill: true,
                         tension: 0.35,
                         pointBackgroundColor: '#832729',
+                        pointRadius: 3,
+                        pointHoverRadius: 7,
+                        pointHoverBackgroundColor: '#832729',
+                        pointHoverBorderColor: '#fff',
+                        pointHoverBorderWidth: 2,
                     }]
                 },
+                plugins: [crosshairPlugin],
                 options: {
                     maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#2b0f14',
+                            titleColor: '#C9A227',
+                            bodyColor: '#fff',
+                            padding: 10,
+                            cornerRadius: 8,
+                            displayColors: false,
+                        }
+                    },
                     scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
                 }
             });

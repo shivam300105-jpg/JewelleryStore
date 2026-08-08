@@ -1,41 +1,132 @@
-<x-app-layout>
-    <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Products</h2>
-            <a href="{{ route('admin.products.create') }}"
-               class="inline-flex items-center gap-1.5 bg-[#832729] hover:bg-[#6b1f21] text-white px-5 py-2.5 rounded-full text-sm font-medium shadow-sm hover:shadow-md transition-all">
-                + Add New Product
-            </a>
-        </div>
-    </x-slot>
+<x-admin-layout header="Products">
 
-    <div class="py-10">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+    <div class="pt-4 pb-10">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
-            @if (session('success'))
-                <div class="p-4 bg-green-50 border border-green-200 text-green-700 rounded-xl text-sm">
-                    {{ session('success') }}
+            @if (session('success') || session('error') || session('warning') || $errors->any())
+                <div class="mb-6 space-y-3">
+                    @if (session('success'))
+                        <div class="p-4 bg-green-50 border border-green-200 text-green-700 rounded-xl text-sm">
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    @if (session('error'))
+                        <div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm">
+                            {{ session('error') }}
+                        </div>
+                    @endif
+
+                    @if (session('warning'))
+                        <div class="p-4 bg-yellow-50 border border-yellow-200 text-yellow-700 rounded-xl text-sm">
+                            {{ session('warning') }}
+                        </div>
+                    @endif
+
+                    @if ($errors->any())
+                        <div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm">
+                            <ul class="list-disc list-inside space-y-1">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                 </div>
             @endif
 
-            <div>
-                <h3 class="text-lg font-semibold text-gray-800">All Products</h3>
-                <p class="text-sm text-gray-400">{{ $products->count() }} total products</p>
+            {{-- PRODUCT SUMMARY / ACTION BAR --}}
+            <div class="mb-6 bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-5
+                        transition-all duration-300 ease-in-out
+                        hover:-translate-y-1 hover:shadow-lg hover:border-gray-200">
+
+                <div class="flex items-center justify-between">
+
+                    {{-- LEFT: PRODUCT COUNT --}}
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-11 h-11 rounded-xl bg-[#832729]/10 flex items-center justify-center text-[#832729]">
+                            <svg
+                                class="w-5 h-5"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M20 7.5L12 3 4 7.5m16 0v9L12 21l-8-4.5v-9m16 0L12 12 4 7.5M12 12v9"
+                                />
+                            </svg>
+                        </div>
+
+                        <div>
+                            <p class="text-xl font-semibold text-gray-800 leading-tight">
+                                {{ $products->count() }}
+                            </p>
+
+                            <p class="text-sm text-gray-500 mt-0.5">
+                                Total Products
+                            </p>
+                        </div>
+
+                    </div>
+
+                    {{-- RIGHT: ADD PRODUCT --}}
+                    <a
+                        href="{{ route('admin.products.create') }}"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full
+                            bg-[#832729] hover:bg-[#6b1f21]
+                            text-white text-sm font-medium
+                            shadow-sm hover:shadow-md transition-all duration-200"
+                    >
+                        <span class="text-lg leading-none">+</span>
+                        Add Product
+                    </a>
+
+                </div>
+
             </div>
 
             <div class="bg-white shadow-sm border border-gray-100 rounded-2xl overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-gray-100">
+                <div class="w-full overflow-x-auto">
+                    <table class="w-full table-fixed divide-y divide-gray-100">
                         <thead class="bg-gray-50/70">
                             <tr>
-                                <th class="px-4 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Image</th>
-                                <th class="px-4 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-[180px]">Name</th>
-                                <th class="px-4 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-[140px]">Category</th>
-                                <th class="px-4 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-[110px]">Metal/Purity</th>
-                                <th class="px-4 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-[110px]">Price</th>
-                                <th class="px-4 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
-                                <th class="px-4 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-[140px]">Status</th>
-                                <th class="px-4 py-3.5 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+
+                                <th class="w-[8%] px-3 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Image
+                                </th>
+
+                                <th class="w-[22%] px-3 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Name
+                                </th>
+
+<th class="w-[12%] px-3 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+    Category
+</th>
+
+                                <th class="w-[13%] px-3 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Metal/Purity
+                                </th>
+
+                                <th class="w-[13%] px-3 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Price
+                                </th>
+
+                                <th class="w-[7%] px-3 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Stock
+                                </th>
+
+                                <th class="w-[13%] px-3 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Status
+                                </th>
+
+<th class="w-[14%] px-3 py-3.5 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+    Actions
+</th>
+
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
@@ -58,34 +149,48 @@
                                         @endif
                                     </td>
                                     <td class="px-4 py-4 align-middle whitespace-nowrap text-sm text-gray-500">{{ $product->stock }}</td>
-                                    <td class="px-4 py-4 align-middle whitespace-nowrap">
-                                        @if ($product->is_active)
-                                            <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-green-50 text-green-700 ring-1 ring-green-200">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-current"></span>Active
-                                            </span>
-                                        @else
-                                            <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-500">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-current"></span>Inactive
-                                            </span>
-                                        @endif
-                                        @if ($product->is_featured)
-                                            <span class="px-2.5 py-1 text-xs rounded-full bg-yellow-50 text-yellow-700 ring-1 ring-yellow-200 ml-1 mt-1 inline-block">Featured</span>
-                                        @endif
+                                    <td class="px-4 py-4 align-middle whitespace-normal">
+                                        <div class="flex flex-wrap items-center gap-1.5 py-0.5">
+                                            @if ($product->is_active)
+                                                <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-green-50 text-green-700 ring-1 ring-green-200">
+                                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>Active
+                                                </span>
+                                            @else
+                                                <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-500">
+                                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>Inactive
+                                                </span>
+                                            @endif
+                                            @if ($product->is_featured)
+                                                <span class="px-3 py-1 text-xs font-medium rounded-full bg-yellow-50 text-yellow-700 ring-1 ring-yellow-200">Featured</span>
+                                            @endif
+                                        </div>
                                     </td>
-                                    <td class="px-4 py-4 align-middle whitespace-nowrap text-right text-sm font-medium">
-                                        <a href="{{ route('admin.products.edit', $product) }}"
-                                           class="inline-flex items-center px-3.5 py-1.5 rounded-full border border-gray-200 text-gray-600 hover:border-[#832729]/40 hover:text-[#832729] hover:bg-[#832729]/5 transition-colors text-xs font-medium mr-2">
-                                            Edit
-                                        </a>
-                                        <form action="{{ route('admin.products.destroy', $product) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this product?');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                    class="inline-flex items-center px-3.5 py-1.5 rounded-full border border-red-200 text-red-600 hover:bg-red-50 transition-colors text-xs font-medium">
-                                                Delete
-                                            </button>
-                                        </form>
-                                    </td>
+<td class="px-2 py-4 align-middle whitespace-normal text-right text-sm font-medium">
+    <div class="flex flex-wrap items-center justify-end gap-1.5">
+        <a href="{{ route('admin.products.edit', $product) }}"
+        class="inline-flex items-center px-2.5 py-1 rounded-full border border-gray-200
+                text-gray-600 hover:border-[#832729]/40 hover:text-[#832729]
+                hover:bg-[#832729]/5 transition-colors text-xs font-medium">
+            Edit
+        </a>
+        <form action="{{ route('admin.products.destroy', $product) }}"
+            method="POST"
+            onsubmit="return confirm('Are you sure you want to delete this product?');">
+
+            @csrf
+            @method('DELETE')
+
+            <button type="submit"
+                    class="inline-flex items-center px-2.5 py-1 rounded-full
+                        border border-red-200 text-red-600
+                        hover:bg-red-50 transition-colors
+                        text-xs font-medium">
+                Delete
+            </button>
+
+        </form>
+    </div>
+</td>
                                 </tr>
                             @empty
                                 <tr>
@@ -106,4 +211,4 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-admin-layout>

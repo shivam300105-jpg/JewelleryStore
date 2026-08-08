@@ -1,11 +1,10 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Add New Product</h2>
-    </x-slot>
+<x-admin-layout header="Add New Product">
 
-    <div class="py-10">
+    <div class="pt-4 pb-10">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-8">
+            <div class="bg-white shadow-sm border border-gray-100 rounded-2xl p-8
+                transition-all duration-300
+                hover:shadow-lg hover:border-gray-200">
 
                 @if ($errors->any())
                     <div class="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl">
@@ -395,4 +394,4 @@
         });
     })();
 </script>
-</x-app-layout>
+</x-admin-layout>

@@ -10,17 +10,17 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 </head>
 <body class="bg-gray-50 font-sans antialiased">
-    <div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+    <div x-data="{ sidebarOpen: false }" class="min-h-screen">
 
         {{-- MOBILE OVERLAY --}}
         <div x-show="sidebarOpen" @click="sidebarOpen = false" x-transition.opacity
              class="fixed inset-0 bg-black/40 z-30 lg:hidden" style="display:none;"></div>
 
-        {{-- SIDEBAR --}}
+        {{-- SIDEBAR — always fixed, stays put regardless of page scroll --}}
         <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-               class="fixed inset-y-0 left-0 z-40 w-64 bg-[#2b0f14] text-white flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:z-auto">
+               class="fixed inset-y-0 left-0 z-40 w-64 bg-[#2b0f14] text-white flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 lg:z-auto">
 
-            <div class="h-20 flex items-center gap-3 px-6 border-b border-white/10">
+            <div class="h-20 flex items-center gap-3 px-6 border-b border-white/10 flex-shrink-0">
                 <img src="{{ asset('images/A.S_Jewellers_Logo-removebg-preview.png') }}" alt="A.S Jewellers" class="h-10 w-auto">
                 <span class="font-semibold text-sm tracking-wide">Admin Panel</span>
             </div>
@@ -67,7 +67,7 @@
                 </a>
             </nav>
 
-            <div class="p-4 border-t border-white/10">
+            <div class="p-4 border-t border-white/10 flex-shrink-0">
                 <a href="{{ route('shop.home') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-white/10 hover:text-white transition">
                     <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
@@ -77,11 +77,11 @@
             </div>
         </aside>
 
-        {{-- MAIN CONTENT --}}
-        <div class="flex-1 flex flex-col min-w-0">
+        {{-- CONTENT AREA — pushed right on large screens to make room for the fixed sidebar --}}
+        <div class="flex flex-col min-h-screen lg:pl-64">
 
-            {{-- TOP BAR --}}
-            <header class="h-20 bg-white border-b border-gray-100 flex items-center justify-between px-6 flex-shrink-0">
+            {{-- TOP BAR — sticky so it stays visible while scrolling too --}}
+            <header class="h-20 bg-white border-b border-gray-100 flex items-center justify-between px-6 flex-shrink-0 sticky top-0 z-20">
                 <button @click="sidebarOpen = true" class="lg:hidden text-gray-600">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
@@ -112,7 +112,7 @@
             </header>
 
             {{-- PAGE CONTENT --}}
-            <main class="flex-1 overflow-y-auto p-6">
+            <main class="flex-1 p-6">
                 {{ $slot }}
             </main>
         </div>
