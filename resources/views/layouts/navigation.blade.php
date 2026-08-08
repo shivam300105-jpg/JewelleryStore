@@ -5,13 +5,11 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <a href="{{ route('admin.dashboard') }}">
-                            <img
-                                src="{{ asset('images/A.S_Jewellers_Logo-removebg-preview.png') }}"
-                                alt="A.S Jewellers"
-                                class="h-12 w-auto">
-                        </a>
+                    <a href="{{ Auth::user()->isAdmin() ? route('admin.dashboard') : route('dashboard') }}">
+                        <img
+                            src="{{ asset('images/A.S_Jewellers_Logo-removebg-preview.png') }}"
+                            alt="A.S Jewellers"
+                            class="h-12 w-auto">
                     </a>
                 </div>
 
