@@ -9,27 +9,60 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // enum ko string me convert karo taaki naye status values (pending_review, quoted, ordered, rejected) chal sakein
-        DB::statement("ALTER TABLE custom_design_requests MODIFY status VARCHAR(30) NOT NULL DEFAULT 'pending_review'");
+        // Remove the old PostgreSQL CHECK constraint
+        DB::statement("
+            ALTER TABLE custom_design_requests
+            DROP CONSTRAINT IF EXISTS custom_design_requests_status_check
+        ");
 
-        // Purane kisi bhi galat/legacy status ko normalize kar do
-        DB::table('custom_design_requests')->where('status', 'pending')->orWhere('status', 'draft')->orWhere('status', 'approved')->update(['status' => 'pending_review']);
+        // Convert status column to VARCHAR
+        DB::statement("
+            ALTER TABLE custom_design_requests
+            ALTER COLUMN status TYPE VARCHAR(30),
+            ALTER COLUMN status SET NOT NULL,
+            ALTER COLUMN status SET DEFAULT 'pending_review'
+        ");
+
+        // Normalize legacy status values
+        DB::table('custom_design_requests')
+            ->whereIn('status', ['pending', 'draft', 'approved'])
+            ->update(['status' => 'pending_review']);
 
         Schema::table('custom_design_requests', function (Blueprint $table) {
-            // Admin quote-time pricing fields (Product ke pricing structure jaisa)
-            $table->decimal('admin_metal_weight', 8, 3)->nullable()->after('gross_weight');
-            $table->decimal('admin_metal_rate_per_gram', 10, 2)->nullable()->after('admin_metal_weight');
-            $table->decimal('admin_discount_amount', 10, 2)->nullable()->after('grand_total');
-            $table->timestamp('quoted_at')->nullable()->after('admin_discount_amount');
+            $table->decimal('admin_metal_weight', 8, 3)
+                ->nullable()
+                ->after('gross_weight');
+
+            $table->decimal('admin_metal_rate_per_gram', 10, 2)
+                ->nullable()
+                ->after('admin_metal_weight');
+
+            $table->decimal('admin_discount_amount', 10, 2)
+                ->nullable()
+                ->after('grand_total');
+
+            $table->timestamp('quoted_at')
+                ->nullable()
+                ->after('admin_discount_amount');
         });
     }
 
     public function down(): void
     {
         Schema::table('custom_design_requests', function (Blueprint $table) {
-            $table->dropColumn(['admin_metal_weight', 'admin_metal_rate_per_gram', 'admin_discount_amount', 'quoted_at']);
+            $table->dropColumn([
+                'admin_metal_weight',
+                'admin_metal_rate_per_gram',
+                'admin_discount_amount',
+                'quoted_at'
+            ]);
         });
 
-        DB::statement("ALTER TABLE custom_design_requests MODIFY status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending'");
+        DB::statement("
+            ALTER TABLE custom_design_requests
+            ALTER COLUMN status TYPE VARCHAR(20),
+            ALTER COLUMN status SET NOT NULL,
+            ALTER COLUMN status SET DEFAULT 'pending'
+        ");
     }
 };
