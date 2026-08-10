@@ -97,5 +97,67 @@ class Product extends Model
             || (float) $this->making_charges > 0;
     }
 
+    public function customDesignRequests()
+    {
+        return $this->hasMany(CustomDesignRequest::class);
+    }
 
+    public function calculateCustomPrice(array $options): array
+    {
+        $makingChargePercentage = config('custom_design.making_charge_percentage', 10);
+
+        // Diamond value — diamond_carat is the TOTAL carat weight (not per-stone), so no multiplication by count
+        $diamondValue = 0;
+        $diamondWeightGrams = 0;
+        if (!empty($options['wants_diamond'])) {
+            $diamondRate = \App\Models\PricingSetting::getRate('diamond_rate_per_carat', 0);
+            $diamondValue = ($options['diamond_carat'] ?? 0) * $diamondRate;
+            $diamondWeightGrams = ($options['diamond_carat'] ?? 0) * 0.2; // 1 carat = 0.2 grams
+        }
+
+        // Stone value — stone type ke hisab se apna rate
+        $stoneValue = 0;
+        $stoneWeightGrams = 0;
+        if (!empty($options['wants_stone'])) {
+            $stoneType = strtolower($options['stone_type'] ?? 'other');
+            $stoneRateKey = 'stone_rate_' . $stoneType;
+            $stoneRate = \App\Models\PricingSetting::getRate($stoneRateKey, \App\Models\PricingSetting::getRate('stone_rate_other', 0));
+            $stoneValue = ($options['stone_carat'] ?? 0) * $stoneRate;
+            $stoneWeightGrams = ($options['stone_carat'] ?? 0) * 0.2;
+        }
+
+        // Metal value — gross weight me se diamond/stone ka weight minus karke net metal weight nikalte hain
+        $metalType = $options['metal_type'] ?? 'gold';
+        $metalRateKey = 'metal_rate_' . strtolower($metalType);
+        $baseMetalRate = \App\Models\PricingSetting::getRate($metalRateKey, $this->metal_rate_per_gram ?? 0);
+
+        // Purity ke hisaab se rate adjust karo (base rate 24K/999 fine ke liye hota hai)
+        $purityFactors = [
+            '24K' => 1.0,
+            '22K' => 22 / 24,
+            '18K' => 18 / 24,
+            '14K' => 14 / 24,
+        ];
+        $purity = strtoupper($options['purity'] ?? '24K');
+        $purityFactor = $purityFactors[$purity] ?? 1.0;
+        $metalRate = $baseMetalRate * $purityFactor;
+
+        $netMetalWeight = max(0, ($options['weight_grams'] ?? 0) - $diamondWeightGrams - $stoneWeightGrams);
+        $metalValue = $netMetalWeight * $metalRate;
+
+        $makingCharges = $metalValue * ($makingChargePercentage / 100);
+
+        $subtotal = $metalValue + $diamondValue + $stoneValue + $makingCharges;
+        $gstAmount = $subtotal * (($this->gst_percentage ?? 3) / 100);
+        $grandTotal = $subtotal + $gstAmount;
+
+        return [
+            'metal_value'    => round($metalValue, 2),
+            'diamond_value'  => round($diamondValue, 2),
+            'stone_value'    => round($stoneValue, 2),
+            'making_charges' => round($makingCharges, 2),
+            'gst_amount'     => round($gstAmount, 2),
+            'grand_total'    => round($grandTotal, 2),
+        ];
+    }
 }

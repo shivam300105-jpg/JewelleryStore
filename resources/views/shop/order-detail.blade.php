@@ -7,9 +7,21 @@
 
         <div class="text-left bg-white border border-gray-100 rounded-xl p-5 space-y-3 mb-8">
             @foreach ($order->items as $item)
-                <div class="flex justify-between text-sm">
-                    <span>{{ $item->product->name ?? 'Product' }} x {{ $item->quantity }}</span>
-                    <span>₹{{ number_format($item->price * $item->quantity, 2) }}</span>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <span>{{ $item->product->name ?? 'Product' }} x {{ $item->quantity }}</span>
+                        @if ($item->custom_design_request_id && $item->customDesignRequest)
+                            <div class="mt-1">
+                                <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-yellow-50 text-yellow-700 ring-1 ring-yellow-200">Custom Design</span>
+                                <p class="text-xs text-gray-400 mt-1">
+                                    {{ $item->customDesignRequest->weight_grams }}g {{ ucfirst($item->customDesignRequest->metal_type) }}
+                                    @if ($item->customDesignRequest->wants_diamond) &middot; {{ $item->customDesignRequest->diamond_count }}×{{ $item->customDesignRequest->diamond_carat }}ct Diamond @endif
+                                    @if ($item->customDesignRequest->wants_stone) &middot; {{ $item->customDesignRequest->stone_carat }}ct {{ ucfirst($item->customDesignRequest->stone_type) }} @endif
+                                </p>
+                            </div>
+                        @endif
+                    </div>
+                    <span class="whitespace-nowrap">₹{{ number_format($item->price * $item->quantity, 2) }}</span>
                 </div>
             @endforeach
         </div>

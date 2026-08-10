@@ -11,14 +11,29 @@
                 @foreach ($cartItems as $item)
                     <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 bg-white border border-gray-100 shadow-sm rounded-xl p-4">
                         <div class="w-20 h-20 rounded-lg overflow-hidden bg-gray-50 flex-shrink-0">
-                            @if ($item->product->primaryImage)
+                            @if ($item->custom_design_request_id && $item->customDesignRequest && $item->customDesignRequest->images->count())
+                                <img src="{{ asset('storage/' . $item->customDesignRequest->images->first()->image_path) }}" class="w-full h-full object-cover">
+                            @elseif ($item->product->primaryImage)
                                 <img src="{{ image_url($item->product->primaryImage->image_path) }}" class="w-full h-full object-cover">
                             @endif
                         </div>
 
                         <div class="flex-1 min-w-[140px]">
-                            <h3 class="text-gray-800 font-medium">{{ $item->product->name }}</h3>
-                            <p class="text-sm text-gray-500">₹{{ number_format($item->product->price, 2) }}</p>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-gray-800 font-medium">{{ ($item->custom_design_request_id && $item->customDesignRequest) ? ($item->customDesignRequest->title ?? $item->product->name) : $item->product->name }}</h3>
+                                @if ($item->custom_design_request_id)
+                                    <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-yellow-50 text-yellow-700 ring-1 ring-yellow-200">Custom Design</span>
+                                @endif
+                            </div>
+                            <p class="text-sm text-gray-500">₹{{ number_format($item->display_price, 2) }}</p>
+                            @if ($item->custom_design_request_id && $item->customDesignRequest)
+                                <p class="text-xs text-gray-400 mt-0.5">
+                                    {{ $item->customDesignRequest->weight_grams }}g {{ ucfirst($item->customDesignRequest->metal_type) }} {{ $item->customDesignRequest->purity }}
+                                    @if ($item->customDesignRequest->size) &middot; Size {{ $item->customDesignRequest->size }} @endif
+                                    @if ($item->customDesignRequest->wants_diamond) &middot; {{ $item->customDesignRequest->diamond_count }}×{{ $item->customDesignRequest->diamond_carat }}ct {{ ucfirst($item->customDesignRequest->diamond_shape) }} Diamond @endif
+                                    @if ($item->customDesignRequest->wants_stone) &middot; {{ $item->customDesignRequest->stone_carat }}ct {{ ucfirst($item->customDesignRequest->stone_type) }} @endif
+                                </p>
+                            @endif
                         </div>
 
                         <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-start">
@@ -33,7 +48,7 @@
                                 </button>
                             </form>
 
-                            <p class="text-brand font-semibold whitespace-nowrap">₹{{ number_format($item->product->price * $item->quantity, 2) }}</p>
+                            <p class="text-brand font-semibold whitespace-nowrap">₹{{ number_format($item->display_price * $item->quantity, 2) }}</p>
 
                             <form action="{{ route('shop.cart.remove', $item) }}" method="POST">
                                 @csrf

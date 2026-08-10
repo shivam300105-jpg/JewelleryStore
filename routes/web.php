@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Shop\HomeController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\CustomDesignRequestController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -29,7 +30,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('orders', [\App\Http\Controllers\Admin\OrderController::class, 'index'])->name('orders.index');
     Route::get('orders/{order}', [\App\Http\Controllers\Admin\OrderController::class, 'show'])->name('orders.show');
     Route::patch('orders/{order}/status', [\App\Http\Controllers\Admin\OrderController::class, 'updateStatus'])->name('orders.updateStatus');
-});
+    Route::get('custom-design-requests', [\App\Http\Controllers\Admin\CustomDesignRequestController::class, 'index'])->name('custom-design-requests.index');
+    Route::get('custom-design-requests/{customDesignRequest}', [\App\Http\Controllers\Admin\CustomDesignRequestController::class, 'show'])->name('custom-design-requests.show');
+    Route::post('custom-design-requests/{customDesignRequest}/pricing', [\App\Http\Controllers\Admin\CustomDesignRequestController::class, 'updatePricing'])->name('custom-design-requests.pricing');
+    Route::post('custom-design-requests/{customDesignRequest}/send-quote', [\App\Http\Controllers\Admin\CustomDesignRequestController::class, 'sendQuote'])->name('custom-design-requests.send-quote');
+    });
 
 // Customer-facing (public) routes
 Route::get('/shop', [HomeController::class, 'index'])->name('shop.home');
@@ -48,7 +53,25 @@ Route::middleware('auth')->group(function () {
     Route::get('/shop/orders/{order}', [\App\Http\Controllers\Shop\OrderController::class, 'show'])->name('shop.orders.show');
     Route::get('/shop/wishlist', [\App\Http\Controllers\Shop\WishlistController::class, 'index'])->name('shop.wishlist');
     Route::post('/shop/wishlist/{product}/toggle', [\App\Http\Controllers\Shop\WishlistController::class, 'toggle'])->name('shop.wishlist.toggle');
+    Route::post('/shop/wishlist/custom/{customDesignRequest}/toggle', [\App\Http\Controllers\Shop\WishlistController::class, 'toggleCustom'])->name('shop.wishlist.toggle-custom');
 });
+
+Route::middleware('auth')->group(function () {
+    Route::post('/products/{product}/custom-design/calculate', [CustomDesignRequestController::class, 'calculatePrice'])
+        ->name('custom-design.calculate');
+
+    Route::post('/products/{product}/custom-design', [CustomDesignRequestController::class, 'store'])
+        ->name('custom-design.store');
+
+    Route::get('/my-custom-designs', [CustomDesignRequestController::class, 'index'])
+        ->name('custom-design-requests.index');
+
+    Route::get('/my-custom-designs/{customDesignRequest}', [CustomDesignRequestController::class, 'show'])
+        ->name('custom-design-requests.show');
+
+    Route::get('/products/{product}/custom-design', [CustomDesignRequestController::class, 'create'])
+        ->name('custom-design.create');
+        });
 Route::get('/debug-categories', function () {
     return \App\Models\Category::pluck('image', 'name');
 });

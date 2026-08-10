@@ -65,7 +65,10 @@
                             <tr class="hover:bg-gray-50/60 transition-colors">
                                 <td class="px-6 py-4">
                                     <div class="flex items-center gap-3">
-                                        @if ($item->product?->primaryImage)
+                                        @if ($item->custom_design_request_id && $item->customDesignRequest && $item->customDesignRequest->images->count())
+                                            <img src="{{ asset('storage/' . $item->customDesignRequest->images->first()->image_path) }}"
+                                                 class="h-11 w-11 object-cover rounded-xl border border-gray-100">
+                                        @elseif ($item->product?->primaryImage)
                                             <img src="{{ image_url($item->product->primaryImage->image_path) }}"
                                                  class="h-11 w-11 object-cover rounded-xl border border-gray-100">
                                         @else
@@ -75,7 +78,25 @@
                                                 </svg>
                                             </div>
                                         @endif
-                                        <span class="text-sm font-medium text-gray-800">{{ $item->product->name ?? 'Deleted Product' }}</span>
+                                        <div>
+                                            <div class="flex items-center gap-2 flex-wrap">
+                                                <span class="text-sm font-medium text-gray-800">
+                                                    {{ ($item->custom_design_request_id && $item->customDesignRequest) ? ($item->customDesignRequest->title ?? $item->product->name) : ($item->product->name ?? 'Deleted Product') }}
+                                                </span>
+                                                @if ($item->custom_design_request_id)
+                                                    <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-yellow-50 text-yellow-700 ring-1 ring-yellow-200">Custom</span>
+                                                @endif
+                                            </div>
+                                            @if ($item->custom_design_request_id && $item->customDesignRequest)
+                                                <p class="text-xs text-gray-400 mt-0.5">
+                                                    {{ $item->customDesignRequest->weight_grams }}g {{ ucfirst($item->customDesignRequest->metal_type) }} {{ $item->customDesignRequest->purity }}
+                                                    @if ($item->customDesignRequest->wants_diamond) &middot; {{ $item->customDesignRequest->diamond_count }}×{{ $item->customDesignRequest->diamond_carat }}ct {{ ucfirst($item->customDesignRequest->diamond_shape) }} @endif
+                                                </p>
+                                                <a href="{{ route('admin.custom-design-requests.show', $item->customDesignRequest) }}" class="text-[11px] text-[#832729] hover:underline mt-0.5 inline-block">
+                                                    View Full Design Details →
+                                                </a>
+                                            @endif
+                                        </div>
                                     </div>
                                 </td>
                                 <td class="px-6 py-4 text-sm text-gray-500">₹{{ number_format($item->price, 2) }}</td>

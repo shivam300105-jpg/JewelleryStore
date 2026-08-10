@@ -65,6 +65,15 @@
                     </svg>
                     Orders
                 </a>
+
+                <a href="{{ route('admin.custom-design-requests.index') }}"
+                   class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition
+                          {{ request()->routeIs('admin.custom-design-requests.*') ? 'bg-[#832729] text-white font-medium' : 'text-gray-300 hover:bg-white/10 hover:text-white' }}">
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                    Custom Designs
+                </a>
             </nav>
 
             <div class="p-4 border-t border-white/10 flex-shrink-0">

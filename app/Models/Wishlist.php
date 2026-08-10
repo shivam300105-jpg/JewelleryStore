@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Wishlist extends Model
 {
-    protected $fillable = ['user_id', 'product_id'];
+    protected $fillable = ['user_id', 'product_id', 'custom_design_request_id'];
 
     public function user()
     {
@@ -16,5 +16,10 @@ class Wishlist extends Model
     public function product()
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function customDesignRequest()
+    {
+        return $this->belongsTo(CustomDesignRequest::class);
     }
 }

@@ -255,7 +255,7 @@
                                     <svg class="w-4 h-4 text-gray-400 transition-transform" :class="open === 'description' ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                                 </button>
                                 <div x-show="open === 'description'" x-collapse class="px-4 pb-4">
-                                    <p class="text-gray-600 text-sm leading-relaxed">{{ $product->description }}</p>
+                                    <p class="text-gray-600 text-sm leading-relaxed whitespace-pre-line">{{ $product->description }}</p>
                                 </div>
                             </div>
                         @endif
@@ -334,6 +334,13 @@
                         <input type="number" name="quantity" value="1" min="1" class="w-20 border border-gray-300 rounded px-3 py-2">
                         <button type="submit" class="btn-gold px-8 py-3 rounded-full font-medium">Add to Cart</button>
                     </form>
+
+                    <a href="{{ route('custom-design.create', $product) }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-brand text-brand font-medium hover:bg-brand hover:text-white transition mt-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        Customize This Design
+                    </a>
                 @else
                     <a href="{{ route('login') }}" class="btn-gold px-8 py-3 rounded-full inline-block font-medium">Login to Purchase</a>
                 @endauth
@@ -420,6 +427,9 @@
             height: 18px;
         }
 
+        [x-cloak] { 
+            display: none !important; 
+        }
     </style>
     @if ($product->images->count() > 1)
     <script>
@@ -449,6 +459,48 @@
             });
         })();
     </script>
-    @endif
+    @endif<script>
+    function customDesignModal() {
+        return {
+            open: false,
+            notes: '',
+            weight: '',
+            price: null,
+            loading: false,
+            submitting: false,
+            imagePreview: null,
+
+            previewImage(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    this.imagePreview = URL.createObjectURL(file);
+                }
+            },
+
+            async calculatePrice() {
+                if (!this.weight || this.weight <= 0) {
+                    this.price = null;
+                    return;
+                }
+                this.loading = true;
+                try {
+                    const response = await fetch("{{ route('custom-design.calculate', $product) }}", {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        },
+                        body: JSON.stringify({ weight_grams: this.weight }),
+                    });
+                    this.price = await response.json();
+                } catch (e) {
+                    this.price = null;
+                } finally {
+                    this.loading = false;
+                }
+            }
+        }
+    }
+</script>
 
 </x-layouts.shop>

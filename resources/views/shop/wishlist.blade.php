@@ -14,10 +14,24 @@
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
             @forelse ($wishlistItems as $item)
-                @php $product = $item->product; @endphp
+                @php
+                    $product = $item->product;
+                    $customRequest = $item->customDesignRequest;
+                    $isCustom = (bool) $customRequest;
+                    $displayImage = $isCustom
+                        ? ($customRequest->reference_image ? asset('storage/' . $customRequest->reference_image) : ($product->primaryImage ? image_url($product->primaryImage->image_path) : null))
+                        : ($product->primaryImage ? image_url($product->primaryImage->image_path) : null);
+                    $displayPrice = $isCustom ? $customRequest->grand_total : ($product->discount_price ?? $product->price);
+                    $toggleRoute = $isCustom
+                        ? route('shop.wishlist.toggle-custom', $customRequest)
+                        : route('shop.wishlist.toggle', $product);
+                    $linkRoute = $isCustom
+                        ? route('custom-design-requests.show', $customRequest)
+                        : route('shop.product.show', $product);
+                @endphp
                 <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition block border border-gray-100 relative">
 
-                    <form action="{{ route('shop.wishlist.toggle', $product) }}" method="POST" class="absolute top-3 right-3 z-10">
+                    <form action="{{ $toggleRoute }}" method="POST" class="absolute top-3 right-3 z-10">
                         @csrf
                         <button type="submit" class="w-8 h-8 rounded-full bg-white/90 shadow flex items-center justify-center text-brand hover:scale-110 transition">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -26,10 +40,14 @@
                         </button>
                     </form>
 
-                    <a href="{{ route('shop.product.show', $product) }}">
+                    @if ($isCustom)
+                        <span class="absolute top-3 left-3 z-10 text-[10px] font-semibold px-2 py-1 rounded-full bg-brand/90 text-white uppercase tracking-wide">Custom</span>
+                    @endif
+
+                    <a href="{{ $linkRoute }}">
                         <div class="aspect-square bg-gray-50 overflow-hidden">
-                            @if ($product->primaryImage)
-                                <img src="{{ image_url($product->primaryImage->image_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            @if ($displayImage)
+                                <img src="{{ $displayImage }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             @else
                                 <div class="w-full h-full flex items-center justify-center text-gray-300 text-sm">No Image</div>
                             @endif
@@ -37,7 +55,7 @@
                         <div class="p-4">
                             <h3 class="text-sm font-medium text-gray-800 truncate">{{ $product->name }}</h3>
                             <p class="text-xs text-gray-500 mb-2">{{ $product->metal_type }} &middot; {{ $product->purity }}</p>
-                            <p class="text-brand font-semibold">₹{{ number_format($product->discount_price ?? $product->price, 2) }}</p>
+                            <p class="text-brand font-semibold">₹{{ number_format($displayPrice, 2) }}</p>
                         </div>
                     </a>
                 </div>
