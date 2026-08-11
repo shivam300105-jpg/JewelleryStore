@@ -72,7 +72,7 @@ class CustomDesignRequestController extends Controller
         }
 
         return redirect()->route('custom-design-requests.show', $customRequest)
-            ->with('success', 'Your custom design request has been submitted! Our team will review it and send you a personalized quote soon.');
+            ->with('success', "Request submitted! We'll email your quote soon.");
     }
 
     public function show(CustomDesignRequest $customDesignRequest)

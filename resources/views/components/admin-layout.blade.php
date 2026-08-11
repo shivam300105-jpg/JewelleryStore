@@ -22,7 +22,10 @@
 
             <div class="h-20 flex items-center gap-3 px-6 border-b border-white/10 flex-shrink-0">
                 <img src="{{ asset('images/A.S_Jewellers_Logo-removebg-preview.png') }}" alt="A.S Jewellers" class="h-10 w-auto">
-                <span class="font-semibold text-sm tracking-wide">Admin Panel</span>
+                <div class="leading-tight">
+                    <p class="font-royal text-base font-semibold text-white tracking-wide">A.S Jewellers</p>
+                    <p class="text-[11px] text-[#C9A227] tracking-[0.15em] uppercase">Admin Console</p>
+                </div>
             </div>
 
             <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">

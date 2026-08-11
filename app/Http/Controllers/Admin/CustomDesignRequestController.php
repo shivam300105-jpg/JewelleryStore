@@ -32,8 +32,25 @@ class CustomDesignRequestController extends Controller
     public function updatePricing(Request $request, CustomDesignRequest $customDesignRequest)
     {
         $validated = $request->validate([
+            'metal_colour'               => 'nullable|string|max:100',
+            'size'                       => 'nullable|string|max:100',
+            'earring_height'             => 'nullable|numeric|min:0',
+            'earring_width'              => 'nullable|numeric|min:0',
+
+            'diamond_clarity'            => 'nullable|string|max:50',
+            'diamond_colour'             => 'nullable|string|max:50',
+            'diamond_count'              => 'nullable|integer|min:0',
+            'diamond_setting'            => 'nullable|string|max:100',
+            'diamond_shape'              => 'nullable|string|max:100',
+            'diamond_carat'              => 'nullable|numeric|min:0',
+
+            'stones'                     => 'nullable|array',
+            'stones.*.type'              => 'nullable|string|max:100',
+            'stones.*.count'             => 'nullable|string|max:100',
+
             'admin_metal_weight'        => 'required|numeric|min:0',
             'admin_metal_rate_per_gram' => 'required|numeric|min:0',
+            'stone_weight_carat'         => 'nullable|numeric|min:0',
             'diamond_value'             => 'nullable|numeric|min:0',
             'stone_value'               => 'nullable|numeric|min:0',
             'making_charges'            => 'required|numeric|min:0',
@@ -55,6 +72,20 @@ class CustomDesignRequestController extends Controller
         $grandTotal = $subtotalAfterDiscount + $gstAmount;
 
         $customDesignRequest->update([
+            'metal_colour'              => $validated['metal_colour'] ?? null,
+            'size'                      => $validated['size'] ?? null,
+            'earring_height'            => $validated['earring_height'] ?? null,
+            'earring_width'             => $validated['earring_width'] ?? null,
+
+            'diamond_clarity'           => $validated['diamond_clarity'] ?? null,
+            'diamond_colour'            => $validated['diamond_colour'] ?? null,
+            'diamond_count'             => $validated['diamond_count'] ?? null,
+            'diamond_setting'           => $validated['diamond_setting'] ?? null,
+            'diamond_shape'             => $validated['diamond_shape'] ?? null,
+            'diamond_carat'             => $validated['diamond_carat'] ?? null,
+
+            'stone_weight_carat'        => $validated['stone_weight_carat'] ?? null,
+
             'admin_metal_weight'        => $validated['admin_metal_weight'],
             'admin_metal_rate_per_gram' => $validated['admin_metal_rate_per_gram'],
             'metal_value'               => round($metalValue, 2),
@@ -67,7 +98,28 @@ class CustomDesignRequestController extends Controller
             'admin_remarks'             => $validated['admin_remarks'] ?? null,
         ]);
 
+        $customDesignRequest->stones()->delete();
+        foreach ($request->input('stones', []) as $index => $stone) {
+            if (!empty($stone['type'])) {
+                $customDesignRequest->stones()->create([
+                    'stone_type' => $stone['type'],
+                    'stone_count' => $stone['count'] ?? null,
+                    'order' => $index,
+                ]);
+            }
+        }
+
         return back()->with('success', 'Pricing saved. Review the total and click "Send Quote to Customer" when ready.');
+    }
+
+    public function destroy(CustomDesignRequest $customDesignRequest)
+    {
+        foreach ($customDesignRequest->images as $image) {
+            \Storage::disk('public')->delete($image->image_path);
+        }
+        $customDesignRequest->delete();
+
+        return redirect()->route('admin.custom-design-requests.index')->with('success', 'Custom design request deleted.');
     }
 
     public function sendQuote(CustomDesignRequest $customDesignRequest)

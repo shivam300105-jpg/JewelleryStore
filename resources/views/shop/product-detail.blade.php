@@ -328,19 +328,23 @@
                 </div>
 
                 @auth
-                    <form action="{{ route('shop.cart.add') }}" method="POST" class="flex items-center gap-4">
+                    <form action="{{ route('shop.cart.add') }}" method="POST" class="flex flex-col sm:flex-row sm:items-center gap-3">
                         @csrf
                         <input type="hidden" name="product_id" value="{{ $product->id }}">
-                        <input type="number" name="quantity" value="1" min="1" class="w-20 border border-gray-300 rounded px-3 py-2">
-                        <button type="submit" class="btn-gold px-8 py-3 rounded-full font-medium">Add to Cart</button>
+                        <input type="number" name="quantity" value="1" min="1" class="w-full sm:w-16 border border-gray-300 rounded px-2 py-2.5 text-sm">
+                        <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-brand text-white text-sm font-medium shadow-sm hover:bg-[#6d102d] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 w-full sm:w-auto">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                            Add to Cart
+                        </button>
+                        <a href="{{ route('custom-design.create', $product) }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-brand text-white text-sm font-medium shadow-sm hover:bg-[#6d102d] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 w-full sm:w-auto">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            </svg>
+                            Customize This Design
+                        </a>
                     </form>
-
-                    <a href="{{ route('custom-design.create', $product) }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-brand text-brand font-medium hover:bg-brand hover:text-white transition mt-4">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                        </svg>
-                        Customize This Design
-                    </a>
                 @else
                     <a href="{{ route('login') }}" class="btn-gold px-8 py-3 rounded-full inline-block font-medium">Login to Purchase</a>
                 @endauth

@@ -16,9 +16,7 @@
             </div>
         </div>
 
-        <div class="bg-blue-50 border border-blue-100 text-blue-800 text-sm rounded-lg p-4 mb-6">
-            Share your design details below. Our jewellers will review your request and send you a personalized price quote by email — no price is calculated automatically here.
-        </div>
+        <p class="text-center text-sm text-gray-500 mb-6">Fill in your details — we'll send you a price quote by email.</p>
 
         <form action="{{ route('custom-design.store', $product) }}" method="POST" enctype="multipart/form-data" @submit="submitting = true" class="bg-white border border-gray-100 rounded-2xl p-6">
             @csrf

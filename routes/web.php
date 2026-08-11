@@ -12,7 +12,10 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    if (auth()->user()->is_admin ?? false) {
+        return redirect()->route('admin.dashboard');
+    }
+    return redirect()->route('shop.home');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -34,6 +37,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('custom-design-requests/{customDesignRequest}', [\App\Http\Controllers\Admin\CustomDesignRequestController::class, 'show'])->name('custom-design-requests.show');
     Route::post('custom-design-requests/{customDesignRequest}/pricing', [\App\Http\Controllers\Admin\CustomDesignRequestController::class, 'updatePricing'])->name('custom-design-requests.pricing');
     Route::post('custom-design-requests/{customDesignRequest}/send-quote', [\App\Http\Controllers\Admin\CustomDesignRequestController::class, 'sendQuote'])->name('custom-design-requests.send-quote');
+    Route::delete('custom-design-requests/{customDesignRequest}', [\App\Http\Controllers\Admin\CustomDesignRequestController::class, 'destroy'])->name('custom-design-requests.destroy');
     });
 
 // Customer-facing (public) routes

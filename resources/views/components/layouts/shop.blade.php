@@ -116,12 +116,13 @@ x-init="
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
                     </button>
 
-                    <a href="{{ route('shop.products') }}" class="hidden sm:inline-flex text-brand hover:text-[#b8860b] transition" title="Special Offers">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l3 5-9 13L3 8l3-5z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8h18M9 3l3 5 3-5"/>
-                        </svg>
-                    </a>
+                    @auth
+                        <a href="{{ route('custom-design-requests.index') }}" class="hidden sm:inline-flex items-center text-brand hover:text-[#b8860b] transition" title="My Custom Designs">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            </svg>
+                        </a>
+                    @endauth
 
                     <a href="#" class="hidden sm:inline-flex text-brand hover:text-[#b8860b] transition" title="Find a Store">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">

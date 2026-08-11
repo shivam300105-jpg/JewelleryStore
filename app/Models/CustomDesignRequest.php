@@ -33,6 +33,10 @@ class CustomDesignRequest extends Model
         'wants_stone',
         'stone_type',
         'stone_carat',
+        'metal_colour',
+        'earring_height',
+        'earring_width',
+        'stone_weight_carat',
         'admin_metal_weight',
         'admin_metal_rate_per_gram',
         'metal_value',
@@ -67,5 +71,10 @@ class CustomDesignRequest extends Model
     public function images()
     {
         return $this->hasMany(CustomDesignRequestImage::class)->orderBy('order');
+    }
+
+    public function stones()
+    {
+        return $this->hasMany(CustomDesignRequestStone::class)->orderBy('order');
     }
 }

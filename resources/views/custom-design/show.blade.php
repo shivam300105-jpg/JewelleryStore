@@ -70,30 +70,50 @@
                     @endif
                 </div>
 
-                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6 text-sm space-y-2">
-                    <div class="flex justify-between"><span class="text-gray-500">Metal Value</span><span class="text-gray-800">₹{{ number_format($customRequest->metal_value, 2) }}</span></div>
-                    @if ($customRequest->wants_diamond)
-                        <div class="flex justify-between"><span class="text-gray-500">Diamond Value</span><span class="text-gray-800">₹{{ number_format($customRequest->diamond_value, 2) }}</span></div>
-                    @endif
-                    @if ($customRequest->wants_stone)
-                        <div class="flex justify-between"><span class="text-gray-500">Stone Value</span><span class="text-gray-800">₹{{ number_format($customRequest->stone_value, 2) }}</span></div>
-                    @endif
-                    <div class="flex justify-between"><span class="text-gray-500">Making Charges</span><span class="text-gray-800">₹{{ number_format($customRequest->making_charges, 2) }}</span></div>
-                    <div class="flex justify-between"><span class="text-gray-500">GST</span><span class="text-gray-800">₹{{ number_format($customRequest->gst_amount, 2) }}</span></div>
-                    <div class="flex justify-between font-bold text-brand text-base pt-2 border-t border-gray-200">
-                        <span>Total Price</span><span>₹{{ number_format($customRequest->grand_total, 2) }}</span>
+                @if ($customRequest->is_quoted)
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6 text-sm space-y-2">
+                        <div class="flex justify-between"><span class="text-gray-500">Metal Value</span><span class="text-gray-800">₹{{ number_format($customRequest->metal_value, 2) }}</span></div>
+                        @if ($customRequest->wants_diamond)
+                            <div class="flex justify-between"><span class="text-gray-500">Diamond Value</span><span class="text-gray-800">₹{{ number_format($customRequest->diamond_value, 2) }}</span></div>
+                        @endif
+                        @if ($customRequest->wants_stone)
+                            <div class="flex justify-between"><span class="text-gray-500">Stone Value</span><span class="text-gray-800">₹{{ number_format($customRequest->stone_value, 2) }}</span></div>
+                        @endif
+                        <div class="flex justify-between"><span class="text-gray-500">Making Charges</span><span class="text-gray-800">₹{{ number_format($customRequest->making_charges, 2) }}</span></div>
+                        @if ($customRequest->admin_discount_amount > 0)
+                            <div class="flex justify-between"><span class="text-green-600">Discount</span><span class="text-green-600">-₹{{ number_format($customRequest->admin_discount_amount, 2) }}</span></div>
+                        @endif
+                        <div class="flex justify-between"><span class="text-gray-500">GST</span><span class="text-gray-800">₹{{ number_format($customRequest->gst_amount, 2) }}</span></div>
+                        <div class="flex justify-between font-bold text-brand text-base pt-2 border-t border-gray-200">
+                            <span>Total Price</span><span>₹{{ number_format($customRequest->grand_total, 2) }}</span>
+                        </div>
                     </div>
-                </div>
+                @else
+                    <div class="flex items-center justify-center gap-2 bg-amber-50 border border-amber-100 rounded-lg py-3 mb-6 text-sm text-amber-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Quote in progress
+                    </div>
+                @endif
 
-                <form action="{{ route('shop.cart.add') }}" method="POST">
-                    @csrf
-                    <input type="hidden" name="product_id" value="{{ $customRequest->product_id }}">
-                    <input type="hidden" name="custom_design_request_id" value="{{ $customRequest->id }}">
-                    <input type="hidden" name="quantity" value="1">
-                    <button type="submit" class="btn-gold w-full py-3 rounded-full font-medium">Add to Cart</button>
-                </form>
+                @if ($customRequest->is_quoted)
+                    <form action="{{ route('shop.cart.add') }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="product_id" value="{{ $customRequest->product_id }}">
+                        <input type="hidden" name="custom_design_request_id" value="{{ $customRequest->id }}">
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-brand text-white text-sm font-medium shadow-sm hover:bg-[#6d102d] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </form>
+                @else
+                    <p class="text-center text-xs text-gray-400">We'll email you once it's ready.</p>
+                @endif
 
-                <a href="{{ route('shop.product.show', $customRequest->product) }}" class="block text-center text-sm text-gray-500 mt-4 hover:text-brand">
+                <a href="{{ route('shop.product.show', $customRequest->product) }}" class="mt-4 flex items-center justify-center gap-2 w-full py-3 rounded-full border border-gray-300 text-gray-600 text-sm font-medium hover:border-brand hover:text-brand transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     Back to Product
                 </a>
             </div>
