@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Shop;
 
 use App\Http\Controllers\Controller;
 use App\Models\CartItem;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -11,14 +12,20 @@ class CartController extends Controller
 {
     public function index()
     {
-        $cartItems = CartItem::with(['product.primaryImage', 'customDesignRequest'])
+        $cartItems = CartItem::with([
+            'product.primaryImage',
+            'customDesignRequest'
+        ])
             ->where('user_id', Auth::id())
             ->get();
 
-        $total = $cartItems->sum(fn($item) => $item->display_price * $item->quantity);
+        $total = $cartItems->sum(
+            fn ($item) => $item->display_price * $item->quantity
+        );
 
         return view('shop.cart', compact('cartItems', 'total'));
     }
+
 
     public function add(Request $request)
     {
@@ -30,9 +37,15 @@ class CartController extends Controller
 
         $quantity = $request->quantity ?? 1;
 
-        // Custom design wala item hamesha alag row banayega — merge nahi karenge,
-        // kyunki har custom request ka apna alag price hota hai.
+
+        /*
+        |--------------------------------------------------------------------------
+        | Custom Design Product
+        |--------------------------------------------------------------------------
+        */
+
         if ($request->filled('custom_design_request_id')) {
+
             CartItem::create([
                 'user_id' => Auth::id(),
                 'product_id' => $request->product_id,
@@ -40,18 +53,46 @@ class CartController extends Controller
                 'quantity' => $quantity,
             ]);
 
-            return redirect()->route('shop.cart')->with('success', 'Custom design added to cart.');
+            return redirect()
+                ->route('shop.cart')
+                ->with('success', 'Custom design added to cart.');
         }
 
-        // Normal product — same product_id (bina custom design ke) already cart me hai toh quantity badhao
+
+        /*
+        |--------------------------------------------------------------------------
+        | Normal Product Stock Check
+        |--------------------------------------------------------------------------
+        */
+
+        $product = Product::findOrFail($request->product_id);
+
+        if ($product->stock <= 0) {
+            return back()->with(
+                'error',
+                'This product is currently out of stock.'
+            );
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Check Existing Normal Product
+        |--------------------------------------------------------------------------
+        */
+
         $existing = CartItem::where('user_id', Auth::id())
             ->where('product_id', $request->product_id)
             ->whereNull('custom_design_request_id')
             ->first();
 
+
         if ($existing) {
+
             $existing->increment('quantity', $quantity);
+
         } else {
+
             CartItem::create([
                 'user_id' => Auth::id(),
                 'product_id' => $request->product_id,
@@ -59,19 +100,58 @@ class CartController extends Controller
             ]);
         }
 
-        return redirect()->route('shop.cart')->with('success', 'Product added to cart.');
+
+        return redirect()
+            ->route('shop.cart')
+            ->with('success', 'Product added to cart.');
     }
+
 
     public function update(Request $request, CartItem $cartItem)
     {
-        $request->validate(['quantity' => 'required|integer|min:1']);
-        $cartItem->update(['quantity' => $request->quantity]);
+        /*
+        |--------------------------------------------------------------------------
+        | Security: Make sure cart item belongs to logged-in user
+        |--------------------------------------------------------------------------
+        */
+
+        abort_unless(
+            $cartItem->user_id === Auth::id(),
+            403
+        );
+
+
+        $request->validate([
+            'quantity' => 'required|integer|min:1'
+        ]);
+
+
+        $cartItem->update([
+            'quantity' => $request->quantity
+        ]);
+
+
         return back()->with('success', 'Cart updated.');
     }
 
+
     public function remove(CartItem $cartItem)
     {
+        /*
+        |--------------------------------------------------------------------------
+        | Security: Make sure cart item belongs to logged-in user
+        |--------------------------------------------------------------------------
+        */
+
+        abort_unless(
+            $cartItem->user_id === Auth::id(),
+            403
+        );
+
+
         $cartItem->delete();
+
+
         return back()->with('success', 'Item removed from cart.');
     }
 }

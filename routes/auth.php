@@ -33,6 +33,18 @@ Route::middleware('guest')->group(function () {
 
     Route::post('reset-password', [NewPasswordController::class, 'store'])
         ->name('password.store');
+
+    Route::get('forgot-password/phone', [\App\Http\Controllers\Auth\PhonePasswordResetController::class, 'showRequestForm'])
+        ->name('phone-password.request');
+
+    Route::post('forgot-password/phone', [\App\Http\Controllers\Auth\PhonePasswordResetController::class, 'sendOtp'])
+        ->name('phone-password.send-otp');
+
+    Route::get('forgot-password/phone/verify', [\App\Http\Controllers\Auth\PhonePasswordResetController::class, 'showVerifyForm'])
+        ->name('phone-password.verify-form');
+
+    Route::post('forgot-password/phone/verify', [\App\Http\Controllers\Auth\PhonePasswordResetController::class, 'verifyAndReset'])
+        ->name('phone-password.verify');    
 });
 
 Route::middleware('auth')->group(function () {
