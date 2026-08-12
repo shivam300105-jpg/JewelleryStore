@@ -43,6 +43,9 @@ Route::middleware('guest')->group(function () {
     Route::get('forgot-password/phone/verify', [\App\Http\Controllers\Auth\PhonePasswordResetController::class, 'showVerifyForm'])
         ->name('phone-password.verify-form');
 
+    Route::post('forgot-password/phone/check-otp', [\App\Http\Controllers\Auth\PhonePasswordResetController::class, 'checkOtp'])
+        ->name('phone-password.check-otp');
+
     Route::post('forgot-password/phone/verify', [\App\Http\Controllers\Auth\PhonePasswordResetController::class, 'verifyAndReset'])
         ->name('phone-password.verify');    
 });

@@ -34,7 +34,7 @@ public function store(LoginRequest $request): RedirectResponse
             return redirect()->route('admin.dashboard');
         }
 
-        return redirect()->intended(route('shop.home'));
+        return redirect()->intended(route('shop.home', absolute: false));
     }
 
     /**

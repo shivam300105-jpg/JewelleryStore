@@ -17,6 +17,7 @@ class PhonePasswordResetController extends Controller
 
     public function sendOtp(Request $request, PhoneOtpService $otpService)
     {
+        \Log::info('Controller sendOtp HIT. Phone: ' . $request->phone);
         $request->validate(['phone' => 'required|string']);
 
         // Security: hum generic message dete hain chahe number registered ho ya na ho,
@@ -37,6 +38,20 @@ class PhonePasswordResetController extends Controller
     public function showVerifyForm(Request $request)
     {
         return view('auth.phone-verify-otp', ['phone' => $request->query('phone')]);
+    }
+
+    public function checkOtp(Request $request, PhoneOtpService $otpService)
+    {
+        $request->validate([
+            'phone' => 'required|string',
+            'otp' => 'required|string|size:6',
+        ]);
+
+        // Sirf validate karta hai — OTP record ko delete nahi karta, taaki
+        // final verifyAndReset() step usko phir se confirm kar sake.
+        $result = $otpService->peekOtp($request->phone, $request->otp);
+
+        return response()->json($result);
     }
 
     public function verifyAndReset(Request $request, PhoneOtpService $otpService)

@@ -1,3 +1,4 @@
+@props(['header' => 'Dashboard'])
 <!DOCTYPE html>
 <html lang="en">
 <head>
