@@ -76,8 +76,59 @@
                 </div>
             @endif
 
-            {{-- CATEGORIES TABLE --}}
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            {{-- CATEGORIES — MOBILE CARDS --}}
+            <div class="sm:hidden space-y-3">
+                @forelse($categories as $category)
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                        <div class="flex items-start gap-3">
+                            @if($category->image)
+                                <img src="{{ image_url($category->image) }}" class="w-16 h-16 object-cover rounded-xl border border-gray-100 flex-shrink-0">
+                            @else
+                                <div class="w-16 h-16 rounded-xl bg-gray-100 flex items-center justify-center text-gray-300 text-xs flex-shrink-0">No image</div>
+                            @endif
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium text-gray-800 mb-1.5">{{ $category->name }}</p>
+                                @if($category->is_active)
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Active
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-500">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>Inactive
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 mt-3 pt-3 border-t border-gray-100">
+                            <a href="{{ route('admin.categories.edit', $category) }}"
+                                class="inline-flex items-center px-3 py-1.5 rounded-full border border-gray-200
+                                    text-gray-600 hover:border-[#832729]/40 hover:text-[#832729]
+                                    hover:bg-[#832729]/5 transition-colors text-xs font-medium">
+                                Edit
+                            </a>
+                            <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this category?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                    class="inline-flex items-center px-3 py-1.5 rounded-full
+                                        border border-red-200 text-red-600
+                                        hover:bg-red-50 transition-colors
+                                        text-xs font-medium">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @empty
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center text-gray-400 text-sm">
+                        No categories found.
+                        <a href="{{ route('admin.categories.create') }}" class="text-[#832729] hover:underline block mt-1">Add your first category</a>
+                    </div>
+                @endforelse
+            </div>
+
+            {{-- CATEGORIES TABLE — DESKTOP --}}
+            <div class="hidden sm:block bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
 
                 <table class="w-full text-left text-sm">
 

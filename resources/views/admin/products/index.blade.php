@@ -89,7 +89,74 @@
 
             </div>
 
-            <div class="bg-white shadow-sm border border-gray-100 rounded-2xl overflow-hidden">
+            {{-- products — mobile cards --}}
+            <div class="sm:hidden space-y-3">
+                @forelse ($products as $product)
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                        <div class="flex items-start gap-3">
+                            @if ($product->primaryImage)
+                                <img src="{{ image_url($product->primaryImage->image_path) }}" class="h-16 w-16 object-cover rounded-xl border border-gray-100 flex-shrink-0">
+                            @else
+                                <div class="h-16 w-16 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center text-[10px] text-gray-400 flex-shrink-0">no image</div>
+                            @endif
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-gray-900 mb-0.5">{{ $product->name }}</p>
+                                <p class="text-xs text-gray-500 mb-1.5">{{ $product->category->name ?? '-' }} &middot; {{ $product->metal_type }} {{ $product->purity }}</p>
+                                <p class="text-sm text-gray-900 font-medium">
+                                    ₹{{ number_format($product->price, 2) }}
+                                    @if ($product->discount_price)
+                                        <span class="text-xs text-green-600">→ ₹{{ number_format($product->discount_price, 2) }}</span>
+                                    @endif
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                            <span class="text-xs text-gray-500">stock: {{ $product->stock }}</span>
+                            @if ($product->is_active)
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-full bg-green-50 text-green-700 ring-1 ring-green-200">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>active
+                                </span>
+                            @else
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-full bg-gray-100 text-gray-500">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>inactive
+                                </span>
+                            @endif
+                            @if ($product->is_featured)
+                                <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-yellow-50 text-yellow-700 ring-1 ring-yellow-200">featured</span>
+                            @endif
+                        </div>
+
+                        <div class="flex items-center gap-2 mt-3 pt-3 border-t border-gray-100">
+                            <a href="{{ route('admin.products.edit', $product) }}"
+                                class="inline-flex items-center px-3 py-1.5 rounded-full border border-gray-200
+                                    text-gray-600 hover:border-[#832729]/40 hover:text-[#832729]
+                                    hover:bg-[#832729]/5 transition-colors text-xs font-medium">
+                                edit
+                            </a>
+                            <form action="{{ route('admin.products.destroy', $product) }}" method="post" onsubmit="return confirm('are you sure you want to delete this product?');">
+                                @csrf
+                                @method('delete')
+                                <button type="submit"
+                                    class="inline-flex items-center px-3 py-1.5 rounded-full
+                                        border border-red-200 text-red-600
+                                        hover:bg-red-50 transition-colors
+                                        text-xs font-medium">
+                                    delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @empty
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center">
+                        <p class="text-sm text-gray-400 mb-2">no products found.</p>
+                        <a href="{{ route('admin.products.create') }}" class="text-sm text-[#832729] font-medium hover:underline">+ add new product</a>
+                    </div>
+                @endforelse
+            </div>
+
+            {{-- products table — desktop --}}
+            <div class="hidden sm:block bg-white shadow-sm border border-gray-100 rounded-2xl overflow-hidden">
                 <div class="w-full overflow-x-auto">
                     <table class="w-full table-fixed divide-y divide-gray-100">
                         <thead class="bg-gray-50/70">
