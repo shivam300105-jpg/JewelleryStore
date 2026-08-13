@@ -102,6 +102,40 @@ class Product extends Model
         return $this->hasMany(CustomDesignRequest::class);
     }
 
+    public function reviews()
+    {
+        return $this->hasMany(Review::class)->latest();
+    }
+
+    public function getAverageRatingAttribute()
+    {
+        return round($this->reviews->avg('rating') ?? 0, 1);
+    }
+
+    public function getReviewsCountAttribute()
+    {
+        return $this->reviews->count();
+    }
+
+    // Kya current logged-in user ne ye product khareeda hai (koi bhi order me) — review dene ke liye zaroori
+    public function getCanBeReviewedByAttribute()
+    {
+        if (!auth()->check()) return false;
+
+        return \App\Models\OrderItem::whereHas('order', function ($q) {
+                $q->where('user_id', auth()->id());
+            })
+            ->where('product_id', $this->id)
+            ->exists();
+    }
+
+    public function getHasReviewedAttribute()
+    {
+        if (!auth()->check()) return false;
+
+        return $this->reviews()->where('user_id', auth()->id())->exists();
+    }
+
     public function calculateCustomPrice(array $options): array
     {
         $makingChargePercentage = config('custom_design.making_charge_percentage', 10);

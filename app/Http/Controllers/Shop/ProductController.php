@@ -133,9 +133,14 @@ public function search(Request $request)
 }
     public function show(Product $product)
     {
-        $product->load(['images' => function ($query) {
-            $query->orderBy('order');
-        }, 'category']);
+        $product->load([
+            'images' => function ($query) {
+                $query->orderBy('order');
+            },
+            'category',
+            'reviews.user',
+            'reviews.media'
+        ]);
         $relatedProducts = Product::where('category_id', $product->category_id)
             ->where('id', '!=', $product->id)
             ->where('is_active', true)

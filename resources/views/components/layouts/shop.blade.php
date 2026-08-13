@@ -71,7 +71,7 @@ x-init="
     window.addEventListener('resize', () => { $refs.headerSpacer.style.height = $refs.stickyHeader.offsetHeight + 'px' });
  "
     x-effect="
-        if (activeMenu || mobileMenuOpen) {
+        if (mobileMenuOpen) {
             document.documentElement.style.overflow = 'hidden';
             document.body.style.overflow = 'hidden';
             document.body.style.overscrollBehavior = 'contain';
@@ -4342,11 +4342,13 @@ x-init="
 
         
     </script>
-    @if (session('success'))
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-            <div class="p-3 bg-green-50 border border-green-200 text-green-800 rounded-md text-sm">{{ session('success') }}</div>
+    @if (session('success') && !request()->routeIs('reviews.store') && !request()->routeIs('reviews.destroy'))
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <div class="p-3 bg-green-50 border border-green-200 text-green-800 rounded-md text-sm">
+            {{ session('success') }}
         </div>
-    @endif
+    </div>
+@endif
 
     <main>
         {{ $slot }}

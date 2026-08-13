@@ -58,6 +58,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/shop/wishlist', [\App\Http\Controllers\Shop\WishlistController::class, 'index'])->name('shop.wishlist');
     Route::post('/shop/wishlist/{product}/toggle', [\App\Http\Controllers\Shop\WishlistController::class, 'toggle'])->name('shop.wishlist.toggle');
     Route::post('/shop/wishlist/custom/{customDesignRequest}/toggle', [\App\Http\Controllers\Shop\WishlistController::class, 'toggleCustom'])->name('shop.wishlist.toggle-custom');
+
+    Route::post('/products/{product}/reviews', [\App\Http\Controllers\Shop\ReviewController::class, 'store'])->name('reviews.store');
+    Route::delete('/reviews/{review}', [\App\Http\Controllers\Shop\ReviewController::class, 'destroy'])->name('reviews.destroy');
 });
 
 Route::middleware('auth')->group(function () {
