@@ -1,35 +1,61 @@
 @props(['header' => 'Dashboard'])
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Admin Panel' }} — A.S Jewellers</title>
-
+    <link rel="icon" type="image/png" href="{{ asset('images/circle_logo.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <style>
+        .admin-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.2) transparent;
+        }
+        .admin-scroll::-webkit-scrollbar { width: 5px; }
+        .admin-scroll::-webkit-scrollbar-track { background: transparent; }
+        .admin-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        .admin-scroll-light {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0,0,0,0.15) transparent;
+        }
+        .admin-scroll-light::-webkit-scrollbar { width: 6px; }
+        .admin-scroll-light::-webkit-scrollbar-track { background: transparent; }
+        .admin-scroll-light::-webkit-scrollbar-thumb {
+            background-color: rgba(0,0,0,0.15);
+            border-radius: 10px;
+        }
+    </style>
 </head>
-<body class="bg-gray-50 font-sans antialiased">
-    <div x-data="{ sidebarOpen: false }" class="min-h-screen">
+<body class="h-full overflow-hidden bg-gray-50 font-sans antialiased">
+    <div x-data="{ sidebarOpen: false }" class="h-full flex">
 
         {{-- MOBILE OVERLAY --}}
         <div x-show="sidebarOpen" @click="sidebarOpen = false" x-transition.opacity
              class="fixed inset-0 bg-black/40 z-30 lg:hidden" style="display:none;"></div>
 
-        {{-- SIDEBAR — always fixed, stays put regardless of page scroll --}}
+        {{-- SIDEBAR --}}
         <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-               class="fixed inset-y-0 left-0 z-40 w-64 bg-[#2b0f14] text-white flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 lg:z-auto">
+               class="fixed inset-y-0 left-0 z-40 w-full lg:w-64 bg-[#2b0f14] text-white flex flex-col h-full transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:z-auto flex-shrink-0">
 
-            <div class="h-20 flex items-center gap-3 px-6 border-b border-white/10 flex-shrink-0">
-                <img src="{{ asset('images/A.S_Jewellers_Logo-removebg-preview.png') }}" alt="A.S Jewellers" class="h-10 w-auto">
-                <div class="leading-tight">
-                    <p class="font-royal text-base font-semibold text-white tracking-wide">A.S Jewellers</p>
-                    <p class="text-[11px] text-[#C9A227] tracking-[0.15em] uppercase">Admin Console</p>
+            <div class="h-20 flex items-center justify-between gap-3 px-6 border-b border-white/10 flex-shrink-0">
+                <div class="flex items-center gap-3">
+                    <img src="{{ asset('images/A.S_Jewellers_Logo-removebg-preview.png') }}" alt="A.S Jewellers" class="h-10 w-auto">
+                    <span class="font-semibold text-sm tracking-wide">Admin Panel</span>
                 </div>
+                <button @click="sidebarOpen = false" class="lg:hidden text-white/70 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
             </div>
 
-            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+            <nav class="flex-1 min-h-0 overflow-y-auto admin-scroll px-4 py-6 space-y-1">
                 <a href="{{ route('admin.dashboard') }}"
                    class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition
                           {{ request()->routeIs('admin.dashboard') ? 'bg-[#832729] text-white font-medium' : 'text-gray-300 hover:bg-white/10 hover:text-white' }}">
@@ -90,18 +116,18 @@
             </div>
         </aside>
 
-        {{-- CONTENT AREA — pushed right on large screens to make room for the fixed sidebar --}}
-        <div class="flex flex-col min-h-screen lg:pl-64">
+        {{-- CONTENT COLUMN --}}
+        <div class="flex-1 flex flex-col h-full min-w-0">
 
-            {{-- TOP BAR — sticky so it stays visible while scrolling too --}}
-            <header class="h-20 bg-white border-b border-gray-100 flex items-center justify-between px-6 flex-shrink-0 sticky top-0 z-20">
-                <button @click="sidebarOpen = true" class="lg:hidden text-gray-600">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
-
-                <div>
+            {{-- TOP BAR — structurally outside the scrollable area, so it never moves --}}
+            <header class="h-20 bg-white border-b border-gray-100 flex items-center justify-between px-6 flex-shrink-0">
+                <div class="flex items-center gap-3">
+                    <button @click="sidebarOpen = true" class="lg:hidden text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                    <img src="{{ asset('images/A.S_Jewellers_Logo-removebg-preview.png') }}" alt="A.S Jewellers" class="h-9 w-auto lg:hidden">
                     <h1 class="text-xl font-semibold text-gray-800">{{ $header ?? 'Dashboard' }}</h1>
                 </div>
 
@@ -124,12 +150,12 @@
                 </div>
             </header>
 
-            {{-- PAGE CONTENT --}}
-            <main class="flex-1 p-6">
+            {{-- PAGE CONTENT — the ONLY scrollable region in the content column --}}
+            <main class="flex-1 min-h-0 overflow-y-auto admin-scroll-light p-6">
                 {{ $slot }}
             </main>
         </div>
     </div>
     @stack('scripts')
 </body>
-</html>
+</html> 

@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="confirm password">
     <div class="text-center mb-8">
         <h1 class="font-royal text-2xl font-bold text-gray-800">Confirm Password</h1>
         <p class="text-sm text-gray-500 mt-2">This is a secure area. Please confirm your password before continuing.</p>

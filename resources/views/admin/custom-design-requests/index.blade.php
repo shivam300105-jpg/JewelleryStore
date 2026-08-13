@@ -18,8 +18,8 @@
             </div>
 
             <div class="bg-white shadow-sm border border-gray-100 rounded-2xl overflow-hidden">
-                <div class="w-full">
-                    <table class="w-full table-fixed divide-y divide-gray-100">
+                <div class="w-full overflow-x-auto">
+                    <table class="w-full min-w-[880px] table-fixed divide-y divide-gray-100">
                         <thead class="bg-gray-50/70">
                             <tr>
                                 <th class="w-[8%] px-3 py-3.5 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Image</th>

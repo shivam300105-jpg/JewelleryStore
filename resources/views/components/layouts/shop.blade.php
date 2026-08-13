@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Jewellery Store' }}</title>
+    <title>A.S Jewellers — {{ $title ?? 'Timeless Elegance' }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/circle_logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
+        html, body { overflow-x: hidden; max-width: 100vw; }
         body { font-family: 'Poppins', sans-serif; background-color: #FFFDF9; color: #2b2620; }
         .font-royal { font-family: 'Playfair Display', serif; }
         .text-brand { color: #8a1538; }
@@ -32,7 +34,7 @@
         }
     </style>
 </head>
-<body class="bg-[#FFFDF9]">
+<body class="bg-[#FFFDF9] overflow-x-hidden">
 
     <div x-data="{ scrolled: false, activeMenu: null, headerTop: 0, isScrolling: false, lastCloseTime: 0, mobileMenuOpen: false, mobileSearchOpen: false, mobileActiveMenu: null, mobileTab: 'category', currency: 'INR',
         closeMenu() {
@@ -68,7 +70,17 @@ x-init="
     $nextTick(() => { $refs.headerSpacer.style.height = $refs.stickyHeader.offsetHeight + 'px' });
     window.addEventListener('resize', () => { $refs.headerSpacer.style.height = $refs.stickyHeader.offsetHeight + 'px' });
  "
-    x-effect="document.body.style.overflow = (activeMenu || mobileMenuOpen) ? 'hidden' : ''">
+    x-effect="
+        if (activeMenu || mobileMenuOpen) {
+            document.documentElement.style.overflow = 'hidden';
+            document.body.style.overflow = 'hidden';
+            document.body.style.overscrollBehavior = 'contain';
+        } else {
+            document.documentElement.style.overflow = '';
+            document.body.style.overflow = '';
+            document.body.style.overscrollBehavior = '';
+        }
+    ">
 
    <header x-ref="stickyHeader"
         :class="activeMenu ? 'absolute' : 'fixed top-0'"
@@ -3678,8 +3690,10 @@ x-init="
                 x-transition:leave-start="translate-x-0"
                 x-transition:leave-end="-translate-x-full"
                 class="fixed inset-y-0 left-0 w-full bg-white z-[70] lg:hidden overflow-y-auto shadow-2xl"
+                style="display:none; overscroll-behavior: contain;"
                 x-effect="mobileActiveMenu; $el.scrollTop = 0"
-                style="display:none;">
+                @touchmove.stop
+                @wheel.stop>
 
             <div class="flex items-center justify-between px-5 h-16 border-b border-gray-100">
                 <img src="{{ asset('images/A.S Jewellers Logo.png') }}" alt="A.S Jewellers" class="h-9 w-auto">

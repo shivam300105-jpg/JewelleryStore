@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="enter otp">
     <div x-data="otpVerifyPage()">
 
         <div x-show="step === 'otp'">

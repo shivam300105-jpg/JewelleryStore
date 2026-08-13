@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="Login">
     <div class="text-center mb-8">
         <h1 class="font-royal text-2xl font-bold text-gray-800">Welcome Back</h1>
         <p class="text-sm text-gray-500 mt-1">Log in to continue to your account</p>

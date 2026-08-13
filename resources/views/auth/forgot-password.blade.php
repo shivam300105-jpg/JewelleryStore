@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="forgot password">
     <div class="text-center mb-8">
         <h1 class="font-royal text-2xl font-bold text-gray-800">Forgot Password</h1>
         <p class="text-sm text-gray-500 mt-2">No problem. Enter your email and we'll send you a password reset link.</p>

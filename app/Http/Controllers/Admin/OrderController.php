@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Mail\OrderStatusUpdateMail;
+use App\Services\BrevoMailer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class OrderController extends Controller
 {
@@ -26,7 +29,20 @@ class OrderController extends Controller
             'status' => 'required|in:pending,processing,shipped,delivered,cancelled',
         ]);
 
+        $statusChanged = $order->status !== $request->status;
+
         $order->update(['status' => $request->status]);
+
+        if ($statusChanged) {
+            try {
+                $order->load('user');
+                if ($order->user && $order->user->email) {
+                    BrevoMailer::send($order->user->email, $order->user->name ?? 'Customer', new OrderStatusUpdateMail($order));
+                }
+            } catch (\Exception $e) {
+                Log::error('Order status update mail failed: ' . $e->getMessage());
+            }
+        }
 
         return back()->with('success', 'Order status updated successfully.');
     }
