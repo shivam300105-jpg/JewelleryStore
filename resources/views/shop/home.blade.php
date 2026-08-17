@@ -452,5 +452,5 @@
             </div>
         </div>
     </section>
-
+<x-welcome-drawer />
 </x-layouts.shop>

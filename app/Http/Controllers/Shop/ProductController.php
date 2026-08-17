@@ -141,6 +141,12 @@ public function search(Request $request)
             'reviews.user',
             'reviews.media'
         ]);
+        if (auth()->check()) {
+            \App\Models\RecentlyViewedProduct::updateOrCreate(
+                ['user_id' => auth()->id(), 'product_id' => $product->id],
+                []
+            );
+        }
         $relatedProducts = Product::where('category_id', $product->category_id)
             ->where('id', '!=', $product->id)
             ->where('is_active', true)

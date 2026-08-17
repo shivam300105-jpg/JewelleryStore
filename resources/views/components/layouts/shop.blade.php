@@ -26,25 +26,22 @@
             min-height: 490px !important;
             overflow: visible !important;
         }
-
-        /* Category grid ko available height tak stretch karo, taaki vertical divider lines bottom tak connected rahein */
-        [x-show="tab === 'category'"] {
-            flex: 1 1 auto !important;
-            min-height: 0 !important;
-        }
     </style>
 </head>
 <body class="bg-[#FFFDF9] overflow-x-hidden">
 
-    <div x-data="{ scrolled: false, activeMenu: null, headerTop: 0, isScrolling: false, lastCloseTime: 0, mobileMenuOpen: false, mobileSearchOpen: false, mobileActiveMenu: null, mobileTab: 'category', currency: 'INR',
+    <div x-data="{ scrolled: false, activeMenu: null, headerTop: 0, isScrolling: false, lastCloseTime: 0, closeTimer: null, mobileMenuOpen: false, mobileSearchOpen: false, mobileActiveMenu: null, mobileTab: 'category', currency: 'INR',
         closeMenu() {
             if (this.isScrolling) return;
-            this.activeMenu = null;
-            this.lastCloseTime = Date.now();
+            clearTimeout(this.closeTimer);
+            this.closeTimer = setTimeout(() => {
+                this.activeMenu = null;
+                this.lastCloseTime = Date.now();
+            }, 120);
         },
         openMenu(name) {
             if (this.isScrolling) return;
-            if (Date.now() - this.lastCloseTime < 200) return;
+            clearTimeout(this.closeTimer);
             this.activeMenu = name;
         }
     }"
@@ -287,7 +284,7 @@ x-init="
         <div class="absolute top-full inset-x-0 z-40 hidden lg:block">
 
             {{-- ============ ALL JEWELLERY MEGA MENU ============ --}}
-            <div x-show="activeMenu === 'all'" x-transition @mouseenter="openMenu('all')" :class="{ 'pointer-events-none': activeMenu !== 'all' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
+            <div x-show="activeMenu === 'all'" x-transition @mouseenter="openMenu('all')" :class="{ 'pointer-events-none': activeMenu !== 'all' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
                         <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Category</button>
@@ -738,7 +735,7 @@ x-init="
                 </div>
 
                 {{-- ============ GOLD MEGA MENU ============ --}}
-                <div x-show="activeMenu === 'gold'" x-transition @mouseenter="openMenu('gold')" :class="{ 'pointer-events-none': activeMenu !== 'gold' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
+                <div x-show="activeMenu === 'gold'" x-transition @mouseenter="openMenu('gold')" :class="{ 'pointer-events-none': activeMenu !== 'gold' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 h-[520px]" style="display: none;">
                     <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                         <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
                             <button @mouseenter="tab = 'category'"
@@ -1486,7 +1483,7 @@ x-init="
                 </div>
 
             {{-- ============ DIAMOND MEGA MENU ============ --}}
-            <div x-show="activeMenu === 'diamond'" x-transition @mouseenter="openMenu('diamond')" :class="{ 'pointer-events-none': activeMenu !== 'diamond' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
+            <div x-show="activeMenu === 'diamond'" x-transition @mouseenter="openMenu('diamond')" :class="{ 'pointer-events-none': activeMenu !== 'diamond' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
                         <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Category</button>
@@ -1914,7 +1911,7 @@ x-init="
             </div>
 
             {{-- ============ EARRINGS MEGA MENU ============ --}}
-            <div x-show="activeMenu === 'earrings'" x-transition @mouseenter="openMenu('earrings')" :class="{ 'pointer-events-none': activeMenu !== 'earrings' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
+            <div x-show="activeMenu === 'earrings'" x-transition @mouseenter="openMenu('earrings')" :class="{ 'pointer-events-none': activeMenu !== 'earrings' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
                         <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Category</button>
@@ -2322,7 +2319,7 @@ x-init="
             </div>
 
             {{-- ============ RINGS MEGA MENU ============ --}}
-            <div x-show="activeMenu === 'rings'" x-transition @mouseenter="openMenu('rings')" :class="{ 'pointer-events-none': activeMenu !== 'rings' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
+            <div x-show="activeMenu === 'rings'" x-transition @mouseenter="openMenu('rings')" :class="{ 'pointer-events-none': activeMenu !== 'rings' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
                         <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Category</button>
@@ -2806,7 +2803,7 @@ x-init="
             </div>
 
             {{-- ============ DAILY WEAR (icon-grid style) ============ --}}
-            <div x-show="activeMenu === 'dailywear'" x-transition @mouseenter="openMenu('dailywear')" :class="{ 'pointer-events-none': activeMenu !== 'dailywear' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
+            <div x-show="activeMenu === 'dailywear'" x-transition @mouseenter="openMenu('dailywear')" :class="{ 'pointer-events-none': activeMenu !== 'dailywear' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
                         <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Category</button>
@@ -3054,7 +3051,7 @@ x-init="
             </div>
 
             {{-- ============ GEMSTONE MEGA MENU ============ --}}
-            <div x-show="activeMenu === 'gemstone'" x-transition @mouseenter="openMenu('gemstone')" :class="{ 'pointer-events-none': activeMenu !== 'gemstone' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
+            <div x-show="activeMenu === 'gemstone'" x-transition @mouseenter="openMenu('gemstone')" :class="{ 'pointer-events-none': activeMenu !== 'gemstone' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'category' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
                         <button @mouseenter="tab = 'category'" :class="tab === 'category' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Category</button>
@@ -3339,7 +3336,7 @@ x-init="
             </div>
 
             {{-- ============ WEDDING (image card style) ============ --}}
-            <div x-show="activeMenu === 'wedding'" x-transition @mouseenter="openMenu('wedding')" :class="{ 'pointer-events-none': activeMenu !== 'wedding' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
+            <div x-show="activeMenu === 'wedding'" x-transition @mouseenter="openMenu('wedding')" :class="{ 'pointer-events-none': activeMenu !== 'wedding' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 h-[520px]" style="display: none;">
                 <div class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
                         <p class="text-sm font-semibold text-brand cursor-default pl-1 pr-3 py-2.5 rounded-lg bg-[#FBF3E9] w-[85%]">Category</p>
@@ -3458,7 +3455,7 @@ x-init="
             </div>
 
             {{-- ============ GIFTING MEGA MENU ============ --}}
-            <div x-show="activeMenu === 'gifting'" x-transition @mouseenter="openMenu('gifting')" :class="{ 'pointer-events-none': activeMenu !== 'gifting' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 min-h-[520px]" style="display: none;">
+            <div x-show="activeMenu === 'gifting'" x-transition @mouseenter="openMenu('gifting')" :class="{ 'pointer-events-none': activeMenu !== 'gifting' }" class="absolute inset-x-0 top-0 bg-white shadow-2xl border-t border-gray-100 h-[520px]" style="display: none;">
                 <div x-data="{ tab: 'gifts_for' }" class="max-w-7xl mx-auto pl-2 pr-8 flex h-full min-h-[490px]">
                     <div class="w-40 border-r border-gray-100 py-8 space-y-1 flex-shrink-0">
                         <button @mouseenter="tab = 'gifts_for'" :class="tab === 'gifts_for' ? 'bg-[#FBF3E9] text-brand font-semibold border border-[#F0DCC4] shadow-md' : 'text-gray-500 hover:text-brand border border-transparent'" class="w-[90%] text-left px-4 py-2.5 rounded-xl text-sm transition">Gifts for</button>

@@ -5,26 +5,94 @@ namespace App\Http\Controllers\Shop;
 use App\Http\Controllers\Controller;
 use App\Models\CartItem;
 use App\Models\Product;
+use App\Services\CouponService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Coupon;
 
 class CartController extends Controller
 {
-    public function index()
-    {
-        $cartItems = CartItem::with([
-            'product.primaryImage',
-            'customDesignRequest'
-        ])
-            ->where('user_id', Auth::id())
-            ->get();
+    public function index(CouponService $couponService)
+{
+    $cartItems = CartItem::with([
+        'product.primaryImage',
+        'customDesignRequest'
+    ])
+        ->where('user_id', Auth::id())
+        ->get();
 
-        $total = $cartItems->sum(
-            fn ($item) => $item->display_price * $item->quantity
+    $subtotal = $cartItems->sum(
+        fn ($item) => $item->display_price * $item->quantity
+    );
+
+    $availableCoupons = Coupon::query()
+        ->where('is_active', true)
+
+        // Expired coupons hide karo
+        ->where(function ($query) {
+            $query->whereNull('expires_at')
+                ->orWhere('expires_at', '>=', now());
+        })
+
+        // Global usage limit check
+        ->where(function ($query) {
+            $query->whereNull('usage_limit')
+                ->orWhereColumn('used_count', '<', 'usage_limit');
+        })
+
+        // Current user ne jo coupon already successfully use kiya hai,
+        // usko Available Coupons se hata do
+        ->whereDoesntHave('orders', function ($query) {
+            $query->where('user_id', Auth::id())
+                ->where('payment_status', 'paid');
+        })
+
+        // Current cart amount ke according minimum order check
+        ->where(function ($query) use ($subtotal) {
+            $query->whereNull('min_order_amount')
+                ->orWhere('min_order_amount', '<=', $subtotal);
+        })
+
+        ->orderBy('created_at', 'desc')
+        ->get();
+    $couponResult = null;
+    $discount = 0;
+    $total = $subtotal;
+
+    /*
+    |--------------------------------------------------------------------------
+    | Currently applied coupon
+    |--------------------------------------------------------------------------
+    */
+
+    if (session('applied_coupon_code')) {
+
+        $couponResult = $couponService->apply(
+            session('applied_coupon_code'),
+            $subtotal
         );
 
-        return view('shop.cart', compact('cartItems', 'total'));
+        if ($couponResult['success']) {
+
+            $discount = $couponResult['discount'];
+            $total = $couponResult['final_total'];
+
+        } else {
+
+            session()->forget('applied_coupon_code');
+            $couponResult = null;
+        }
     }
+
+    return view('shop.cart', compact(
+        'cartItems',
+        'subtotal',
+        'discount',
+        'total',
+        'couponResult',
+        'availableCoupons'
+    ));
+}
 
 
     public function add(Request $request)
@@ -109,12 +177,6 @@ class CartController extends Controller
 
     public function update(Request $request, CartItem $cartItem)
     {
-        /*
-        |--------------------------------------------------------------------------
-        | Security: Make sure cart item belongs to logged-in user
-        |--------------------------------------------------------------------------
-        */
-
         abort_unless(
             $cartItem->user_id === Auth::id(),
             403
@@ -137,12 +199,6 @@ class CartController extends Controller
 
     public function remove(CartItem $cartItem)
     {
-        /*
-        |--------------------------------------------------------------------------
-        | Security: Make sure cart item belongs to logged-in user
-        |--------------------------------------------------------------------------
-        */
-
         abort_unless(
             $cartItem->user_id === Auth::id(),
             403
@@ -153,5 +209,31 @@ class CartController extends Controller
 
 
         return back()->with('success', 'Item removed from cart.');
+    }
+
+
+    public function applyCoupon(Request $request, CouponService $couponService)
+    {
+        $request->validate(['code' => 'required|string']);
+
+        $cartItems = CartItem::where('user_id', Auth::id())->with('product', 'customDesignRequest')->get();
+        $subtotal = $cartItems->sum(fn ($item) => $item->display_price * $item->quantity);
+
+        $result = $couponService->apply($request->code, $subtotal);
+
+        if (!$result['success']) {
+            return back()->with('error', $result['message']);
+        }
+
+        session(['applied_coupon_code' => $result['code']]);
+
+        return back()->with('success', 'Coupon applied! You saved ₹' . number_format($result['discount'], 2) . '.');
+    }
+
+
+    public function removeCoupon()
+    {
+        session()->forget('applied_coupon_code');
+        return back()->with('success', 'Coupon removed.');
     }
 }

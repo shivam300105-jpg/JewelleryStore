@@ -95,7 +95,26 @@
                     </svg>
                     Orders
                 </a>
+                
+                <a href="{{ route('admin.coupons.index') }}"
+                class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition
+                        {{ request()->routeIs('admin.coupons.*')
+                            ? 'bg-[#832729] text-white font-medium'
+                            : 'text-gray-300 hover:bg-white/10 hover:text-white' }}">
 
+                    <svg class="w-5 h-5 flex-shrink-0"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2v-6m16 0V6a2 2 0 00-2-2H6a2 2 0 00-2 2v6m16 0H4"/>
+                    </svg>
+
+                    Coupons
+                </a>
                 <a href="{{ route('admin.custom-design-requests.index') }}"
                    class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition
                           {{ request()->routeIs('admin.custom-design-requests.*') ? 'bg-[#832729] text-white font-medium' : 'text-gray-300 hover:bg-white/10 hover:text-white' }}">

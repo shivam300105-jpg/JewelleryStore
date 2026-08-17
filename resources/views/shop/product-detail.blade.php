@@ -1,5 +1,5 @@
 <x-layouts.shop :title="$product->name . ' — Jewellery Store'">
-
+    <div data-track-product-id="{{ $product->id }}" style="display:none"></div>
     <section class="max-w-6xl mx-auto px-6 py-16">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div>

@@ -28,6 +28,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('categories', \App\Http\Controllers\Admin\CategoryController::class);
     Route::resource('products', \App\Http\Controllers\Admin\ProductController::class);
+    Route::resource('coupons', \App\Http\Controllers\Admin\CouponController::class);
     Route::delete('product-images/{image}', [\App\Http\Controllers\Admin\ProductController::class, 'deleteImage'])->name('product-images.destroy');
     Route::post('product-images/reorder', [\App\Http\Controllers\Admin\ProductController::class, 'reorderImages'])->name('product-images.reorder');
     Route::get('orders', [\App\Http\Controllers\Admin\OrderController::class, 'index'])->name('orders.index');
@@ -45,6 +46,7 @@ Route::get('/shop', [HomeController::class, 'index'])->name('shop.home');
 Route::get('/shop/products', [\App\Http\Controllers\Shop\ProductController::class, 'index'])->name('shop.products');
 Route::get('/shop/search', [\App\Http\Controllers\Shop\ProductController::class, 'search'])->name('shop.search');
 Route::get('/shop/products/{product}', [\App\Http\Controllers\Shop\ProductController::class, 'show'])->name('shop.product.show');
+Route::get('/shop/welcome-drawer/data', [\App\Http\Controllers\Shop\WelcomeDrawerController::class, 'data'])->name('shop.welcome-drawer.data');
 
 Route::middleware('auth')->group(function () {
     Route::get('/shop/cart', [\App\Http\Controllers\Shop\CartController::class, 'index'])->name('shop.cart');
@@ -58,9 +60,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/shop/wishlist', [\App\Http\Controllers\Shop\WishlistController::class, 'index'])->name('shop.wishlist');
     Route::post('/shop/wishlist/{product}/toggle', [\App\Http\Controllers\Shop\WishlistController::class, 'toggle'])->name('shop.wishlist.toggle');
     Route::post('/shop/wishlist/custom/{customDesignRequest}/toggle', [\App\Http\Controllers\Shop\WishlistController::class, 'toggleCustom'])->name('shop.wishlist.toggle-custom');
-
+    Route::post('/shop/cart/coupon/apply', [\App\Http\Controllers\Shop\CartController::class, 'applyCoupon'])->name('shop.cart.coupon.apply');
+    Route::post('/shop/cart/coupon/remove', [\App\Http\Controllers\Shop\CartController::class, 'removeCoupon'])->name('shop.cart.coupon.remove');
     Route::post('/products/{product}/reviews', [\App\Http\Controllers\Shop\ReviewController::class, 'store'])->name('reviews.store');
     Route::delete('/reviews/{review}', [\App\Http\Controllers\Shop\ReviewController::class, 'destroy'])->name('reviews.destroy');
+    Route::post('/shop/recently-viewed/merge', [\App\Http\Controllers\Shop\WelcomeDrawerController::class, 'merge'])->name('shop.recently-viewed.merge');
 });
 
 Route::middleware('auth')->group(function () {

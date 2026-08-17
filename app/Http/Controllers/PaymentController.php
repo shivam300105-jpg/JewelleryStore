@@ -7,18 +7,41 @@ use Razorpay\Api\Api;
 use App\Models\Order;
 use App\Models\CartItem;
 use App\Models\OrderItem;
+use App\Models\Coupon;
 use App\Mail\OrderConfirmationMail;
 use App\Mail\AdminOrderNotificationMail;
 use App\Services\BrevoMailer;
+use App\Services\CouponService;
 use Illuminate\Support\Facades\Log;
 
 class PaymentController extends Controller
 {
-    public function createOrder(Request $request)
+    public function createOrder(Request $request, CouponService $couponService)
     {
         $api = new Api(config('services.razorpay.key'), config('services.razorpay.secret'));
 
-        $amountInPaise = $request->amount * 100;
+        // Cart ka actual subtotal server-side dobara calculate karo — client se bheja hua
+        // amount kabhi trust nahi karte, warna koi bhi request tamper karke price kam kar sakta hai.
+        $cartItems = CartItem::with('product', 'customDesignRequest')->where('user_id', auth()->id())->get();
+        $subtotal = $cartItems->sum(fn ($item) => $item->display_price * $item->quantity);
+
+        $discount = 0;
+        $couponId = null;
+        $couponCode = session('applied_coupon_code');
+
+        if ($couponCode) {
+            $result = $couponService->apply($couponCode, $subtotal);
+            if ($result['success']) {
+                $discount = $result['discount'];
+                $couponId = $result['coupon_id'];
+            } else {
+                // Coupon ab invalid ho gaya (expire/limit) — silently ignore, session clear kar do
+                session()->forget('applied_coupon_code');
+            }
+        }
+
+        $finalAmount = round($subtotal - $discount, 2);
+        $amountInPaise = (int) round($finalAmount * 100);
 
         $razorpayOrder = $api->order->create([
             'receipt'         => 'order_rcptid_' . uniqid(),
@@ -32,7 +55,10 @@ class PaymentController extends Controller
         $order = Order::create([
             'user_id'            => auth()->id(),
             'order_number'       => 'ORD-' . strtoupper(uniqid()),
-            'total_amount'       => $request->amount,
+            'subtotal_amount'    => $subtotal,
+            'coupon_id'          => $couponId,
+            'discount_amount'    => $discount,
+            'total_amount'       => $finalAmount,
             'status'             => 'pending',
             'payment_status'     => 'unpaid',
             'shipping_address'   => $request->shipping_address, // apne checkout form se
@@ -61,28 +87,46 @@ class PaymentController extends Controller
         try {
             $api->utility->verifyPaymentSignature($attributes);
 
-            $order = Order::where('razorpay_order_id', $request->razorpay_order_id)->firstOrFail();
-            $order->update([
-                'razorpay_payment_id' => $request->razorpay_payment_id,
-                'razorpay_signature'  => $request->razorpay_signature,
-                'payment_status'      => 'paid',
-                'status'              => 'processing',
+            $order = Order::where('razorpay_order_id', $request->razorpay_order_id)
+    ->firstOrFail();
+
+
+        // Agar order already paid hai to dobara process mat karo
+        if ($order->payment_status === 'paid') {
+            return response()->json([
+                'status' => 'success',
+                'order_id' => $order->id,
             ]);
+        }
+
+        $order->update([
+            'razorpay_payment_id' => $request->razorpay_payment_id,
+            'razorpay_signature'  => $request->razorpay_signature,
+            'payment_status'      => 'paid',
+            'status'              => 'processing',
+        ]);
 
             // Cart items ko order_items table me copy karo (permanent record ke liye)
-            $cartItems = CartItem::with('product')->where('user_id', $order->user_id)->get();
+            $cartItems = CartItem::with('product', 'customDesignRequest')->where('user_id', $order->user_id)->get();
 
             foreach ($cartItems as $item) {
                 OrderItem::create([
-                    'order_id'   => $order->id,
-                    'product_id' => $item->product_id,
-                    'quantity'   => $item->quantity,
-                    'price'      => $item->product->price,
+                    'order_id'                  => $order->id,
+                    'product_id'                => $item->product_id,
+                    'custom_design_request_id'  => $item->custom_design_request_id,
+                    'quantity'                  => $item->quantity,
+                    'price'                     => $item->display_price,
                 ]);
             }
 
             // Order items save hone ke baad he cart clear karo
             CartItem::where('user_id', $order->user_id)->delete();
+
+            // Coupon use ho gaya — usage count badhao aur session se hata do
+            if ($order->coupon_id) {
+                Coupon::where('id', $order->coupon_id)->increment('used_count');
+            }
+            session()->forget('applied_coupon_code');
 
             // Emails ko alag try/catch me rakho taaki mail fail hone se payment flow na tute
             try {
@@ -128,19 +172,25 @@ class PaymentController extends Controller
                     ]);
 
                     // Cart items ko order_items table me copy karo (permanent record ke liye)
-                    $cartItems = CartItem::with('product')->where('user_id', $order->user_id)->get();
+                    $cartItems = CartItem::with('product', 'customDesignRequest')->where('user_id', $order->user_id)->get();
 
                     foreach ($cartItems as $item) {
                         OrderItem::create([
-                            'order_id'   => $order->id,
-                            'product_id' => $item->product_id,
-                            'quantity'   => $item->quantity,
-                            'price'      => $item->product->price,
+                            'order_id'                  => $order->id,
+                            'product_id'                => $item->product_id,
+                            'custom_design_request_id'  => $item->custom_design_request_id,
+                            'quantity'                  => $item->quantity,
+                            'price'                     => $item->display_price,
                         ]);
                     }
 
                     // Order items save hone ke baad he cart clear karo
                     CartItem::where('user_id', $order->user_id)->delete();
+
+                    // Coupon use ho gaya — usage count badhao
+                    if ($order->coupon_id) {
+                        Coupon::where('id', $order->coupon_id)->increment('used_count');
+                    }
                 }
             }
 

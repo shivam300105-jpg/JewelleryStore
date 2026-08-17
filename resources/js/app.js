@@ -4,3 +4,4 @@ import collapse from '@alpinejs/collapse';
 Alpine.plugin(collapse);
 window.Alpine = Alpine;
 Alpine.start();
+import './welcome-drawer';

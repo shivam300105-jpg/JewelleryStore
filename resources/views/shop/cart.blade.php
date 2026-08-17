@@ -60,9 +60,244 @@
                 @endforeach
             </div>
 
-            <div class="flex justify-end items-center gap-6 mt-10 border-t border-gray-200 pt-6">
-                <p class="text-xl text-gray-800">Total: <span class="text-brand font-bold">₹{{ number_format($total, 2) }}</span></p>
-                <a href="{{ route('shop.checkout') }}" class="btn-gold px-8 py-3 rounded-full font-medium">Proceed to Checkout</a>
+            <div class="max-w-md ml-auto mt-10">
+
+                {{-- COUPON BOX --}}
+                <div class="bg-white border border-gray-100 rounded-xl p-5 mb-6">
+
+                    @if ($couponResult && $couponResult['success'])
+
+                        {{-- Applied Coupon --}}
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500">
+                                    Coupon Applied
+                                </p>
+
+                                <p class="text-brand font-semibold">
+                                    {{ $couponResult['code'] }}
+                                </p>
+
+                                <p class="text-xs text-green-600 mt-1">
+                                    You saved ₹{{ number_format($discount, 2) }}
+                                </p>
+                            </div>
+
+                            <form
+                                action="{{ route('shop.cart.coupon.remove') }}"
+                                method="POST"
+                            >
+                                @csrf
+
+                                <button
+                                    type="submit"
+                                    class="text-sm text-red-500 hover:text-red-600 font-medium"
+                                >
+                                    Remove
+                                </button>
+                            </form>
+                        </div>
+
+                    @else
+
+                        {{-- Manual Coupon Input --}}
+                        <div>
+                            <p class="text-sm font-medium text-gray-800 mb-3">
+                                Have a coupon code?
+                            </p>
+
+                            <form
+                                action="{{ route('shop.cart.coupon.apply') }}"
+                                method="POST"
+                                class="flex items-center gap-2"
+                            >
+                                @csrf
+
+                                <input
+                                    type="text"
+                                    name="code"
+                                    placeholder="Enter coupon code"
+                                    class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm uppercase"
+                                    style="text-transform: uppercase;"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="px-4 py-2 rounded-lg border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition"
+                                >
+                                    Apply
+                                </button>
+                            </form>
+                        </div>
+
+                    @endif
+
+                </div>
+
+
+                {{-- AVAILABLE COUPONS --}}
+                @if (!$couponResult && $availableCoupons->count())
+
+                    <div class="bg-white border border-gray-100 rounded-xl p-5 mb-6">
+
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-semibold text-gray-800">
+                                    Available Coupons
+                                </h3>
+
+                                <p class="text-xs text-gray-500 mt-1">
+                                    Save more on your order with these offers
+                                </p>
+                            </div>
+
+                            <span class="text-xs text-brand font-medium">
+                                {{ $availableCoupons->count() }}
+                                {{ $availableCoupons->count() == 1 ? 'Offer' : 'Offers' }}
+                            </span>
+                        </div>
+
+
+                        <div class="space-y-3">
+
+                            @foreach ($availableCoupons as $coupon)
+
+                                <div class="border border-gray-200 rounded-lg p-4">
+
+                                    <div class="flex items-start justify-between gap-4">
+
+                                        <div class="flex-1">
+
+                                            {{-- Coupon Code --}}
+                                            <div class="flex items-center gap-2 flex-wrap">
+
+                                                <span class="inline-block border border-dashed border-brand text-brand font-semibold text-sm px-3 py-1 rounded">
+                                                    {{ $coupon->code }}
+                                                </span>
+
+                                                @if ($coupon->type === 'percentage')
+
+                                                    <span class="text-xs text-green-600 font-medium">
+                                                        {{ number_format($coupon->value, 0) }}% OFF
+                                                    </span>
+
+                                                @else
+
+                                                    <span class="text-xs text-green-600 font-medium">
+                                                        ₹{{ number_format($coupon->value, 0) }} OFF
+                                                    </span>
+
+                                                @endif
+
+                                            </div>
+
+
+                                            {{-- Coupon Description --}}
+                                            <p class="text-sm text-gray-700 mt-2">
+
+                                                @if ($coupon->type === 'percentage')
+
+                                                    Get
+                                                    <strong>
+                                                        {{ number_format($coupon->value, 0) }}% OFF
+                                                    </strong>
+
+                                                    @if ($coupon->max_discount)
+                                                        up to
+                                                        <strong>
+                                                            ₹{{ number_format($coupon->max_discount, 0) }}
+                                                        </strong>
+                                                    @endif
+
+                                                @else
+
+                                                    Get
+                                                    <strong>
+                                                        ₹{{ number_format($coupon->value, 0) }} OFF
+                                                    </strong>
+
+                                                @endif
+
+                                            </p>
+
+
+                                            {{-- Minimum Order --}}
+                                            @if ($coupon->min_order_amount)
+
+                                                <p class="text-xs text-gray-500 mt-1">
+                                                    Minimum order:
+                                                    ₹{{ number_format($coupon->min_order_amount, 0) }}
+                                                </p>
+
+                                            @endif
+
+
+                                            {{-- Expiry --}}
+                                            @if ($coupon->expires_at)
+
+                                                <p class="text-xs text-gray-400 mt-1">
+                                                    Valid until
+                                                    {{ $coupon->expires_at->format('d M Y') }}
+                                                </p>
+
+                                            @endif
+
+                                        </div>
+
+
+                                        {{-- Apply Button --}}
+                                        <form
+                                            action="{{ route('shop.cart.coupon.apply') }}"
+                                            method="POST"
+                                            class="flex-shrink-0"
+                                        >
+                                            @csrf
+
+                                            <input
+                                                type="hidden"
+                                                name="code"
+                                                value="{{ $coupon->code }}"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="px-4 py-2 rounded-lg border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition"
+                                            >
+                                                Apply
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+                                </div>
+
+                            @endforeach
+
+                        </div>
+
+                    </div>
+
+                @endif
+
+                {{-- TOTALS --}}
+                <div class="border-t border-gray-200 pt-4 space-y-2">
+                    <div class="flex justify-between text-sm text-gray-600">
+                        <span>Subtotal</span>
+                        <span>₹{{ number_format($subtotal, 2) }}</span>
+                    </div>
+                    @if ($discount > 0)
+                        <div class="flex justify-between text-sm text-green-600">
+                            <span>Discount</span>
+                            <span>-₹{{ number_format($discount, 2) }}</span>
+                        </div>
+                    @endif
+                    <div class="flex justify-between text-xl font-semibold pt-2 border-t border-gray-100">
+                        <span class="text-gray-800">Total</span>
+                        <span class="text-brand">₹{{ number_format($total, 2) }}</span>
+                    </div>
+                </div>
+
+                <a href="{{ route('shop.checkout') }}" class="btn-gold w-full text-center px-8 py-3 rounded-full font-medium inline-block mt-6">Proceed to Checkout</a>
             </div>
         @endif
     </section>
