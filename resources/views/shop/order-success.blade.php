@@ -31,6 +31,9 @@
             @endforeach
         </div>
 
-        <a href="{{ route('shop.home') }}" class="btn-gold px-8 py-3 rounded-full font-medium inline-block">Continue Shopping</a>
+        <div class="flex items-center justify-center gap-3">
+            <a href="{{ route('shop.orders.invoice', $order) }}" class="px-8 py-3 rounded-full font-medium inline-block border-2 border-brand text-brand hover:bg-brand hover:text-white transition">Download Invoice</a>
+            <a href="{{ route('shop.home') }}" class="btn-gold px-8 py-3 rounded-full font-medium inline-block">Continue Shopping</a>
+        </div>
     </section>
 </x-layouts.shop>

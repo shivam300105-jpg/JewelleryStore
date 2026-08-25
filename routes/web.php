@@ -65,6 +65,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/products/{product}/reviews', [\App\Http\Controllers\Shop\ReviewController::class, 'store'])->name('reviews.store');
     Route::delete('/reviews/{review}', [\App\Http\Controllers\Shop\ReviewController::class, 'destroy'])->name('reviews.destroy');
     Route::post('/shop/recently-viewed/merge', [\App\Http\Controllers\Shop\WelcomeDrawerController::class, 'merge'])->name('shop.recently-viewed.merge');
+    Route::get('/shop/orders/{order}/invoice', [\App\Http\Controllers\Shop\OrderController::class, 'downloadInvoice'])->name('shop.orders.invoice');
 });
 
 Route::middleware('auth')->group(function () {

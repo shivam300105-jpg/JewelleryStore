@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class OrderController extends Controller
 {
@@ -80,7 +81,16 @@ class OrderController extends Controller
             'couponResult'
         ));
     }
+    public function downloadInvoice(Order $order)
+    {
+        abort_unless($order->user_id === auth()->id(), 403);
 
+        $order->load(['items.product', 'items.customDesignRequest', 'user']);
+
+        $pdf = Pdf::loadView('shop.invoice-pdf', compact('order'));
+
+        return $pdf->download('Invoice-' . $order->order_number . '.pdf');
+    }
 
     public function placeOrder(Request $request)
     {
