@@ -26,8 +26,10 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction
 
 RUN chmod +x scripts/00-laravel-deploy.sh
 
-RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache storage/logs bootstrap/cache \
+RUN mkdir -p storage/app/public storage/framework/sessions storage/framework/views storage/framework/cache storage/logs bootstrap/cache \
+    && php artisan storage:link \
+    && php artisan view:cache \
     && chown -R application:application storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
-CMD ["sh", "-c", "/app/scripts/00-laravel-deploy.sh && /entrypoint supervisord"]
+CMD ["sh", "/app/scripts/00-laravel-deploy.sh"]

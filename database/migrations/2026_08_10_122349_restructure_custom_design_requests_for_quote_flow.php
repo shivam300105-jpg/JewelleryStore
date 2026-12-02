@@ -9,19 +9,25 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Remove the old PostgreSQL CHECK constraint
-        DB::statement("
-            ALTER TABLE custom_design_requests
-            DROP CONSTRAINT IF EXISTS custom_design_requests_status_check
-        ");
+        if (Schema::getConnection()->getDriverName() === 'pgsql') {
+            // Remove the old PostgreSQL CHECK constraint
+            DB::statement("
+                ALTER TABLE custom_design_requests
+                DROP CONSTRAINT IF EXISTS custom_design_requests_status_check
+            ");
 
-        // Convert status column to VARCHAR
-        DB::statement("
-            ALTER TABLE custom_design_requests
-            ALTER COLUMN status TYPE VARCHAR(30),
-            ALTER COLUMN status SET NOT NULL,
-            ALTER COLUMN status SET DEFAULT 'pending_review'
-        ");
+            // Convert status column to VARCHAR
+            DB::statement("
+                ALTER TABLE custom_design_requests
+                ALTER COLUMN status TYPE VARCHAR(30),
+                ALTER COLUMN status SET NOT NULL,
+                ALTER COLUMN status SET DEFAULT 'pending_review'
+            ");
+        } else {
+            Schema::table('custom_design_requests', function (Blueprint $table) {
+                $table->string('status', 30)->default('pending_review')->nullable(false)->change();
+            });
+        }
 
         // Normalize legacy status values
         DB::table('custom_design_requests')
@@ -58,11 +64,17 @@ return new class extends Migration
             ]);
         });
 
-        DB::statement("
-            ALTER TABLE custom_design_requests
-            ALTER COLUMN status TYPE VARCHAR(20),
-            ALTER COLUMN status SET NOT NULL,
-            ALTER COLUMN status SET DEFAULT 'pending'
-        ");
+        if (Schema::getConnection()->getDriverName() === 'pgsql') {
+            DB::statement("
+                ALTER TABLE custom_design_requests
+                ALTER COLUMN status TYPE VARCHAR(20),
+                ALTER COLUMN status SET NOT NULL,
+                ALTER COLUMN status SET DEFAULT 'pending'
+            ");
+        } else {
+            Schema::table('custom_design_requests', function (Blueprint $table) {
+                $table->string('status', 20)->default('pending')->nullable(false)->change();
+            });
+        }
     }
 };
