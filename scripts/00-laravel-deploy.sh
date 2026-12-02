@@ -17,6 +17,8 @@ if [ "$LISTEN_PORT" != "80" ]; then
     done
 fi
 
+export LOG_CHANNEL="${LOG_CHANNEL:-stderr}"
+
 echo "Caching config and routes..."
 php artisan config:cache || echo "Warning: config:cache failed, continuing startup."
 php artisan route:cache || echo "Warning: route:cache failed, continuing startup."
@@ -26,7 +28,10 @@ if [ ! -L /app/public/storage ]; then
     php artisan storage:link || echo "Warning: storage:link failed, continuing startup."
 fi
 
-chown -R application:application /app/bootstrap/cache || true
+mkdir -p /app/storage/app/public /app/storage/framework/sessions /app/storage/framework/views /app/storage/framework/cache /app/storage/logs /app/bootstrap/cache
+touch /app/storage/logs/laravel.log
+chown -R application:application /app/storage /app/bootstrap/cache || true
+chmod -R 775 /app/storage /app/bootstrap/cache || true
 
 # Run migrations in the background with retries so Nginx/PHP-FPM bind immediately on wake-up
 # and a slow/waking database cannot abort web server startup.

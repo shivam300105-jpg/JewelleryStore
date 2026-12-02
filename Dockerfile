@@ -14,6 +14,7 @@ FROM webdevops/php-nginx:8.4-alpine
 
 ENV WEB_DOCUMENT_ROOT=/app/public
 ENV APP_ENV=production
+ENV LOG_CHANNEL=stderr
 ENV COMPOSER_ALLOW_SUPERUSER=1
 
 COPY . /app
@@ -27,6 +28,7 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction
 RUN chmod +x scripts/00-laravel-deploy.sh
 
 RUN mkdir -p storage/app/public storage/framework/sessions storage/framework/views storage/framework/cache storage/logs bootstrap/cache \
+    && touch storage/logs/laravel.log \
     && php artisan storage:link \
     && php artisan view:cache \
     && chown -R application:application storage bootstrap/cache \
